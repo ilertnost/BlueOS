@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 04:49:34 +0100
-Subject: [PATCH 2/6] BlueOS: DeskClock: Widgets 0.6
+Subject: [PATCH 2/8] BlueOS: DeskClock: Widgets 0.6
 
 - Clock card: the halo over the minutes too; narrow and wide layouts.
 - Halo clock: dark or light text layouts with theme colors resolved by the
@@ -46,7 +46,7 @@ Change-Id: I8255b3cf7ee46ece91a9a464ae0c3846532692d0
  create mode 100644 res/xml/blueos_clock_widget_alarm.xml
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 5e378f1bd..c0cb77c8d 100644
+index 5e378f1..c0cb77c 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -316,6 +316,8 @@
@@ -108,7 +108,7 @@ index 5e378f1bd..c0cb77c8d 100644
              android:permission="android.permission.BIND_REMOTEVIEWS" />
 diff --git a/res/color/blueos_widget_card_bg.xml b/res/color/blueos_widget_card_bg.xml
 deleted file mode 100644
-index 7252c4139..000000000
+index 7252c41..0000000
 --- a/res/color/blueos_widget_card_bg.xml
 +++ /dev/null
 @@ -1,5 +0,0 @@
@@ -118,7 +118,7 @@ index 7252c4139..000000000
 -    <item android:alpha="0.9" android:color="@color/blueos_widget_card" />
 -</selector>
 diff --git a/res/drawable/blueos_widget_card.xml b/res/drawable/blueos_widget_card.xml
-index 473231246..48802722f 100644
+index 4732312..4880272 100644
 --- a/res/drawable/blueos_widget_card.xml
 +++ b/res/drawable/blueos_widget_card.xml
 @@ -1,7 +1,7 @@
@@ -133,7 +133,7 @@ index 473231246..48802722f 100644
  </shape>
 diff --git a/res/drawable/blueos_widget_card_accent.xml b/res/drawable/blueos_widget_card_accent.xml
 new file mode 100644
-index 000000000..d0992fdd1
+index 0000000..d0992fd
 --- /dev/null
 +++ b/res/drawable/blueos_widget_card_accent.xml
 @@ -0,0 +1,7 @@
@@ -146,7 +146,7 @@ index 000000000..d0992fdd1
 +</shape>
 diff --git a/res/drawable/blueos_widget_outline.xml b/res/drawable/blueos_widget_outline.xml
 new file mode 100644
-index 000000000..e485c3f78
+index 0000000..e485c3f
 --- /dev/null
 +++ b/res/drawable/blueos_widget_outline.xml
 @@ -0,0 +1,7 @@
@@ -159,7 +159,7 @@ index 000000000..e485c3f78
 +</shape>
 diff --git a/res/layout/blueos_clock_widget_alarm.xml b/res/layout/blueos_clock_widget_alarm.xml
 new file mode 100644
-index 000000000..59765cbb5
+index 0000000..59765cb
 --- /dev/null
 +++ b/res/layout/blueos_clock_widget_alarm.xml
 @@ -0,0 +1,63 @@
@@ -227,7 +227,7 @@ index 000000000..59765cbb5
 +    </LinearLayout>
 +</FrameLayout>
 diff --git a/res/layout/blueos_clock_widget_card.xml b/res/layout/blueos_clock_widget_card.xml
-index af96b32d0..1b92b4386 100644
+index af96b32..1b92b43 100644
 --- a/res/layout/blueos_clock_widget_card.xml
 +++ b/res/layout/blueos_clock_widget_card.xml
 @@ -1,89 +1,121 @@
@@ -431,7 +431,7 @@ index af96b32d0..1b92b4386 100644
 +</FrameLayout>
 diff --git a/res/layout/blueos_clock_widget_card_wide.xml b/res/layout/blueos_clock_widget_card_wide.xml
 new file mode 100644
-index 000000000..19bd3aef6
+index 0000000..19bd3ae
 --- /dev/null
 +++ b/res/layout/blueos_clock_widget_card_wide.xml
 @@ -0,0 +1,130 @@
@@ -567,7 +567,7 @@ index 000000000..19bd3aef6
 +</FrameLayout>
 diff --git a/res/layout/blueos_clock_widget_halo.xml b/res/layout/blueos_clock_widget_halo.xml
 deleted file mode 100644
-index ea26c32c8..000000000
+index ea26c32..0000000
 --- a/res/layout/blueos_clock_widget_halo.xml
 +++ /dev/null
 @@ -1,98 +0,0 @@
@@ -671,7 +671,7 @@ index ea26c32c8..000000000
 -</RelativeLayout>
 diff --git a/res/layout/blueos_clock_widget_halo_dark_text.xml b/res/layout/blueos_clock_widget_halo_dark_text.xml
 new file mode 100644
-index 000000000..4dcdda1af
+index 0000000..4dcdda1
 --- /dev/null
 +++ b/res/layout/blueos_clock_widget_halo_dark_text.xml
 @@ -0,0 +1,105 @@
@@ -782,7 +782,7 @@ index 000000000..4dcdda1af
 +</LinearLayout>
 diff --git a/res/layout/blueos_clock_widget_halo_light_text.xml b/res/layout/blueos_clock_widget_halo_light_text.xml
 new file mode 100644
-index 000000000..fa403276f
+index 0000000..fa40327
 --- /dev/null
 +++ b/res/layout/blueos_clock_widget_halo_light_text.xml
 @@ -0,0 +1,105 @@
@@ -892,7 +892,7 @@ index 000000000..fa403276f
 +    </LinearLayout>
 +</LinearLayout>
 diff --git a/res/layout/blueos_clock_widget_tile.xml b/res/layout/blueos_clock_widget_tile.xml
-index d6adeb577..e33d17f71 100644
+index d6adeb5..e33d17f 100644
 --- a/res/layout/blueos_clock_widget_tile.xml
 +++ b/res/layout/blueos_clock_widget_tile.xml
 @@ -1,43 +1,57 @@
@@ -988,7 +988,7 @@ index d6adeb577..e33d17f71 100644
 +    </LinearLayout>
 +</FrameLayout>
 diff --git a/res/values-night/blueos_widget_colors.xml b/res/values-night/blueos_widget_colors.xml
-index 19ad7a340..42ccb2d48 100644
+index 19ad7a3..42ccb2d 100644
 --- a/res/values-night/blueos_widget_colors.xml
 +++ b/res/values-night/blueos_widget_colors.xml
 @@ -5,4 +5,6 @@
@@ -999,7 +999,7 @@ index 19ad7a340..42ccb2d48 100644
 +    <color name="blueos_widget_on_primary_container">@android:color/system_on_primary_container_dark</color>
  </resources>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index d267b7329..88417d128 100644
+index d267b73..88417d1 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -1,9 +1,12 @@
@@ -1018,7 +1018,7 @@ index d267b7329..88417d128 100644
 +    <string name="blueos_clock_widget_no_alarms">Будильников нет</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 4f5fccc85..edd50e267 100644
+index 4f5fccc..edd50e2 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -2,9 +2,12 @@
@@ -1037,7 +1037,7 @@ index 4f5fccc85..edd50e267 100644
 +    <string name="blueos_clock_widget_no_alarms">No alarms</string>
  </resources>
 diff --git a/res/values/blueos_widget_colors.xml b/res/values/blueos_widget_colors.xml
-index e9a332892..a7d7fe674 100644
+index e9a3328..a7d7fe6 100644
 --- a/res/values/blueos_widget_colors.xml
 +++ b/res/values/blueos_widget_colors.xml
 @@ -5,4 +5,6 @@
@@ -1049,7 +1049,7 @@ index e9a332892..a7d7fe674 100644
  </resources>
 diff --git a/res/xml/blueos_clock_widget_alarm.xml b/res/xml/blueos_clock_widget_alarm.xml
 new file mode 100644
-index 000000000..a45ed4694
+index 0000000..a45ed46
 --- /dev/null
 +++ b/res/xml/blueos_clock_widget_alarm.xml
 @@ -0,0 +1,15 @@
@@ -1069,7 +1069,7 @@ index 000000000..a45ed4694
 +    android:updatePeriodMillis="0"
 +    android:widgetCategory="home_screen" />
 diff --git a/res/xml/blueos_clock_widget_card.xml b/res/xml/blueos_clock_widget_card.xml
-index 313d61654..cc933dd19 100644
+index 313d616..cc933dd 100644
 --- a/res/xml/blueos_clock_widget_card.xml
 +++ b/res/xml/blueos_clock_widget_card.xml
 @@ -1,15 +1,15 @@
@@ -1097,7 +1097,7 @@ index 313d61654..cc933dd19 100644
      android:updatePeriodMillis="0"
      android:widgetCategory="home_screen" />
 diff --git a/res/xml/blueos_clock_widget_halo.xml b/res/xml/blueos_clock_widget_halo.xml
-index 215ee79a7..e90040481 100644
+index 215ee79..e900404 100644
 --- a/res/xml/blueos_clock_widget_halo.xml
 +++ b/res/xml/blueos_clock_widget_halo.xml
 @@ -1,13 +1,13 @@
@@ -1119,7 +1119,7 @@ index 215ee79a7..e90040481 100644
      android:targetCellWidth="3"
      android:targetCellHeight="1"
 diff --git a/res/xml/blueos_clock_widget_tile.xml b/res/xml/blueos_clock_widget_tile.xml
-index c5f6c441f..e36d059ea 100644
+index c5f6c44..e36d059 100644
 --- a/res/xml/blueos_clock_widget_tile.xml
 +++ b/res/xml/blueos_clock_widget_tile.xml
 @@ -1,13 +1,15 @@
@@ -1143,7 +1143,7 @@ index c5f6c441f..e36d059ea 100644
      android:updatePeriodMillis="0"
      android:widgetCategory="home_screen" />
 diff --git a/src/com/android/alarmclock/BlueOSClockWidgetProvider.java b/src/com/android/alarmclock/BlueOSClockWidgetProvider.java
-index 6a4da9513..bbcb84805 100644
+index 6a4da95..bbcb848 100644
 --- a/src/com/android/alarmclock/BlueOSClockWidgetProvider.java
 +++ b/src/com/android/alarmclock/BlueOSClockWidgetProvider.java
 @@ -27,8 +27,11 @@ import android.appwidget.AppWidgetProvider;

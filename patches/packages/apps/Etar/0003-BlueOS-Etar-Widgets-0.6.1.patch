@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 09:53:34 +0100
-Subject: [PATCH 3/9] BlueOS: Etar: Widgets 0.6.1
+Subject: [PATCH 03/10] BlueOS: Etar: Widgets 0.6.1
 
 - Cards keep an 8 dp margin inside their cells; the countdown uses the
   normal card with the number in the accent color.
@@ -16,7 +16,7 @@ Change-Id: Ib00333a8762374459ae2d418cab8ee6e1d5406a8
  3 files changed, 192 insertions(+), 176 deletions(-)
 
 diff --git a/app/src/main/res/layout/blueos_countdown_widget.xml b/app/src/main/res/layout/blueos_countdown_widget.xml
-index cf366d89..3e6f40ae 100644
+index cf366d8..3e6f40a 100644
 --- a/app/src/main/res/layout/blueos_countdown_widget.xml
 +++ b/app/src/main/res/layout/blueos_countdown_widget.xml
 @@ -1,61 +1,69 @@
@@ -137,7 +137,7 @@ index cf366d89..3e6f40ae 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/app/src/main/res/layout/blueos_date_widget.xml b/app/src/main/res/layout/blueos_date_widget.xml
-index 9fb22e5c..bbbf4c33 100644
+index 9fb22e5..bbbf4c3 100644
 --- a/app/src/main/res/layout/blueos_date_widget.xml
 +++ b/app/src/main/res/layout/blueos_date_widget.xml
 @@ -1,169 +1,177 @@
@@ -447,7 +447,7 @@ index 9fb22e5c..bbbf4c33 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/app/src/main/res/xml/blueos_countdown_widget_info.xml b/app/src/main/res/xml/blueos_countdown_widget_info.xml
-index 0ce1e280..f450654e 100644
+index 0ce1e28..f450654 100644
 --- a/app/src/main/res/xml/blueos_countdown_widget_info.xml
 +++ b/app/src/main/res/xml/blueos_countdown_widget_info.xml
 @@ -14,4 +14,4 @@

@@ -1,17 +1,17 @@
 [
   {
-    "datetime": 1796676540,
+    "datetime": 1797347142,
     "type": "UNOFFICIAL",
-    "version": "1.0.1",
+    "version": "1.1",
     "files": [
       {
-        "filename": "BlueOS-1.0.1-bluejay-20261207.zip",
-        "url": "https://github.com/m89wppy/BlueOS/releases/download/v1.0.1-bluejay/BlueOS-1.0.1-bluejay-20261207.zip",
-        "size": 1785614336,
-        "sha256": "0fb90b8eef7e77067bbd8e930b8e407e54eec6561b2bfc023a01ae14ebb89fec",
+        "filename": "BlueOS-1.1-bluejay-20261215.zip",
+        "url": "https://github.com/m89wppy/BlueOS/releases/download/v1.1-bluejay/BlueOS-1.1-bluejay-20261215.zip",
+        "size": 1792451794,
+        "sha256": "3ac93ca71e5ce84cbcc6bbd3870f1a0b4223a1556ee58ac7005e931de8caa6b3",
         "os_sdk_level": 37,
-        "os_patch_level": "2026-10-01",
-        "ota_property_files": "payload_metadata.bin:4794:161674,payload.bin:4794:1785606343,payload_properties.txt:1785611195:156,apex_info.pb:1988:1669,care_map.pb:3704:1043,metadata:69:677,metadata.pb:814:1126"
+        "os_patch_level": "2026-12-01",
+        "ota_property_files": "payload_metadata.bin:4786:161963,payload.bin:4786:1792443809,payload_properties.txt:1792448653:156,apex_info.pb:1977:1669,care_map.pb:3693:1046,metadata:69:677,metadata.pb:814:1115"
       }
     ]
   }

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 22:09:45 +0700
-Subject: [PATCH 6/6] BlueOS: packages/apps/DeskClock changes for 1.0
+Subject: [PATCH 6/8] BlueOS: packages/apps/DeskClock changes for 1.0
 
 ---
  AndroidManifest.xml                           |  11 +
@@ -14,7 +14,7 @@ Subject: [PATCH 6/6] BlueOS: packages/apps/DeskClock changes for 1.0
  create mode 100644 src/com/android/deskclock/alarms/BlueOSAlarmActivity.java
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index c0cb77c8d..8db952ad2 100644
+index c0cb77c..8db952a 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -105,6 +105,17 @@
@@ -36,7 +36,7 @@ index c0cb77c8d..8db952ad2 100644
          <!-- ============================================================== -->
  
 diff --git a/src/com/android/deskclock/AlarmClockFragment.java b/src/com/android/deskclock/AlarmClockFragment.java
-index fcb74854e..11e2134b3 100644
+index fcb7485..11e2134 100644
 --- a/src/com/android/deskclock/AlarmClockFragment.java
 +++ b/src/com/android/deskclock/AlarmClockFragment.java
 @@ -288,7 +288,7 @@ public final class AlarmClockFragment extends DeskClockFragment implements
@@ -50,7 +50,7 @@ index fcb74854e..11e2134b3 100644
                      new AlarmItemHolder(alarm, alarmInstance, mAlarmTimeClickHandler);
 diff --git a/src/com/android/deskclock/alarms/BlueOSAlarmActivity.java b/src/com/android/deskclock/alarms/BlueOSAlarmActivity.java
 new file mode 100644
-index 000000000..a929eb699
+index 0000000..a929eb6
 --- /dev/null
 +++ b/src/com/android/deskclock/alarms/BlueOSAlarmActivity.java
 @@ -0,0 +1,354 @@
@@ -409,7 +409,7 @@ index 000000000..a929eb699
 +}
 +
 diff --git a/src/com/android/deskclock/alarms/dataadapter/AlarmItemViewHolder.java b/src/com/android/deskclock/alarms/dataadapter/AlarmItemViewHolder.java
-index e7a4fc85f..1c7e18a19 100644
+index e7a4fc8..1c7e18a 100644
 --- a/src/com/android/deskclock/alarms/dataadapter/AlarmItemViewHolder.java
 +++ b/src/com/android/deskclock/alarms/dataadapter/AlarmItemViewHolder.java
 @@ -19,6 +19,7 @@ package com.android.deskclock.alarms.dataadapter;
@@ -462,7 +462,7 @@ index e7a4fc85f..1c7e18a19 100644
      }
  
 diff --git a/src/com/android/deskclock/alarms/dataadapter/CollapsedAlarmViewHolder.java b/src/com/android/deskclock/alarms/dataadapter/CollapsedAlarmViewHolder.java
-index 02e47ffa5..c6e8cca8e 100644
+index 02e47ff..c6e8cca 100644
 --- a/src/com/android/deskclock/alarms/dataadapter/CollapsedAlarmViewHolder.java
 +++ b/src/com/android/deskclock/alarms/dataadapter/CollapsedAlarmViewHolder.java
 @@ -78,7 +78,7 @@ public final class CollapsedAlarmViewHolder extends AlarmItemViewHolder {
@@ -475,7 +475,7 @@ index 02e47ffa5..c6e8cca8e 100644
          bindPreemptiveDismissButton(context, alarm, alarmInstance);
          bindAnnotations(alarm);
 diff --git a/src/com/android/deskclock/alarms/dataadapter/ExpandedAlarmViewHolder.java b/src/com/android/deskclock/alarms/dataadapter/ExpandedAlarmViewHolder.java
-index a3ae8382b..f2b76340f 100644
+index a3ae838..f2b7634 100644
 --- a/src/com/android/deskclock/alarms/dataadapter/ExpandedAlarmViewHolder.java
 +++ b/src/com/android/deskclock/alarms/dataadapter/ExpandedAlarmViewHolder.java
 @@ -153,7 +153,7 @@ public final class ExpandedAlarmViewHolder extends AlarmItemViewHolder {

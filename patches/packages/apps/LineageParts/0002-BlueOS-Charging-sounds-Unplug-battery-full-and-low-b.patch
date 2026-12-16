@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 12:58:27 +0200
-Subject: [PATCH 2/4] BlueOS: Charging sounds: Unplug, battery full and low
+Subject: [PATCH 2/5] BlueOS: Charging sounds: Unplug, battery full and low
  battery sounds
 
 One picker per event. The unplug and battery full sounds are played by frameworks/base (BlueOS patch), low battery by SystemUI. Defaults are the BlueOS Emoticon sounds.
@@ -33,10 +33,10 @@ index 0000000..4067c48
 +    <string name="blueos_low_battery_sound_title">Низкий заряд</string>
 +</resources>
 diff --git a/res/values-ru/strings.xml b/res/values-ru/strings.xml
-index b1d6638..ce3403c 100644
+index 45df1cc..116a2de 100644
 --- a/res/values-ru/strings.xml
 +++ b/res/values-ru/strings.xml
-@@ -460,8 +460,8 @@
+@@ -461,8 +461,8 @@
      <string name="charging_sounds_summary">Воспроизводить звук при подключении или отключении источника питания</string>
      <string name="power_notifications_vibrate_title">Вибросигнал</string>
      <string name="charging_sounds_ringtone_silent">Без звука</string>
@@ -62,10 +62,10 @@ index 0000000..4349e7e
 +    <string name="blueos_low_battery_sound_title">Low battery</string>
 +</resources>
 diff --git a/res/values/strings.xml b/res/values/strings.xml
-index 9a0010f..d7e499a 100644
+index 92ae00d..5c19ebb 100644
 --- a/res/values/strings.xml
 +++ b/res/values/strings.xml
-@@ -596,8 +596,8 @@
+@@ -597,8 +597,8 @@
      <string name="charging_sounds_summary">Play a sound when connecting or disconnecting a power source</string>
      <string name="power_notifications_vibrate_title">Vibrate</string>
      <string name="charging_sounds_ringtone_silent">Silent</string>

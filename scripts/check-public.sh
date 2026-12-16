@@ -9,7 +9,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 OWN_SOUNDS="media/audio/ui/BlueOS_Lock_Start.ogg media/audio/ui/BlueOS_Unlock_Start.ogg media/audio/ui/BlueOS_Lock_Fire.ogg media/audio/ui/BlueOS_Unlock_Fire.ogg media/chibi/sfx/BlueOS_Chibi_Pick.ogg media/chibi/sfx/BlueOS_Chibi_Hop.ogg media/chibi/sfx/BlueOS_Chibi_Land.ogg"
 bad=0
 game=$(find . -path ./.git -prune -o -type f \( -name '*.skel' -o -name '*.atlas' -o -name '*.wav' -o -name '*.ogg' \) -print \
-    | sed 's|^\./||' | while read -r f; do case " $OWN_SOUNDS " in *" $f "*) ;; *) echo "$f" ;; esac; done)
+    | sed 's|^\./||' | while read -r f; do case "$f" in libs/arona/assets/bluechan/*|media/bluechan/voice/*/*.ogg) ;; *) case " $OWN_SOUNDS " in *" $f "*) ;; *) echo "$f" ;; esac ;; esac; done)
 if [ -n "$game" ]; then
     echo "CHECK: a game file is in the tree:"; echo "$game"; bad=1
 fi
@@ -17,7 +17,7 @@ if find . -path ./.git -prune -o -type f -size +50M -print | grep -q .; then
     echo "CHECK: files over 50 MB:"; find . -path ./.git -prune -o -type f -size +50M -print; bad=1
 fi
 # binary files inside patches: only the recovery logo, the Moe digits and LineageOS' own deleted wallpapers
-others=$(grep -l 'GIT binary patch' -r patches | grep -vE 'bootable/recovery/|vendor/lineage/0003-|frameworks/base/001[01]-BlueOS-SystemUI-Moe' || true)
+others=$(grep -l 'GIT binary patch' -r patches | grep -vE 'bootable/recovery/|vendor/lineage/0003-|frameworks/base/001[01]-BlueOS-SystemUI-Moe|frameworks/base/0045-BlueOS-frameworks-base-changes-for-1\.1\.patch' || true)
 if [ -n "$others" ]; then echo "CHECK: pictures/binaries inside these patches — look at them:"; echo "$others"; bad=1; fi
 # Windows/WSL paths, plus your own ids (phone serial, other e-mails…) as extended regexes, one per line, in
 # ~/.config/blueos/private-patterns — kept out of the repository so the check itself doesn't publish them

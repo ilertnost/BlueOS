@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 13 Nov 2026 06:57:43 +0700
-Subject: [PATCH 6/6] =?UTF-8?q?BlueOS:=20SetupWizard:=20no=20=C2=ABContrib?=
+Subject: [PATCH 6/7] =?UTF-8?q?BlueOS:=20SetupWizard:=20no=20=C2=ABContrib?=
  =?UTF-8?q?ute=20diagnostic=20data=C2=BB=20=E2=80=94=20LineageOS=20statist?=
  =?UTF-8?q?ics=20stay=20off?=
 MIME-Version: 1.0

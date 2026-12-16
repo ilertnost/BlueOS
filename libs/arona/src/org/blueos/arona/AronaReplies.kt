@@ -44,8 +44,12 @@ object AronaReplies {
         val ru: String, val en: String, val ja: String,
         val zh: String = en, val ko: String = en, val hi: String = en, val es: String = en,
         val weather: Boolean = false,
+        val fixedText: String? = null,
+        val faceClip: String? = null,
+        val speechOgg: File? = null,
+        val absent: Boolean = false,
     ) {
-        fun text(lang: String) = when (lang) {
+        fun text(lang: String) = fixedText ?: when (lang) {
             "en" -> en
             "ja" -> ja
             "zh" -> zh
@@ -445,6 +449,7 @@ object AronaReplies {
 
     fun pick(context: Context, kind: Kind, c: Character = Character.ARONA): Line {
         val cr = context.contentResolver
+        if (c == Character.BLUECHAN) return BlueChanDialogue.pick(kind, BlueOSSettings.lang(cr))
         val table = if (c == Character.PLANA) PLANA else ARONA
         val all = table[kind] ?: table.getValue(if (kind == Kind.SIT_EXIT) Kind.TAP else Kind.PAT)
         if (kind == Kind.WAKE && c == Character.ARONA) holiday()?.let { if (Math.random() < 0.6) return it.random() }
@@ -473,6 +478,7 @@ object AronaReplies {
      * looked through one by one in spine-models/expressions.html), by the line's emotion; null = keep her face.
      */
     fun face(kind: Kind, line: Line, c: Character = Character.ARONA): String? {
+        if (c == Character.BLUECHAN) return BlueChanDialogue.face(kind, line)
         if (c == Character.PLANA) return planaFace(kind, line)
         if (kind == Kind.FALL) return "28"                     // a round, shocked eye
         if (kind == Kind.NOTIFICATION) return "20"
@@ -520,6 +526,7 @@ object AronaReplies {
     }
 
     private var player: MediaPlayer? = null
+    private var ownerToken: Any? = null
     private var stopObservingVolume: (() -> Unit)? = null
 
     private fun releasePlayer() {
@@ -527,39 +534,49 @@ object AronaReplies {
         stopObservingVolume = null
         val previous = player
         player = null
+        ownerToken = null
         previous?.release()
     }
 
     /** Stops active voice or SFX playback immediately (e.g. when hiding or unlocking). */
-    fun stop() {
-        releasePlayer()
+    fun stop() = releasePlayer()
+
+    /** Release only this host's speech, never speech from a different visible widget. */
+    fun stopOwned(owner: Any) {
+        if (ownerToken === owner) releasePlayer()
     }
 
-    /** True while a voice/SFX MediaPlayer instance is actively playing. */
+    /** True while a voice or SFX is actively playing. */
     fun isPlaying(): Boolean =
-        player?.let { runCatching { it.isPlaying }.getOrDefault(false) } == true
+            player?.let { runCatching { it.isPlaying }.getOrDefault(false) } == true
+
+    fun isPlayingOwned(owner: Any): Boolean = ownerToken === owner && isPlaying()
 
     /** A voice line that started playing: its file (path) and length (her mouth follows it). */
     data class Voice(val name: String, val ms: Int)
 
-    /**
-     * Plays the line by the user's choice: voice (or its SFX if the game has no voice for it), emotion SFX, or
-     * nothing. Follows vibrate and silent in ringer mode. Notifications use their own system sound.
-     * Returns the voice if one is playing now (not for SFX).
-     */
-    fun play(context: Context, kind: Kind, line: Line, c: Character = Character.ARONA): Voice? {
-        if (kind == Kind.NOTIFICATION) return null
+    /** Honors voice/SFX/silent, device mute and independent character volume for audio-capable hosts. */
+    @JvmOverloads
+    fun play(context: Context, kind: Kind, line: Line, c: Character = Character.ARONA,
+             owner: Any? = null): Voice? {
+        if (kind == Kind.NOTIFICATION || line.absent) return null
         val independent = BlueOSCharacterVolume.independent(context.contentResolver)
         val gain = BlueOSCharacterVolume.gain(context, independent)
-        if (gain == 0f) return null
-        val file = when (BlueOSSettings.int(context.contentResolver, BlueOSSettings.ARONA_VOICE)) {
-            0 -> line.voice?.let { File(c.voiceDir, "$it.ogg").takeIf(File::exists) } ?: line.sfx?.let { sfx(it) }
+        val mode = BlueOSSettings.int(context.contentResolver, BlueOSSettings.ARONA_VOICE)
+        if (gain <= 0f || mode == 2) {
+            if (owner != null) stopOwned(owner)
+            return null
+        }
+        val file = when (mode) {
+            0 -> if (c == Character.BLUECHAN) line.speechOgg else
+                line.voice?.let { File(c.voiceDir, "$it.ogg").takeIf(File::isFile) } ?: line.sfx?.let { sfx(it) }
             1 -> line.sfx?.let { sfx(it) }
             else -> null
         } ?: return null
-        if (!file.exists()) return null
+        if (!file.isFile) return null
         return try {
             releasePlayer()
+            ownerToken = owner
             val p = MediaPlayer().also { player = it }.apply {
                 setAudioAttributes(BlueOSCharacterVolume.attributes(
                     AudioAttributes.CONTENT_TYPE_SPEECH, independent))
@@ -573,13 +590,8 @@ object AronaReplies {
                 prepare()
                 start()
             }
-            stopObservingVolume = BlueOSCharacterVolume.observe(context) { newRoute, volume ->
-                if (player === p) {
-                    if (newRoute == independent) p.setVolume(volume, volume)
-                    else releasePlayer()
-                }
-            }
-            if (file.parent == c.voiceDir) Voice(file.path, p.duration) else null
+            observePlayback(context, independent, mode, { player === p }) { p.setVolume(it, it) }
+            if (file.extension.equals("ogg", ignoreCase = true)) Voice(file.path, p.duration) else null
         } catch (e: Exception) {
             releasePlayer()
             Log.w(TAG, "Can't play $file", e)
@@ -587,21 +599,41 @@ object AronaReplies {
         }
     }
 
+    private fun observePlayback(context: Context, independent: Boolean, mode: Int,
+                                active: () -> Boolean, gain: (Float) -> Unit) {
+        val unwatchMode = BlueOSSettings.observe(context, listOf(BlueOSSettings.ARONA_VOICE)) {
+            if (active() && BlueOSSettings.int(context.contentResolver, BlueOSSettings.ARONA_VOICE) != mode) {
+                releasePlayer()
+            }
+        }
+        val unwatchVolume = BlueOSCharacterVolume.observe(context) { newRoute, volume ->
+            if (active()) {
+                if (newRoute != independent || volume <= 0f) releasePlayer() else gain(volume)
+            }
+        }
+        stopObservingVolume = { unwatchMode(); unwatchVolume() }
+    }
+
     // ---------------------------------------------------------------- 0.7.1: loudness of the voices, for her mouth
 
     /** One loudness value per this many ms. */
     const val ENV_MS = 40
     private val envelopes = ConcurrentHashMap<String, FloatArray>()
-    private val warmed = ConcurrentHashMap.newKeySet<Character>()
+    private val warmed = ConcurrentHashMap.newKeySet<String>()
 
     /** Loudness 0…1 of a voice file (its path) every [ENV_MS] ms; null until decoded (in the background, [warmUp]). */
     fun envelope(path: String): FloatArray? = envelopes[path]
 
     /** Decodes every voice of [c] once per process, off the main thread (~50 short files). */
-    fun warmUp(c: Character = Character.ARONA) {
-        if (!warmed.add(c)) return
+    @JvmOverloads
+    fun warmUp(c: Character = Character.ARONA, locale: String? = null) {
+        // Blue-chan has 105 files. Warm only the chosen language on an audio-capable host.
+        if (c == Character.BLUECHAN && locale == null) return
+        val key = if (c == Character.BLUECHAN) c.name + ":" + BlueChanDialogue.language(locale!!) else c.name
+        if (!warmed.add(key)) return
         Thread({
-            val files = File(c.voiceDir).listFiles() ?: return@Thread
+            val files = if (c == Character.BLUECHAN) BlueChanDialogue.voices(locale!!) else
+                File(c.voiceDir).listFiles()?.filter { it.isFile && it.extension.equals("ogg", true) }.orEmpty()
             for (f in files) {
                 try {
                     envelopes[f.path] = decode(f)

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 23:24:30 +0700
-Subject: [PATCH 39/43] BlueOS: SystemUI: wallpaper jelly on the part of the
+Subject: [PATCH 39/45] BlueOS: SystemUI: wallpaper jelly on the part of the
  picture the screen shows, stronger motion, only on a still wallpaper
 
 Fingers were mapped onto the whole picture's width (a wide picture: 1.6x off); the
@@ -17,7 +17,7 @@ Change-Id: I89ed784f647ff7d0ce2fdc39ed8ef6caeea840a9
  2 files changed, 99 insertions(+), 12 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index 8d42f3a866de..09c49e0d7230 100644
+index 8d42f3a86..09c49e0d7 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -154,8 +154,33 @@ class BlueOSWallpaperWeather(
@@ -141,7 +141,7 @@ index 8d42f3a866de..09c49e0d7230 100644
          private const val RAIN = 1
          private const val SNOW = 2
 diff --git a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
-index 35079078d5b2..216c9e7b38bc 100644
+index 35079078d..216c9e7b3 100644
 --- a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 +++ b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 @@ -292,16 +292,34 @@ public class ImageWallpaper extends WallpaperService {

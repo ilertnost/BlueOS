@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 22:47:32 +0700
-Subject: [PATCH 20/25] BlueOS: pass home screen touches to the jelly wallpaper
+Subject: [PATCH 20/28] BlueOS: pass home screen touches to the jelly wallpaper
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Change-Id: I2c88a0ee06b94282d0c236763ef39c70fabc01c6
@@ -13,7 +13,7 @@ Change-Id: I2c88a0ee06b94282d0c236763ef39c70fabc01c6
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 new file mode 100644
-index 0000000000..ffbd6974ec
+index 0000000..ffbd697
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 @@ -0,0 +1,62 @@
@@ -80,7 +80,7 @@ index 0000000000..ffbd6974ec
 +    }
 +}
 diff --git a/src/com/android/launcher3/touch/WorkspaceTouchListener.java b/src/com/android/launcher3/touch/WorkspaceTouchListener.java
-index b2a5e3d1bb..248338722a 100644
+index b2a5e3d..2483387 100644
 --- a/src/com/android/launcher3/touch/WorkspaceTouchListener.java
 +++ b/src/com/android/launcher3/touch/WorkspaceTouchListener.java
 @@ -94,6 +94,8 @@ public class WorkspaceTouchListener extends GestureDetector.SimpleOnGestureListe

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 13 Nov 2026 13:37:09 +0700
-Subject: [PATCH 41/43] BlueOS: wallpaper frames ~2x cheaper; the weather keeps
+Subject: [PATCH 41/45] BlueOS: wallpaper frames ~2x cheaper; the weather keeps
  moving while swiping; the jelly redraws only its box
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,7 +28,7 @@ Change-Id: Ib73a4286433e11381a50e5a95fe4c091893f43b6
  2 files changed, 210 insertions(+), 107 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index 838a744d288c..7e541f22eace 100644
+index 838a744d2..7e541f22e 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -77,8 +77,8 @@ import org.blueos.arona.Weather
@@ -476,7 +476,7 @@ index 838a744d288c..7e541f22eace 100644
  
      private fun smooth(e0: Float, e1: Float, x: Float): Float {
 diff --git a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
-index 216c9e7b38bc..1d467fb0607e 100644
+index 216c9e7b3..1d467fb06 100644
 --- a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 +++ b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 @@ -216,8 +216,9 @@ public class ImageWallpaper extends WallpaperService {

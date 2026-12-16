@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 06:30:26 +0100
-Subject: [PATCH 03/25] =?UTF-8?q?BlueOS:=20Launcher3:=200.7.1=20fixes=20?=
+Subject: [PATCH 03/28] =?UTF-8?q?BlueOS:=20Launcher3:=200.7.1=20fixes=20?=
  =?UTF-8?q?=E2=80=94=20materials=20stay,=20real=20glass=20blur=20+=20blur?=
  =?UTF-8?q?=20slider,=20Arona=20widget=20pat/gaze/chip/text,=20readable=20?=
  =?UTF-8?q?new=20widgets,=20no=20reload=20on=20material=20change?=
@@ -30,7 +30,7 @@ Change-Id: I93f7a3912686090458f6e77d87e5e8c1c2c1283a
  9 files changed, 268 insertions(+), 52 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index c1f646c280..ae73216b2f 100644
+index c1f646c..ae73216 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -14,4 +14,31 @@
@@ -66,7 +66,7 @@ index c1f646c280..ae73216b2f 100644
 +    </string-array>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index d72c27a691..0dba839c5c 100644
+index d72c27a..0dba839 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -17,4 +17,32 @@
@@ -103,7 +103,7 @@ index d72c27a691..0dba839c5c 100644
 +    </string-array>
  </resources>
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index f335e4c001..b1bd5df856 100644
+index f335e4c..b1bd5df 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -4,6 +4,7 @@ import android.appwidget.AppWidgetHostView
@@ -323,7 +323,7 @@ index f335e4c001..b1bd5df856 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSIcons.kt b/src/com/android/launcher3/blueos/BlueOSIcons.kt
-index e1c9c116a5..895f423c96 100644
+index e1c9c11..895f423 100644
 --- a/src/com/android/launcher3/blueos/BlueOSIcons.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 @@ -26,4 +26,11 @@ object BlueOSIcons {
@@ -339,7 +339,7 @@ index e1c9c116a5..895f423c96 100644
 +    }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index 6feb063fc5..3f851885db 100644
+index 6feb063..3f85188 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -73,8 +73,11 @@ class BlueOSWeatherWidgetView(context: Context) : LauncherAppWidgetHostView(cont
@@ -382,7 +382,7 @@ index 6feb063fc5..3f851885db 100644
          Choreographer.getInstance().postFrameCallback(this)
      }
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
-index cce5807b74..4a91b82965 100644
+index cce5807..4a91b82 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -15,6 +15,7 @@ import android.graphics.RadialGradient
@@ -588,7 +588,7 @@ index cce5807b74..4a91b82965 100644
      }
  }
 diff --git a/src/com/android/launcher3/graphics/ThemeManager.kt b/src/com/android/launcher3/graphics/ThemeManager.kt
-index eb0ad9163b..4c3488981d 100644
+index eb0ad91..4c34889 100644
 --- a/src/com/android/launcher3/graphics/ThemeManager.kt
 +++ b/src/com/android/launcher3/graphics/ThemeManager.kt
 @@ -105,11 +105,19 @@ constructor(
@@ -614,7 +614,7 @@ index eb0ad9163b..4c3488981d 100644
          lifecycle.addCloseable { unobserveBlueOS() }
          lifecycle.addCloseable {
 diff --git a/src/com/android/launcher3/views/BaseDragLayer.java b/src/com/android/launcher3/views/BaseDragLayer.java
-index e354bfd797..6c12534592 100644
+index e354bfd..6c12534 100644
 --- a/src/com/android/launcher3/views/BaseDragLayer.java
 +++ b/src/com/android/launcher3/views/BaseDragLayer.java
 @@ -302,6 +302,8 @@ public abstract class BaseDragLayer<T extends Context & ActivityContext>
@@ -627,7 +627,7 @@ index e354bfd797..6c12534592 100644
              case ACTION_DOWN: {
                  if ((mTouchDispatchState & TOUCH_DISPATCHING_TO_VIEW_IN_PROGRESS) != 0) {
 diff --git a/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java b/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java
-index c5c529b54a..4f5ddabb95 100644
+index c5c529b..4f5ddab 100644
 --- a/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java
 +++ b/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java
 @@ -168,6 +168,9 @@ public class LauncherAppWidgetHostView extends BaseLauncherAppWidgetHostView

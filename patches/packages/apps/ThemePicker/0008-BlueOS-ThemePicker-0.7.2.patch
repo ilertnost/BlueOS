@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 16:19:42 +0100
-Subject: [PATCH 08/24] =?UTF-8?q?BlueOS:=20ThemePicker:=200.7.2=20?=
+Subject: [PATCH 08/26] =?UTF-8?q?BlueOS:=20ThemePicker:=200.7.2=20?=
  =?UTF-8?q?=E2=80=94=20=C2=AB=D0=9D=D0=B0=D0=BF=D0=B5=D0=B2=D0=B0=D0=B5?=
  =?UTF-8?q?=D1=82=20=D0=B2=D1=81=D0=BB=D1=83=D1=85=C2=BB,=20=C2=AB=D0=A6?=
  =?UTF-8?q?=D0=B2=D0=B5=D1=82=20=D1=82=D0=B5=D0=BA=D1=81=D1=82=D0=B0=20?=
@@ -19,7 +19,7 @@ Change-Id: If59bc9c47e0c8fc45ad7a4b8bc98e3a2833a892f
  3 files changed, 14 insertions(+)
 
 diff --git a/res/values-ru/blueos_07_strings.xml b/res/values-ru/blueos_07_strings.xml
-index 4fe82bf0..69976f20 100644
+index 4fe82bf..69976f2 100644
 --- a/res/values-ru/blueos_07_strings.xml
 +++ b/res/values-ru/blueos_07_strings.xml
 @@ -240,4 +240,9 @@
@@ -33,7 +33,7 @@ index 4fe82bf0..69976f20 100644
 +    <string name="blueos_s_tc_wall">По обоям под часами</string>
  </resources>
 diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
-index 97796501..d0e1be5e 100644
+index 9779650..d0e1be5 100644
 --- a/res/values/blueos_07_strings.xml
 +++ b/res/values/blueos_07_strings.xml
 @@ -240,4 +240,9 @@
@@ -47,7 +47,7 @@ index 97796501..d0e1be5e 100644
 +    <string name="blueos_s_tc_wall">By the wallpaper under the clock</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index e9aefedd..76902312 100644
+index e9aefed..7690231 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -132,6 +132,8 @@ class BlueOSSettingsActivity : Activity() {

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 18:04:40 +0100
-Subject: [PATCH 26/43] =?UTF-8?q?BlueOS:=20SystemUI:=20lock=20text=20?=
+Subject: [PATCH 26/45] =?UTF-8?q?BlueOS:=20SystemUI:=20lock=20text=20?=
  =?UTF-8?q?=C2=AB=D0=92=D1=81=D0=B5=D0=B3=D0=B4=D0=B0=20=D1=81=D0=B2=D0=B5?=
  =?UTF-8?q?=D1=82=D0=BB=D1=8B=D0=B9=C2=BB,=20the=20clock=20asks=20the=20sy?=
  =?UTF-8?q?stem=20for=20the=20theme?=
@@ -22,7 +22,7 @@ Change-Id: Iec7852bf5549eeb9b9ec54fc4a7aa7dbaabf1508
  2 files changed, 19 insertions(+), 12 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
-index 99a1fb61cca0..6a56222ffd10 100644
+index 99a1fb61c..6a56222ff 100644
 --- a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 +++ b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 @@ -268,12 +268,17 @@ constructor(
@@ -50,7 +50,7 @@ index 99a1fb61cca0..6a56222ffd10 100644
                  smallClock.updateTheme { it.copy(isDarkTheme = true) }
                  largeClock.updateTheme { it.copy(isDarkTheme = true) }
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
-index 1d173ffb6191..37fb00b5c578 100644
+index 1d173ffb6..37fb00b5c 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 @@ -102,9 +102,10 @@ public class KeyguardSliceViewController extends ViewController<KeyguardSliceVie

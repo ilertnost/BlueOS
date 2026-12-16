@@ -1,0 +1,217 @@
+bluechan.png
+size: 1024,2048
+filter: Linear,Linear
+repeat: none
+pma: false
+L_Leg
+bounds: 4,4,116,590
+R_Leg
+bounds: 4,602,111,590
+Jacket_L_Panel
+bounds: 4,1200,110,417
+Jacket_R_Panel
+bounds: 4,1625,118,407
+Skirt_C
+bounds: 122,1200,196,333
+Skirt_L
+bounds: 130,1541,136,326
+Skirt_R
+bounds: 274,1541,142,325
+Skirt_Back
+bounds: 123,602,298,301
+Jacket_Back
+bounds: 130,1875,257,168
+Torso_Blouse
+bounds: 123,911,171,240
+R_Arm_Upper
+bounds: 302,911,137,240
+L_Arm_Upper
+bounds: 326,1159,112,240
+B_Hair_L
+bounds: 128,4,95,238
+B_Hair_R
+bounds: 128,250,94,233
+R_Hair_Side
+bounds: 230,250,68,229
+L_Hair_Side
+bounds: 231,4,53,217
+B_Hair_Main
+bounds: 292,4,187,215
+F_Hair_Bangs
+bounds: 395,1874,205,168
+Head_Base
+bounds: 306,227,151,202
+R_Arm_Lower
+bounds: 424,1407,143,202
+L_Arm_Lower
+bounds: 446,1159,127,201
+Sailor_Collar
+bounds: 306,437,164,127
+Halo_Happy
+bounds: 128,491,151,69
+Halo_Panic
+bounds: 465,227,151,69
+Halo_Glow
+bounds: 465,304,151,68
+Halo_Focus
+bounds: 487,4,141,58
+Halo_Normal
+bounds: 487,70,141,58
+Halo_Sleep
+bounds: 487,136,141,58
+L_Shoe
+bounds: 424,1617,93,133
+R_Shoe
+bounds: 525,1617,93,133
+Face_Panic_Lines
+bounds: 424,1758,125,69
+Face_Blush
+bounds: 465,380,125,37
+Face_Pat_Blush
+bounds: 557,1758,125,36
+R_Hand_Open
+bounds: 326,1407,50,122
+L_Hand_Open
+bounds: 575,1368,50,119
+Ribbon_L
+bounds: 575,1495,55,108
+Neck
+bounds: 626,1611,81,107
+Ribbon_R
+bounds: 608,1802,50,92
+Ahoge
+bounds: 608,1902,70,62
+R_Cuff
+bounds: 608,1972,60,50
+L_Cuff
+bounds: 676,1972,57,51
+L_Eye_Lid_Focus
+bounds: 626,1726,57,24
+L_Eye_Lid_Open
+bounds: 128,572,57,22
+L_Eye_Lid_Sad
+bounds: 193,568,56,26
+L_Eye_Lid_Half
+bounds: 446,1368,56,24
+R_Eye_Lid_Open
+bounds: 510,1368,54,24
+L_Eyebrow_Neutral
+bounds: 608,2030,54,14
+R_Eye_Lid_Sad
+bounds: 424,1835,53,30
+R_Eye_Lid_Focus
+bounds: 485,1835,53,28
+R_Eye_Lid_Half
+bounds: 546,1835,53,27
+L_Eye_Lid_Wink
+bounds: 123,1159,53,25
+L_Eye_Lid_Close_Pat
+bounds: 257,572,53,22
+L_Eye_Lid_Close_Calm
+bounds: 318,572,53,21
+L_Eyebrow_Worried
+bounds: 487,202,53,15
+L_Eye_Lid_Close_Happy
+bounds: 184,1159,52,28
+R_Eye_Lid_Wink
+bounds: 379,572,52,22
+L_Eyebrow_Focused
+bounds: 244,1159,52,20
+L_Eyebrow_Relaxed
+bounds: 231,229,52,11
+Hairpin_Wing
+bounds: 666,1802,48,51
+R_Eye_Lid_Close_Calm
+bounds: 666,1861,51,23
+R_Eye_Lid_Close_Pat
+bounds: 690,1758,51,20
+R_Eye_Lid_Close_Happy
+bounds: 722,1786,50,27
+R_Eyebrow_Focused
+bounds: 548,202,49,15
+R_Eyebrow_Neutral
+bounds: 691,1726,48,19
+L_Eye_White
+bounds: 686,1892,47,33
+R_Eyebrow_Worried
+bounds: 686,1933,47,27
+R_Eyebrow_Relaxed
+bounds: 605,202,47,15
+R_Eye_White
+bounds: 722,1821,46,30
+Entry_Badge
+bounds: 741,1859,44,36
+R_Eye_Lid_Close_Squeeze
+bounds: 776,1821,41,28
+L_Eye_Lid_Close_Shock
+bounds: 741,1903,36,40
+L_Eyebrow_Happy
+bounds: 670,2031,40,11
+R_Eye_Lid_Close_Shock
+bounds: 741,1951,37,39
+L_Eye_Lid_Close_Squeeze
+bounds: 785,1903,39,28
+R_Eyebrow_Happy
+bounds: 557,1802,39,16
+R_Eye_Iris
+bounds: 793,1857,30,38
+R_Eye_Lid_Panic_Spiral
+bounds: 741,1998,34,37
+L_Eye_Lid_Panic_Spiral
+bounds: 783,1998,33,37
+L_Eye_Iris
+bounds: 384,1407,29,36
+L_Eyebrow_Surprised
+bounds: 786,1939,35,13
+Mouse_08
+bounds: 786,1960,33,20
+R_Eyebrow_Surprised
+bounds: 824,1988,33,16
+R_Eye_Iris_Soft
+bounds: 824,2012,30,32
+Mouse_04
+bounds: 384,1451,31,18
+Mouse_01
+bounds: 384,1477,31,11
+L_Eye_Iris_Soft
+bounds: 862,2012,29,30
+Mouse_05
+bounds: 384,1496,28,15
+L_Eye_Pupil_Star
+bounds: 829,1939,27,27
+Ribbon_Pin
+bounds: 636,4,27,27
+R_Eye_Pupil_Star
+bounds: 636,39,26,27
+R_Eye_Iris_Surprise
+bounds: 636,74,22,27
+L_Eye_Iris_Surprise
+bounds: 636,109,21,26
+R_Ear
+bounds: 636,143,20,26
+L_Ear
+bounds: 429,602,15,25
+Mouse_06
+bounds: 384,1519,24,10
+Mouse_Focus
+bounds: 690,1786,22,7
+Mouse_07
+bounds: 636,177,20,9
+Sweat_01
+bounds: 304,1159,12,18
+R_Eye_Pupil
+bounds: 287,487,10,18
+Mouse_03
+bounds: 439,572,15,17
+R_Eye_Lower
+bounds: 429,635,17,15
+Mouse_02
+bounds: 452,597,17,12
+L_Eye_Lower
+bounds: 462,572,15,16
+L_Eye_Pupil
+bounds: 287,513,10,15
+R_Eye_Pupil_Surprise
+bounds: 287,536,9,14
+L_Eye_Pupil_Surprise
+bounds: 725,1859,8,12

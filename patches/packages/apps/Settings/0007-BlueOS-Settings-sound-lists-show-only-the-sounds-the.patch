@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 22:08:22 +0100
-Subject: [PATCH 07/19] BlueOS: Settings: sound lists show only the sounds the
+Subject: [PATCH 07/21] BlueOS: Settings: sound lists show only the sounds the
  build has
 
 Screen lock and touch sound list only packs whose files exist; a missing
@@ -16,7 +16,7 @@ Change-Id: I374764a3ed7b37753a2e005e1131dc9a14b941a1
  2 files changed, 49 insertions(+), 4 deletions(-)
 
 diff --git a/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java b/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
-index 1394b8158c6..0f9d294bcad 100644
+index 1394b81..0f9d294 100644
 --- a/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
 +++ b/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
 @@ -15,6 +15,10 @@ import androidx.preference.PreferenceScreen;
@@ -66,7 +66,7 @@ index 1394b8158c6..0f9d294bcad 100644
          return STOCK;
      }
 diff --git a/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java b/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
-index 2ec31fcd422..eaf2127c96c 100644
+index 2ec31fc..eaf2127 100644
 --- a/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
 +++ b/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
 @@ -16,6 +16,10 @@ import androidx.preference.PreferenceScreen;

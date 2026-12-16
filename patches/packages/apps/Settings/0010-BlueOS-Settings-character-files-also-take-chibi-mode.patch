@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 8 Nov 2026 16:37:08 +0700
-Subject: [PATCH 10/19] BlueOS: Settings: character files also take chibi
+Subject: [PATCH 10/21] BlueOS: Settings: character files also take chibi
  models (.glb)
 
 Every glTF 2 .glb with a skin and the Cafe_Idle/Cafe_Walk animations in the picked folder or zip goes to /data/misc/blueos/chibi; others are reported as skipped.
@@ -15,7 +15,7 @@ Change-Id: Iadbd6300c9f933fc45349d9a9186bad185e6657d
  3 files changed, 60 insertions(+), 3 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 2bd0a6ba172..4a7ec979b61 100644
+index 2bd0a6b..4a7ec97 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -70,6 +70,8 @@
@@ -28,7 +28,7 @@ index 2bd0a6ba172..4a7ec979b61 100644
      <string name="blueos_assets_g_ui">Звуки блокировки и касания</string>
      <string name="blueos_assets_g_ringtones">Мелодии звонка</string>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 56048608fb4..17d69fe56e7 100644
+index 5604860..17d69fe 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -76,6 +76,9 @@
@@ -42,7 +42,7 @@ index 56048608fb4..17d69fe56e7 100644
      <string name="blueos_assets_g_ui">Lock and touch sounds</string>
      <string name="blueos_assets_g_ringtones">Ringtones</string>
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index 4e8422c00dc..1a161a36534 100644
+index 4e8422c..1a161a3 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -294,7 +294,9 @@ class BlueOSAssetsActivity : Activity() {

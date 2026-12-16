@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: BlueOS <blueos@localhost>
 Date: Thu, 12 Nov 2026 14:51:39 +0700
-Subject: [PATCH 15/19] BlueOS: Settings: character files add BlueOS wallpapers
+Subject: [PATCH 15/21] BlueOS: Settings: character files add BlueOS wallpapers
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Change-Id: I9f38b3c8fed96aace5dd894927144c9d338976b0
@@ -12,7 +12,7 @@ Change-Id: I9f38b3c8fed96aace5dd894927144c9d338976b0
  3 files changed, 24 insertions(+), 2 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 2d5993889a2..651ffc7cf08 100644
+index 2d59938..651ffc7 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -49,7 +49,7 @@
@@ -34,7 +34,7 @@ index 2d5993889a2..651ffc7cf08 100644
      <string name="blueos_assets_del_msg">Удалить всё добавленное (файлов: <xliff:g id="count" example="72">%d</xliff:g>) или выбрать, что именно? Каждый пункт удаляется вместе со своим голосом.</string>
      <string name="blueos_assets_del_all">Удалить всё</string>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index d4864c4c8e3..a55f6bcfda3 100644
+index d4864c4..a55f6bc 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -55,7 +55,7 @@
@@ -57,7 +57,7 @@ index d4864c4c8e3..a55f6bcfda3 100644
      <string name="blueos_assets_del_msg">Remove everything you added (<xliff:g id="count" example="72">%d</xliff:g> files) or choose what exactly? Each item goes together with its voice.</string>
      <string name="blueos_assets_del_all">Remove everything</string>
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index d627f5cba46..39a70f49185 100644
+index d627f5c..39a70f4 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -568,6 +568,16 @@ class BlueOSAssetsActivity : Activity() {

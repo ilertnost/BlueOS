@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 02:29:38 +0700
-Subject: [PATCH 19/24] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=9B?=
+Subject: [PATCH 19/26] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=9B?=
  =?UTF-8?q?=D0=BE=D0=B1=D0=B1=D0=B8=C2=BB=20settings=20=E2=80=94=20intro,?=
  =?UTF-8?q?=20orientation,=20frame,=20sound?=
 MIME-Version: 1.0
@@ -18,7 +18,7 @@ Change-Id: I6709ca41e09382581a571bfd5158e06677d3bdf6
  4 files changed, 184 insertions(+), 1 deletion(-)
 
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
-index 9317d606..207bbf52 100644
+index 9317d60..207bbf5 100644
 --- a/res/values-ru/blueos_09_strings.xml
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -55,4 +55,55 @@
@@ -78,7 +78,7 @@ index 9317d606..207bbf52 100644
 +    <string name="blueos_s_lobby_fps_30">Обычно</string>
  </resources>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
-index db421da5..53d2a3b7 100644
+index db421da..53d2a3b 100644
 --- a/res/values/blueos_09_strings.xml
 +++ b/res/values/blueos_09_strings.xml
 @@ -56,4 +56,55 @@
@@ -138,7 +138,7 @@ index db421da5..53d2a3b7 100644
 +    <string name="blueos_s_lobby_fps_30">Normal</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index b7c930ed..0d9f178d 100644
+index b7c930e..0d9f178 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -29,6 +29,7 @@ enum class BlueOSCustomizationOption(val page: String, val title: Int, val desc:
@@ -258,7 +258,7 @@ index b7c930ed..0d9f178d 100644
          }
          // rows between two section titles form one group: rounded at its ends, 2 dp apart (SettingsLib expressive)
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index 8b663b49..6e3b08c3 100644
+index 8b663b4..6e3b08c 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -127,6 +127,8 @@ constructor(

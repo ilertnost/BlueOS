@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 09:53:34 +0100
-Subject: [PATCH 18/43] BlueOS: SystemUI: Widgets 0.6.1
+Subject: [PATCH 18/45] BlueOS: SystemUI: Widgets 0.6.1
 
 - Every widget keeps an 8 dp margin inside its cells (the card sat edge
   to edge, so widgets touched each other and the screen edge on any grid).
@@ -35,7 +35,7 @@ Change-Id: I41fccb694b7ce0cf8ed01d6e77dbc6bfe014f750
  19 files changed, 843 insertions(+), 742 deletions(-)
 
 diff --git a/packages/SystemUI/res/layout/blueos_battery_widget_large.xml b/packages/SystemUI/res/layout/blueos_battery_widget_large.xml
-index ad9ad593b13a..4c66ee015128 100644
+index ad9ad593b..4c66ee015 100644
 --- a/packages/SystemUI/res/layout/blueos_battery_widget_large.xml
 +++ b/packages/SystemUI/res/layout/blueos_battery_widget_large.xml
 @@ -1,103 +1,111 @@
@@ -222,7 +222,7 @@ index ad9ad593b13a..4c66ee015128 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_battery_widget_medium.xml b/packages/SystemUI/res/layout/blueos_battery_widget_medium.xml
-index 365f8219bd65..b48449091732 100644
+index 365f8219b..b48449091 100644
 --- a/packages/SystemUI/res/layout/blueos_battery_widget_medium.xml
 +++ b/packages/SystemUI/res/layout/blueos_battery_widget_medium.xml
 @@ -1,105 +1,113 @@
@@ -405,7 +405,7 @@ index 365f8219bd65..b48449091732 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_battery_widget_small.xml b/packages/SystemUI/res/layout/blueos_battery_widget_small.xml
-index ac7e85b6eda5..f32bc9aa7d5a 100644
+index ac7e85b6e..f32bc9aa7 100644
 --- a/packages/SystemUI/res/layout/blueos_battery_widget_small.xml
 +++ b/packages/SystemUI/res/layout/blueos_battery_widget_small.xml
 @@ -1,39 +1,47 @@
@@ -485,7 +485,7 @@ index ac7e85b6eda5..f32bc9aa7d5a 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml b/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml
-index fbeeffc37b8f..68895fc828dc 100644
+index fbeeffc37..68895fc82 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml
 @@ -1,23 +1,31 @@
@@ -534,7 +534,7 @@ index fbeeffc37b8f..68895fc828dc 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_full.xml b/packages/SystemUI/res/layout/blueos_eq_widget_full.xml
-index dd8097537249..bc3cfd5a7556 100644
+index dd8097537..bc3cfd5a7 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_full.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_full.xml
 @@ -1,102 +1,110 @@
@@ -728,7 +728,7 @@ index dd8097537249..bc3cfd5a7556 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_ring.xml b/packages/SystemUI/res/layout/blueos_eq_widget_ring.xml
-index 36579b808d02..91cbd0f287ba 100644
+index 36579b808..91cbd0f28 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_ring.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_ring.xml
 @@ -1,23 +1,31 @@
@@ -777,7 +777,7 @@ index 36579b808d02..91cbd0f287ba 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_wave.xml b/packages/SystemUI/res/layout/blueos_eq_widget_wave.xml
-index fbdedd94b6f1..1f7177687b45 100644
+index fbdedd94b..1f7177687 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_wave.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_wave.xml
 @@ -1,43 +1,51 @@
@@ -863,7 +863,7 @@ index fbdedd94b6f1..1f7177687b45 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget_large.xml b/packages/SystemUI/res/layout/blueos_media_widget_large.xml
-index 093b94f3184d..bfaadc2d2643 100644
+index 093b94f31..bfaadc2d2 100644
 --- a/packages/SystemUI/res/layout/blueos_media_widget_large.xml
 +++ b/packages/SystemUI/res/layout/blueos_media_widget_large.xml
 @@ -1,153 +1,161 @@
@@ -1159,7 +1159,7 @@ index 093b94f3184d..bfaadc2d2643 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget_small.xml b/packages/SystemUI/res/layout/blueos_media_widget_small.xml
-index 2d0156b8bca4..188a25f92280 100644
+index 2d0156b8b..188a25f92 100644
 --- a/packages/SystemUI/res/layout/blueos_media_widget_small.xml
 +++ b/packages/SystemUI/res/layout/blueos_media_widget_small.xml
 @@ -1,71 +1,79 @@
@@ -1299,7 +1299,7 @@ index 2d0156b8bca4..188a25f92280 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget_square.xml b/packages/SystemUI/res/layout/blueos_media_widget_square.xml
-index da22fb4f0f81..fe90b1727407 100644
+index da22fb4f0..fe90b1727 100644
 --- a/packages/SystemUI/res/layout/blueos_media_widget_square.xml
 +++ b/packages/SystemUI/res/layout/blueos_media_widget_square.xml
 @@ -1,76 +1,84 @@
@@ -1448,7 +1448,7 @@ index da22fb4f0f81..fe90b1727407 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget_wide.xml b/packages/SystemUI/res/layout/blueos_media_widget_wide.xml
-index 21948f724a13..86ff82933071 100644
+index 21948f724..86ff82933 100644
 --- a/packages/SystemUI/res/layout/blueos_media_widget_wide.xml
 +++ b/packages/SystemUI/res/layout/blueos_media_widget_wide.xml
 @@ -1,109 +1,117 @@
@@ -1659,7 +1659,7 @@ index 21948f724a13..86ff82933071 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml b/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml
-index 7dca10c15f51..e4cdcff76859 100644
+index 7dca10c15..e4cdcff76 100644
 --- a/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml
 +++ b/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml
 @@ -4,9 +4,9 @@
@@ -1696,7 +1696,7 @@ index 7dca10c15f51..e4cdcff76859 100644
              android:fontFamily="google-sans-text"
              android:singleLine="true"
 diff --git a/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml b/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml
-index b1a71be377ba..a66d7454799e 100644
+index b1a71be37..a66d74547 100644
 --- a/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml
 +++ b/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml
 @@ -4,9 +4,9 @@
@@ -1733,7 +1733,7 @@ index b1a71be377ba..a66d7454799e 100644
              android:fontFamily="google-sans-text"
              android:singleLine="true"
 diff --git a/packages/SystemUI/res/layout/blueos_toggles_widget.xml b/packages/SystemUI/res/layout/blueos_toggles_widget.xml
-index cfe5ccadeb72..c08196e194bd 100644
+index cfe5ccade..c08196e19 100644
 --- a/packages/SystemUI/res/layout/blueos_toggles_widget.xml
 +++ b/packages/SystemUI/res/layout/blueos_toggles_widget.xml
 @@ -1,110 +1,118 @@
@@ -1945,7 +1945,7 @@ index cfe5ccadeb72..c08196e194bd 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
-index c76c03c39a5d..626d525c003f 100644
+index c76c03c39..626d525c0 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 @@ -104,6 +104,7 @@ internal object BlueOSBatteryWidget {
@@ -1957,7 +1957,7 @@ index c76c03c39a5d..626d525c003f 100644
          val provider = ComponentName(app, BlueOSBatteryWidgetProvider::class.java)
          if (wm.getAppWidgetIds(provider).isEmpty() || level < 0) return
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
-index 21ebf4e8761a..f1b01af9d9e8 100644
+index 21ebf4e87..f1b01af9d 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 @@ -86,7 +86,6 @@ internal object BlueOSMediaWidget {
@@ -2008,7 +2008,7 @@ index 21ebf4e8761a..f1b01af9d9e8 100644
                  rv.setBitmap(R.id.blueos_eq_view, "setArtwork", art)
              }
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
-index b635e3362064..17cdb1662a8c 100644
+index b635e3362..17cdb1662 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 @@ -82,6 +82,7 @@ internal object BlueOSSummaryWidget {
@@ -2020,7 +2020,7 @@ index b635e3362064..17cdb1662a8c 100644
          val provider = ComponentName(app, BlueOSSummaryWidgetProvider::class.java)
          if (wm.getAppWidgetIds(provider).isEmpty()) return
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
-index 1967403f0160..bc5db221869d 100644
+index 1967403f0..bc5db2218 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 @@ -184,6 +184,7 @@ internal object BlueOSTogglesWidget {
@@ -2032,7 +2032,7 @@ index 1967403f0160..bc5db221869d 100644
          val provider = ComponentName(app, BlueOSTogglesWidgetProvider::class.java)
          if (wm.getAppWidgetIds(provider).isEmpty()) return
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
-index d18040d6ab06..1c79d0c40e1b 100644
+index d18040d6a..1c79d0c40 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 @@ -24,6 +24,7 @@ import android.database.ContentObserver

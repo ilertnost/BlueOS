@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 12:38:01 +0100
-Subject: [PATCH 29/43] BlueOS: SystemUI: wallpaper equalizer moves while
+Subject: [PATCH 29/45] BlueOS: SystemUI: wallpaper equalizer moves while
  swiping, lock weather icon colour
 
 - While the home screen moves the weather holds its frame (for the GPU);
@@ -21,7 +21,7 @@ Change-Id: I524a6291fbea585a06ba82aca318576a0c59cf6f
  2 files changed, 73 insertions(+), 7 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
-index a7273986743b..8cc0ccb31884 100644
+index a72739867..8cc0ccb31 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 @@ -690,10 +690,19 @@ public class KeyguardSliceView extends LinearLayout {
@@ -46,7 +46,7 @@ index a7273986743b..8cc0ccb31884 100644
              updatePadding();
          }
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index 9a745f43300c..331d56052f45 100644
+index 9a745f433..331d56052 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -445,16 +445,38 @@ class BlueOSWallpaperWeather(

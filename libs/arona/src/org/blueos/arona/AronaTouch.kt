@@ -28,7 +28,7 @@ class AronaTouch(
     private val arona: AronaView,
     /** Where the reply chip lives (a full-size FrameLayout above everything that contains [chip]). */
     private val host: () -> View,
-    private val chip: ReplyChip,
+    private val chip: ReplyChip?,
     /** Rects in [host] coordinates the chip must not cover (clock, halo…). */
     private val avoid: () -> List<RectF> = { emptyList() },
     private val isNight: () -> Boolean = { false },
@@ -42,6 +42,8 @@ class AronaTouch(
     private val outside: () -> RectF? = { null },
     /** 1.0.1: per-widget mute override (chip still appears, voice/sfx silenced). */
     private val muted: () -> Boolean = { false },
+    /** Host-managed caption (e.g. Updater); lets a narrow surface keep the chip outside the model. */
+    private val onLineShown: ((AronaReplies.Line, AronaReplies.Kind, Long) -> Unit)? = null,
 ) {
     private val ctx = arona.context
     private val dp = ctx.resources.displayMetrics.density
@@ -54,6 +56,21 @@ class AronaTouch(
     private var active = false
     private var grabbed = false
     private var gazing = false
+
+    /** Discard an unfinished gesture when its owner loses the foreground. */
+    fun cancelInteraction() {
+        handler.removeCallbacks(gazeEnd)
+        handler.removeCallbacks(sleepAgain)
+        val hadGesture = active || gazing || arona.touchMode != AronaView.NONE
+        active = false
+        gazing = false
+        kind = AronaView.NONE
+        if (grabbed) {
+            grabbed = false
+            grab(false)
+        }
+        if (hadGesture) arona.end()
+    }
 
     fun onTouch(e: MotionEvent): Boolean {
         val cr = ctx.contentResolver
@@ -109,7 +126,8 @@ class AronaTouch(
                     if (arona.sleeping) {
                         say(AronaReplies.Kind.SLEEP_WAKE)
                         arona.setSleeping(false)
-                        handler.postDelayed({ if (isNight()) arona.setSleeping(true) }, 6000)
+                        handler.removeCallbacks(sleepAgain)
+                        handler.postDelayed(sleepAgain, 6000)
                     } else say(AronaReplies.Kind.PAT)
                     touched()
                 } else if (quick) {
@@ -146,10 +164,18 @@ class AronaTouch(
     }
 
     private val gazeEnd = Runnable { if (!active && !gazing) arona.end() }
+    private val sleepAgain = Runnable { if (isNight() && arona.isShown && !arona.frozen) arona.setSleeping(true) }
 
     private fun worldOf(rawX: Float, rawY: Float): FloatArray {
         val loc = IntArray(2).also { arona.getLocationOnScreen(it) }
         return arona.toWorld(rawX - loc[0], rawY - loc[1])
+    }
+
+    /** This surface went off-screen or changed characters: stop its own feedback only. */
+    fun cancelSpeech() {
+        AronaReplies.stopOwned(this)
+        arona.stopTalking()
+        chip?.dismissImmediate()
     }
 
     /**
@@ -162,21 +188,32 @@ class AronaTouch(
         if (at == null && (!arona.isAttachedToWindow || !arona.isShown || arona.frozen)) return
         if (at != null && (!at.isAttachedToWindow || !at.isShown)) return
         val h0 = host()
-        if (chip.parent == null || h0.width == 0) return
+        if ((chip?.parent == null && onLineShown == null) || h0.width == 0) return
         val c = arona.character
         val line = AronaReplies.pick(ctx, kind, c)
-        // 0.7.1: she opens her mouth with her voice, and her face shows the line's emotion
-        val voice = if (silent || muted()) null else AronaReplies.play(ctx, kind, line, c)
-        voice?.let { arona.talk(AronaReplies.envelope(it.name), it.ms) { AronaReplies.isPlaying() } }
-        if (at == null && !(arona.sleeping && kind == AronaReplies.Kind.SLEEP)) {
-            arona.face(AronaReplies.face(kind, line, c), maxOf((voice?.ms ?: 0) + 400L, 2600L))
+        if (line.absent) return
+        val noVoice = silent || muted()
+        if (noVoice) AronaReplies.stopOwned(this)
+        // Never start the envelope decoder or a player on a muted host.
+        if (!noVoice && c == Character.BLUECHAN &&
+            BlueOSSettings.int(ctx.contentResolver, BlueOSSettings.ARONA_VOICE) == 0 &&
+            BlueOSCharacterVolume.gain(ctx) > 0f) {
+            AronaReplies.warmUp(c, BlueOSSettings.lang(ctx.contentResolver))
         }
+        val voice = if (noVoice) null else AronaReplies.play(ctx, kind, line, c, owner = this)
+        voice?.let { arona.talk(AronaReplies.envelope(it.name), it.ms) { AronaReplies.isPlayingOwned(this) } }
+        val shownMs = maxOf((voice?.ms ?: 0) + 400L, 2600L)
+        if (at == null && !(arona.sleeping && kind == AronaReplies.Kind.SLEEP)) {
+            arona.face(AronaReplies.face(kind, line, c), shownMs)
+        }
+        onLineShown?.invoke(line, kind, shownMs)
+        val replyChip = chip?.takeIf { it.parent != null } ?: return
         val owner = at ?: arona
         val head = if (at is AronaDeskView) at.headRect(RectF()) else arona.headRect(RectF())
         val a = IntArray(2).also { owner.getLocationInWindow(it) }
         val h = IntArray(2).also { h0.getLocationInWindow(it) }
         head.offset((a[0] - h[0]).toFloat(), (a[1] - h[1]).toFloat())
-        chip.show(line, kind, head, avoid(), h0.width, h0.height, outside(), owner)
+        replyChip.show(line, kind, head, avoid(), h0.width, h0.height, outside(), owner)
     }
 }
 

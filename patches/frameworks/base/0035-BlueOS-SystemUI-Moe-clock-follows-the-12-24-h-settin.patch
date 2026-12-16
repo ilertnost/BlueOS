@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Wed, 11 Nov 2026 09:22:09 +0700
-Subject: [PATCH 35/43] BlueOS: SystemUI: Moe clock follows the 12/24 h setting
+Subject: [PATCH 35/45] BlueOS: SystemUI: Moe clock follows the 12/24 h setting
 
 BitmapClockViewController ignored onTimeFormatChanged / onTimeZoneChanged / onLocaleChanged, so its layers kept
 the "hh" formatter they are built with: 12 h on a 24 h phone. It now does what FlexClockTextViewController does.
@@ -13,7 +13,7 @@ Change-Id: I930555c9c4d3757ad1fd8011133d68194fddefd7
  1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt
-index f764aead2cc6..44e3970f6a1d 100644
+index f764aead2..44e3970f6 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt
 @@ -52,11 +52,22 @@ class BitmapClockViewController(

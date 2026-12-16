@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 00:06:19 +0200
-Subject: [PATCH 12/43] BlueOS: SystemUI: Tell the Clock app about wallpaper
+Subject: [PATCH 12/45] BlueOS: SystemUI: Tell the Clock app about wallpaper
  color changes
 
 The BlueOS halo clock widget (DeskClock) has no card and picks dark or light
@@ -14,7 +14,7 @@ Change-Id: I711a538d2302f8ed891943ac517cd8c8627ca50b
  1 file changed, 8 insertions(+)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
-index 495df3297a3e..2cf7afb0d397 100644
+index 495df3297..2cf7afb0d 100644
 --- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 +++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 @@ -131,6 +131,11 @@ public class ThemeOverlayController implements CoreStartable, Dumpable {

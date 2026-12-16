@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 04:49:34 +0100
-Subject: [PATCH 03/24] BlueOS: ThemePicker: Widget transparency slider
+Subject: [PATCH 03/26] BlueOS: ThemePicker: Widget transparency slider
 
 A slider under "Bright colors" in the palette sheet sets the Secure setting
 blueos_widget_transparency (0..100); SystemUI redraws the BlueOS widgets.
@@ -15,7 +15,7 @@ Change-Id: I7b6a7c8d269b707bd5b0401b21ddd9494c4208bf
  4 files changed, 68 insertions(+)
 
 diff --git a/res/layout/floating_sheet_colors.xml b/res/layout/floating_sheet_colors.xml
-index 40163ec6..636b7d92 100644
+index 40163ec..636b7d9 100644
 --- a/res/layout/floating_sheet_colors.xml
 +++ b/res/layout/floating_sheet_colors.xml
 @@ -75,6 +75,31 @@
@@ -51,7 +51,7 @@ index 40163ec6..636b7d92 100644
  
      <com.android.wallpaper.picker.customization.ui.view.FloatingToolbar
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index ec978eec..4116290e 100644
+index ec978ee..4116290 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -1,4 +1,5 @@
@@ -61,7 +61,7 @@ index ec978eec..4116290e 100644
 +    <string name="blueos_widget_transparency_title">Прозрачность виджетов BlueOS</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 5832b630..994eb57d 100644
+index 5832b63..994eb57 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -3,4 +3,6 @@
@@ -72,7 +72,7 @@ index 5832b630..994eb57d 100644
 +    <string name="blueos_widget_transparency_title">BlueOS widgets transparency</string>
  </resources>
 diff --git a/src/com/android/customization/picker/color/ui/binder/ColorsFloatingSheetBinder.kt b/src/com/android/customization/picker/color/ui/binder/ColorsFloatingSheetBinder.kt
-index 9d5d9896..448cf575 100644
+index 9d5d989..448cf57 100644
 --- a/src/com/android/customization/picker/color/ui/binder/ColorsFloatingSheetBinder.kt
 +++ b/src/com/android/customization/picker/color/ui/binder/ColorsFloatingSheetBinder.kt
 @@ -16,6 +16,7 @@

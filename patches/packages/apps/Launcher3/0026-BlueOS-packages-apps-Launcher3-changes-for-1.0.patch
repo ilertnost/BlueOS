@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 22:09:47 +0700
-Subject: [PATCH 25/25] BlueOS: packages/apps/Launcher3 changes for 1.0
+Subject: [PATCH 26/28] BlueOS: packages/apps/Launcher3 changes for 1.0
 
 ---
  Android.bp                                    |    6 +
@@ -104,7 +104,7 @@ Subject: [PATCH 25/25] BlueOS: packages/apps/Launcher3 changes for 1.0
  create mode 100644 src/com/android/launcher3/blueos/conversation/WakePhrase.kt
 
 diff --git a/Android.bp b/Android.bp
-index e643c0c662..0405f8c621 100644
+index e643c0c..0405f8c 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -378,6 +378,8 @@ android_app {
@@ -135,7 +135,7 @@ index e643c0c662..0405f8c621 100644
      manifest: "quickstep/AndroidManifest.xml",
      platform_apis: true,
 diff --git a/AndroidManifest-common.xml b/AndroidManifest-common.xml
-index 79f95ec9c3..592e8c0751 100644
+index 79f95ec..592e8c0 100644
 --- a/AndroidManifest-common.xml
 +++ b/AndroidManifest-common.xml
 @@ -31,7 +31,31 @@
@@ -226,7 +226,7 @@ index 79f95ec9c3..592e8c0751 100644
      </application>
  </manifest>
 diff --git a/proguard.flags b/proguard.flags
-index f6b119effa..447c9a2a61 100644
+index f6b119e..447c9a2 100644
 --- a/proguard.flags
 +++ b/proguard.flags
 @@ -78,3 +78,8 @@
@@ -239,7 +239,7 @@ index f6b119effa..447c9a2a61 100644
 +-keep class com.sun.jna.** { *; }
 +-dontwarn java.awt.**
 diff --git a/quickstep/src/com/android/launcher3/QuickstepTransitionManager.java b/quickstep/src/com/android/launcher3/QuickstepTransitionManager.java
-index 4fe7c2c5ad..71af819c5a 100644
+index 4fe7c2c..71af819 100644
 --- a/quickstep/src/com/android/launcher3/QuickstepTransitionManager.java
 +++ b/quickstep/src/com/android/launcher3/QuickstepTransitionManager.java
 @@ -204,6 +204,12 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
@@ -356,7 +356,7 @@ index 4fe7c2c5ad..71af819c5a 100644
              @Override
              public void onUpdate(float percent, boolean initOnly) {
 diff --git a/quickstep/src/com/android/launcher3/appprediction/PredictionRowView.java b/quickstep/src/com/android/launcher3/appprediction/PredictionRowView.java
-index 43b4056b1c..53a7ce9d9d 100644
+index 43b4056..53a7ce9 100644
 --- a/quickstep/src/com/android/launcher3/appprediction/PredictionRowView.java
 +++ b/quickstep/src/com/android/launcher3/appprediction/PredictionRowView.java
 @@ -259,6 +259,7 @@ public class PredictionRowView<T extends Context & ActivityContext>
@@ -368,7 +368,7 @@ index 43b4056b1c..53a7ce9d9d 100644
                  icon.setVisibility(predictionCount == 0 ? GONE : INVISIBLE);
              }
 diff --git a/quickstep/src/com/android/launcher3/model/QuickstepModelDelegate.java b/quickstep/src/com/android/launcher3/model/QuickstepModelDelegate.java
-index 3bbd5cb9fb..e84145fc6c 100644
+index 3bbd5cb..e84145f 100644
 --- a/quickstep/src/com/android/launcher3/model/QuickstepModelDelegate.java
 +++ b/quickstep/src/com/android/launcher3/model/QuickstepModelDelegate.java
 @@ -74,7 +74,7 @@ public class QuickstepModelDelegate extends ModelDelegate {
@@ -381,7 +381,7 @@ index 3bbd5cb9fb..e84145fc6c 100644
      final PredictorState mHotseatPredictionState = new PredictorState(
              CONTAINER_HOTSEAT_PREDICTION, "hotseat_predictions", DESKTOP_ICON_FLAG);
 diff --git a/quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java b/quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java
-index ea1949b625..ebbb61f7ee 100644
+index ea1949b..ebbb61f 100644
 --- a/quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java
 +++ b/quickstep/src/com/android/launcher3/uioverrides/QuickstepLauncher.java
 @@ -543,6 +543,9 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
@@ -395,7 +395,7 @@ index ea1949b625..ebbb61f7ee 100644
                  && (container == CONTAINER_HOTSEAT || container == CONTAINER_DESKTOP
                  || /* Folder */ container > 0)) {
 diff --git a/quickstep/src/com/android/quickstep/TaskShortcutFactory.java b/quickstep/src/com/android/quickstep/TaskShortcutFactory.java
-index a8ac4e021d..076defa8c7 100644
+index a8ac4e0..076defa 100644
 --- a/quickstep/src/com/android/quickstep/TaskShortcutFactory.java
 +++ b/quickstep/src/com/android/quickstep/TaskShortcutFactory.java
 @@ -271,12 +271,23 @@ public interface TaskShortcutFactory {
@@ -446,7 +446,7 @@ index a8ac4e021d..076defa8c7 100644
  
 diff --git a/res/drawable/blueos_ic_dialog_chevron.xml b/res/drawable/blueos_ic_dialog_chevron.xml
 new file mode 100644
-index 0000000000..e038b3d23d
+index 0000000..e038b3d
 --- /dev/null
 +++ b/res/drawable/blueos_ic_dialog_chevron.xml
 @@ -0,0 +1,10 @@
@@ -462,7 +462,7 @@ index 0000000000..e038b3d23d
 +</vector>
 diff --git a/res/drawable/blueos_ic_dialog_mic.xml b/res/drawable/blueos_ic_dialog_mic.xml
 new file mode 100644
-index 0000000000..2cf7e8a5dc
+index 0000000..2cf7e8a
 --- /dev/null
 +++ b/res/drawable/blueos_ic_dialog_mic.xml
 @@ -0,0 +1,10 @@
@@ -478,7 +478,7 @@ index 0000000000..2cf7e8a5dc
 +</vector>
 diff --git a/res/drawable/blueos_ic_dialog_settings.xml b/res/drawable/blueos_ic_dialog_settings.xml
 new file mode 100644
-index 0000000000..3b064e7030
+index 0000000..3b064e7
 --- /dev/null
 +++ b/res/drawable/blueos_ic_dialog_settings.xml
 @@ -0,0 +1,10 @@
@@ -494,7 +494,7 @@ index 0000000000..3b064e7030
 +</vector>
 diff --git a/res/drawable/ic_blueos_resize.xml b/res/drawable/ic_blueos_resize.xml
 new file mode 100644
-index 0000000000..788c8438bb
+index 0000000..788c843
 --- /dev/null
 +++ b/res/drawable/ic_blueos_resize.xml
 @@ -0,0 +1,9 @@
@@ -509,7 +509,7 @@ index 0000000000..788c8438bb
 +</vector>
 diff --git a/res/drawable/ic_blueos_select.xml b/res/drawable/ic_blueos_select.xml
 new file mode 100644
-index 0000000000..4a2a6f632e
+index 0000000..4a2a6f6
 --- /dev/null
 +++ b/res/drawable/ic_blueos_select.xml
 @@ -0,0 +1,9 @@
@@ -524,7 +524,7 @@ index 0000000000..4a2a6f632e
 +</vector>
 diff --git a/res/drawable/ic_blueos_widget_category.xml b/res/drawable/ic_blueos_widget_category.xml
 new file mode 100644
-index 0000000000..df433bb772
+index 0000000..df433bb
 --- /dev/null
 +++ b/res/drawable/ic_blueos_widget_category.xml
 @@ -0,0 +1,36 @@
@@ -566,7 +566,7 @@ index 0000000000..df433bb772
 +</vector>
 diff --git a/res/values-ru/blueos_conversation_strings.xml b/res/values-ru/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..1946b90f43
+index 0000000..1946b90
 --- /dev/null
 +++ b/res/values-ru/blueos_conversation_strings.xml
 @@ -0,0 +1,158 @@
@@ -729,7 +729,7 @@ index 0000000000..1946b90f43
 +    <string name="blueos_voice_brightness_help">Разрешить изменение системных настроек для регулировки яркости</string>
 +</resources>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index a385c317c2..f7418ca07c 100644
+index a385c31..f7418ca 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -4,9 +4,6 @@
@@ -761,7 +761,7 @@ index a385c317c2..f7418ca07c 100644
  </resources>
 diff --git a/res/values/blueos_conversation_strings.xml b/res/values/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..0e17f70e24
+index 0000000..0e17f70
 --- /dev/null
 +++ b/res/values/blueos_conversation_strings.xml
 @@ -0,0 +1,158 @@
@@ -924,7 +924,7 @@ index 0000000000..0e17f70e24
 +    <string name="blueos_voice_brightness_help">Allow writing system settings to change brightness</string>
 +</resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index d7612de8fa..9ecfb4e0ac 100644
+index d7612de..9ecfb4e 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -2,6 +2,7 @@
@@ -965,7 +965,7 @@ index d7612de8fa..9ecfb4e0ac 100644
  </resources>
 diff --git a/res/xml/blueos_voice_interaction.xml b/res/xml/blueos_voice_interaction.xml
 new file mode 100644
-index 0000000000..3cc1142843
+index 0000000..3cc1142
 --- /dev/null
 +++ b/res/xml/blueos_voice_interaction.xml
 @@ -0,0 +1,7 @@
@@ -977,7 +977,7 @@ index 0000000000..3cc1142843
 +    android:supportsAssist="true"
 +    android:supportsLaunchVoiceAssistFromKeyguard="true" />
 diff --git a/res/xml/widget_sections.xml b/res/xml/widget_sections.xml
-index 742991f580..331ecb42c9 100644
+index 742991f..331ecb4 100644
 --- a/res/xml/widget_sections.xml
 +++ b/res/xml/widget_sections.xml
 @@ -28,4 +28,35 @@
@@ -1018,7 +1018,7 @@ index 742991f580..331ecb42c9 100644
  </widget-sections>
 \ No newline at end of file
 diff --git a/src/com/android/launcher3/BubbleTextView.java b/src/com/android/launcher3/BubbleTextView.java
-index 17875b6af2..d4caea187f 100644
+index d5dbcb5..88af664 100644
 --- a/src/com/android/launcher3/BubbleTextView.java
 +++ b/src/com/android/launcher3/BubbleTextView.java
 @@ -370,9 +370,11 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
@@ -1037,14 +1037,14 @@ index 17875b6af2..d4caea187f 100644
          return mDisplay == DISPLAY_WORKSPACE || mDisplay == DISPLAY_FOLDER
                  || mDisplay == DISPLAY_TASKBAR
                  || (mThemeAllAppsIcons
--                        && (mDisplay == DISPLAY_ALL_APPS || mDisplay == DISPLAY_PREDICTION_ROW));
+-                        && (mDisplay == DISPLAY_ALL_APPS || mDisplay == DISPLAY_PREDICTION_ROW
 +                        && (mDisplay == DISPLAY_ALL_APPS
 +                                || mDisplay == DISPLAY_PREDICTION_ROW
-+                                || isDisplaySearchResult()));
++                                || isDisplaySearchResult()
+                                 || mDisplay == DISPLAY_SEARCH_RESULT_APP_ROW));
      }
  
-     /**
-@@ -773,6 +777,10 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -774,6 +778,10 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
              } else {
                  setText(label);
              }
@@ -1055,7 +1055,7 @@ index 17875b6af2..d4caea187f 100644
          }
          if (contentDescription != null) {
              setContentDescription(isItemDisabled
-@@ -945,22 +953,47 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -946,22 +954,47 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
          super.onDraw(canvas);
      }
  
@@ -1109,7 +1109,7 @@ index 17875b6af2..d4caea187f 100644
      }
  
      protected void drawSelectedBackgroundIfNecessary(Canvas canvas) {
-@@ -1084,6 +1117,10 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -1085,6 +1118,10 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
       * Get the icon bounds on the view depending on the layout type.
       */
      public void getIconBounds(int iconSize, Rect outBounds) {
@@ -1120,7 +1120,7 @@ index 17875b6af2..d4caea187f 100644
          outBounds.set(0, 0, iconSize, iconSize);
          if (mLayoutHorizontal) {
              int top = (getHeight() - iconSize) / 2;
-@@ -1251,6 +1288,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -1252,6 +1289,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
       **/
      public boolean shouldDrawAppContrastTile() {
          return mDisplay == DISPLAY_WORKSPACE
@@ -1129,7 +1129,7 @@ index 17875b6af2..d4caea187f 100644
                  // mTextAlpha could be null if setTextColor is called before BubbleTextView is
                  // initialized.
                  && (mTextAlpha == null || Float.compare(mTextAlpha.value, 1f) == 0)
-@@ -1459,6 +1498,11 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -1460,6 +1499,11 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
          if (!mIsIconVisible) {
              resetIconScale();
          }
@@ -1141,7 +1141,7 @@ index 17875b6af2..d4caea187f 100644
          Drawable icon = getIconOrTransparentColor();
          applyCompoundDrawables(icon);
      }
-@@ -1585,10 +1629,20 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -1586,10 +1630,20 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
  
      @Override
      public void getWorkspaceVisualDragBounds(Rect bounds) {
@@ -1163,7 +1163,7 @@ index 17875b6af2..d4caea187f 100644
      }
  
 diff --git a/src/com/android/launcher3/CellLayout.java b/src/com/android/launcher3/CellLayout.java
-index 2fd4bffb69..3f8bdf286c 100644
+index 2fd4bff..3f8bdf2 100644
 --- a/src/com/android/launcher3/CellLayout.java
 +++ b/src/com/android/launcher3/CellLayout.java
 @@ -925,9 +925,20 @@ public class CellLayout extends ViewGroup {
@@ -1201,7 +1201,7 @@ index 2fd4bffb69..3f8bdf286c 100644
          float iconVisibleRadius = ICON_VISIBLE_AREA_FACTOR
                  * grid.getWorkspaceProfile().getIconSizePx() / 2;
 diff --git a/src/com/android/launcher3/Launcher.java b/src/com/android/launcher3/Launcher.java
-index 725f97b43c..7800bf7ca8 100644
+index 725f97b..7800bf7 100644
 --- a/src/com/android/launcher3/Launcher.java
 +++ b/src/com/android/launcher3/Launcher.java
 @@ -162,6 +162,7 @@ import com.android.launcher3.allapps.DiscoveryBounce;
@@ -1299,7 +1299,7 @@ index 725f97b43c..7800bf7ca8 100644
          } else if (container == CONTAINER_ALL_APPS || container == CONTAINER_ALL_APPS_PREDICTION) {
              // TODO(b/444744861): Update private space apps to have its own container.
 diff --git a/src/com/android/launcher3/LauncherApplication.java b/src/com/android/launcher3/LauncherApplication.java
-index 6b50b28edb..6f8039bf35 100644
+index 6b50b28..6f8039b 100644
 --- a/src/com/android/launcher3/LauncherApplication.java
 +++ b/src/com/android/launcher3/LauncherApplication.java
 @@ -16,6 +16,7 @@
@@ -1320,7 +1320,7 @@ index 6b50b28edb..6f8039bf35 100644
      }
  
 diff --git a/src/com/android/launcher3/Workspace.java b/src/com/android/launcher3/Workspace.java
-index 6e417053a9..a33a076374 100644
+index 6e41705..a33a076 100644
 --- a/src/com/android/launcher3/Workspace.java
 +++ b/src/com/android/launcher3/Workspace.java
 @@ -1881,7 +1881,8 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
@@ -1446,7 +1446,7 @@ index 6e417053a9..a33a076374 100644
          }
      }
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index e3ef59f72f..7879f36647 100644
+index e3ef59f..7879f36 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -25,9 +25,13 @@ import android.view.MotionEvent
@@ -1641,7 +1641,7 @@ index e3ef59f72f..7879f36647 100644
  
      companion object {
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
-index cef1ff7a19..b58eefaaef 100644
+index cef1ff7..b58eefa 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 @@ -34,10 +34,11 @@ class BlueOSChibiFx(context: Context) : View(context) {
@@ -1740,7 +1740,7 @@ index cef1ff7a19..b58eefaaef 100644
              val s = (.2f + .8f * (1 - (1 - k) * (1 - k))) * 22 * dp                     // pops in
              val a = if (now - e.at > LIFE - 300) ((LIFE - (now - e.at)) / 300f).coerceIn(0f, 1f) else 1f
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
-index d404bc924c..b467d22bcd 100644
+index d404bc9..b467d22 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 @@ -10,6 +10,8 @@
@@ -3052,7 +3052,7 @@ index d404bc924c..b467d22bcd 100644
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiPreviewOverlay.kt b/src/com/android/launcher3/blueos/BlueOSChibiPreviewOverlay.kt
 new file mode 100644
-index 0000000000..10617031f7
+index 0000000..1061703
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiPreviewOverlay.kt
 @@ -0,0 +1,565 @@
@@ -3623,7 +3623,7 @@ index 0000000000..10617031f7
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSFolderResizeFrame.kt b/src/com/android/launcher3/blueos/BlueOSFolderResizeFrame.kt
 new file mode 100644
-index 0000000000..c634677f44
+index 0000000..c634677
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSFolderResizeFrame.kt
 @@ -0,0 +1,454 @@
@@ -4083,7 +4083,7 @@ index 0000000000..c634677f44
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSFolders.kt b/src/com/android/launcher3/blueos/BlueOSFolders.kt
 new file mode 100644
-index 0000000000..a8e6400d4e
+index 0000000..a8e6400
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSFolders.kt
 @@ -0,0 +1,1324 @@
@@ -5413,7 +5413,7 @@ index 0000000000..a8e6400d4e
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt b/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 deleted file mode 100644
-index 2d741f98d6..0000000000
+index 2d741f9..0000000
 --- a/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 +++ /dev/null
 @@ -1,160 +0,0 @@
@@ -5578,7 +5578,7 @@ index 2d741f98d6..0000000000
 -    }
 -}
 diff --git a/src/com/android/launcher3/blueos/BlueOSIcons.kt b/src/com/android/launcher3/blueos/BlueOSIcons.kt
-index e15be044c1..8a002ab52e 100644
+index e15be04..8a002ab 100644
 --- a/src/com/android/launcher3/blueos/BlueOSIcons.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 @@ -11,18 +11,39 @@ package com.android.launcher3.blueos
@@ -6027,7 +6027,7 @@ index e15be044c1..8a002ab52e 100644
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSMultiSelect.kt b/src/com/android/launcher3/blueos/BlueOSMultiSelect.kt
 new file mode 100644
-index 0000000000..cc11653fae
+index 0000000..cc11653
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSMultiSelect.kt
 @@ -0,0 +1,952 @@
@@ -6985,7 +6985,7 @@ index 0000000000..cc11653fae
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSPopupStyle.kt b/src/com/android/launcher3/blueos/BlueOSPopupStyle.kt
 new file mode 100644
-index 0000000000..28e3e5b8f0
+index 0000000..28e3e5b
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSPopupStyle.kt
 @@ -0,0 +1,622 @@
@@ -7612,7 +7612,7 @@ index 0000000000..28e3e5b8f0
 +    }
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index 52b922abf9..d9b7b5a81f 100644
+index 52b922a..d9b7b5a 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -319,7 +319,7 @@ class BlueOSWeatherWidgetView(context: Context) : LauncherAppWidgetHostView(cont
@@ -7638,7 +7638,7 @@ index 52b922abf9..d9b7b5a81f 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
-index aebff3e684..5528ee27ee 100644
+index aebff3e..5528ee2 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -41,8 +41,10 @@ import android.view.ViewTreeObserver
@@ -8162,7 +8162,7 @@ index aebff3e684..5528ee27ee 100644
              bounds(card)
 diff --git a/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt b/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt
 new file mode 100644
-index 0000000000..a9093b0715
+index 0000000..a9093b0
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt
 @@ -0,0 +1,1970 @@
@@ -10138,7 +10138,7 @@ index 0000000000..a9093b0715
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt b/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt
 new file mode 100644
-index 0000000000..adc88de92b
+index 0000000..adc88de
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt
 @@ -0,0 +1,1018 @@
@@ -11162,7 +11162,7 @@ index 0000000000..adc88de92b
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/ConversationActions.kt b/src/com/android/launcher3/blueos/conversation/ConversationActions.kt
 new file mode 100644
-index 0000000000..a9404292d8
+index 0000000..a940429
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/ConversationActions.kt
 @@ -0,0 +1,853 @@
@@ -12021,7 +12021,7 @@ index 0000000000..a9404292d8
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/ConversationApi.kt b/src/com/android/launcher3/blueos/conversation/ConversationApi.kt
 new file mode 100644
-index 0000000000..b5c2799521
+index 0000000..b5c2799
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/ConversationApi.kt
 @@ -0,0 +1,1133 @@
@@ -13160,7 +13160,7 @@ index 0000000000..b5c2799521
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt b/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt
 new file mode 100644
-index 0000000000..ea38db2a48
+index 0000000..ea38db2
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt
 @@ -0,0 +1,308 @@
@@ -13474,7 +13474,7 @@ index 0000000000..ea38db2a48
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt b/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt
 new file mode 100644
-index 0000000000..bfc68e9138
+index 0000000..bfc68e9
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt
 @@ -0,0 +1,201 @@
@@ -13681,7 +13681,7 @@ index 0000000000..bfc68e9138
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/VoiceScheduledActions.kt b/src/com/android/launcher3/blueos/conversation/VoiceScheduledActions.kt
 new file mode 100644
-index 0000000000..7a6c544697
+index 0000000..7a6c544
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/VoiceScheduledActions.kt
 @@ -0,0 +1,253 @@
@@ -13940,7 +13940,7 @@ index 0000000000..7a6c544697
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/WakePhrase.kt b/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
 new file mode 100644
-index 0000000000..83b6ab97ac
+index 0000000..83b6ab9
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
 @@ -0,0 +1,41 @@
@@ -13986,7 +13986,7 @@ index 0000000000..83b6ab97ac
 +    }
 +}
 diff --git a/src/com/android/launcher3/dagger/LauncherModelModule.kt b/src/com/android/launcher3/dagger/LauncherModelModule.kt
-index a75513584a..26f5e4ea88 100644
+index a755135..26f5e4e 100644
 --- a/src/com/android/launcher3/dagger/LauncherModelModule.kt
 +++ b/src/com/android/launcher3/dagger/LauncherModelModule.kt
 @@ -102,13 +102,6 @@ abstract class LauncherModelModule {
@@ -14004,7 +14004,7 @@ index a75513584a..26f5e4ea88 100644
          @JvmStatic
          @ElementsIntoSet
 diff --git a/src/com/android/launcher3/dragndrop/DragView.java b/src/com/android/launcher3/dragndrop/DragView.java
-index 73d677292b..637c807ec6 100644
+index 73d6772..637c807 100644
 --- a/src/com/android/launcher3/dragndrop/DragView.java
 +++ b/src/com/android/launcher3/dragndrop/DragView.java
 @@ -266,6 +266,9 @@ public class DragView extends FrameLayout {
@@ -14018,7 +14018,7 @@ index 73d677292b..637c807ec6 100644
              return;
          }
 diff --git a/src/com/android/launcher3/folder/ClipRevealData.kt b/src/com/android/launcher3/folder/ClipRevealData.kt
-index 8240c307d7..dd55685cd4 100644
+index 8240c30..dd55685 100644
 --- a/src/com/android/launcher3/folder/ClipRevealData.kt
 +++ b/src/com/android/launcher3/folder/ClipRevealData.kt
 @@ -41,6 +41,10 @@ data class ClipRevealData(
@@ -14082,7 +14082,7 @@ index 8240c307d7..dd55685cd4 100644
                  // Setup start and end area for revealing Folder Content
                  val extraRadius =
 diff --git a/src/com/android/launcher3/folder/Folder.java b/src/com/android/launcher3/folder/Folder.java
-index 9d6c625fc4..c4bc12ea1a 100644
+index 9d6c625..c4bc12e 100644
 --- a/src/com/android/launcher3/folder/Folder.java
 +++ b/src/com/android/launcher3/folder/Folder.java
 @@ -272,6 +272,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
@@ -14346,7 +14346,7 @@ index 9d6c625fc4..c4bc12ea1a 100644
              super.dispatchDraw(canvas);
          }
 diff --git a/src/com/android/launcher3/folder/FolderAnimationData.kt b/src/com/android/launcher3/folder/FolderAnimationData.kt
-index 36efa9f046..d6715b3985 100644
+index 36efa9f..d6715b3 100644
 --- a/src/com/android/launcher3/folder/FolderAnimationData.kt
 +++ b/src/com/android/launcher3/folder/FolderAnimationData.kt
 @@ -20,9 +20,13 @@ import android.graphics.Rect
@@ -14423,7 +14423,7 @@ index 36efa9f046..d6715b3985 100644
              val baseIconSize: Float = getBubbleTextView(itemsInPreview[0]).iconSize.toFloat()
              val initialFolderSize = (scaledFolderRadius * 2) * scaleRelativeToDragLayer
 diff --git a/src/com/android/launcher3/folder/FolderAnimationManager.java b/src/com/android/launcher3/folder/FolderAnimationManager.java
-index 51108768d3..be0574cf7e 100644
+index 5110876..be0574c 100644
 --- a/src/com/android/launcher3/folder/FolderAnimationManager.java
 +++ b/src/com/android/launcher3/folder/FolderAnimationManager.java
 @@ -31,6 +31,7 @@ import android.animation.TimeInterpolator;
@@ -14768,7 +14768,7 @@ index 51108768d3..be0574cf7e 100644
       * Returns the list of "preview items" on {@param page}.
       */
 diff --git a/src/com/android/launcher3/folder/FolderIcon.java b/src/com/android/launcher3/folder/FolderIcon.java
-index c426a7c52f..7beaf29bfe 100644
+index c426a7c..7beaf29 100644
 --- a/src/com/android/launcher3/folder/FolderIcon.java
 +++ b/src/com/android/launcher3/folder/FolderIcon.java
 @@ -239,6 +239,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
@@ -15032,7 +15032,7 @@ index c426a7c52f..7beaf29bfe 100644
              ((FolderIconParent) getParent()).drawFolderLeaveBehindForIcon(this);
          }
 diff --git a/src/com/android/launcher3/folder/FolderSpringAnimatorSet.kt b/src/com/android/launcher3/folder/FolderSpringAnimatorSet.kt
-index cc7a624b3f..51de70ec7d 100644
+index cc7a624..51de70e 100644
 --- a/src/com/android/launcher3/folder/FolderSpringAnimatorSet.kt
 +++ b/src/com/android/launcher3/folder/FolderSpringAnimatorSet.kt
 @@ -261,21 +261,85 @@ class FolderSpringAnimatorSet(val animatorSet: AnimatorSet) {
@@ -15181,7 +15181,7 @@ index cc7a624b3f..51de70ec7d 100644
                          icon.alpha = 1f
                      }
 diff --git a/src/com/android/launcher3/folder/IconAnimationData.kt b/src/com/android/launcher3/folder/IconAnimationData.kt
-index 41c4da331d..5ffb7e9f26 100644
+index 41c4da3..5ffb7e9 100644
 --- a/src/com/android/launcher3/folder/IconAnimationData.kt
 +++ b/src/com/android/launcher3/folder/IconAnimationData.kt
 @@ -16,11 +16,14 @@
@@ -15261,7 +15261,7 @@ index 41c4da331d..5ffb7e9f26 100644
                  val currentIcon = folderItemsOnPage[i]
                  // Calculate the final values in the LayoutParams.
 diff --git a/src/com/android/launcher3/folder/PreviewBackground.java b/src/com/android/launcher3/folder/PreviewBackground.java
-index 1493b0aa65..01520393ac 100644
+index 1493b0a..0152039 100644
 --- a/src/com/android/launcher3/folder/PreviewBackground.java
 +++ b/src/com/android/launcher3/folder/PreviewBackground.java
 @@ -84,6 +84,12 @@ public class PreviewBackground extends DelegatedCellDrawing {
@@ -15387,7 +15387,7 @@ index 1493b0aa65..01520393ac 100644
          mPaint.setStyle(Paint.Style.STROKE);
          mPaint.setStrokeWidth(mStrokeWidth);
 diff --git a/src/com/android/launcher3/graphics/PathWrapper.kt b/src/com/android/launcher3/graphics/PathWrapper.kt
-index e629c6c338..58979d3f8a 100644
+index e629c6c..58979d3 100644
 --- a/src/com/android/launcher3/graphics/PathWrapper.kt
 +++ b/src/com/android/launcher3/graphics/PathWrapper.kt
 @@ -25,6 +25,8 @@ class PathWrapper {
@@ -15400,7 +15400,7 @@ index e629c6c338..58979d3f8a 100644
      fun setBounds(left: Float, top: Float, right: Float, bottom: Float) {
          bounds.set(left, top, right, bottom)
 diff --git a/src/com/android/launcher3/graphics/ShapeDelegate.kt b/src/com/android/launcher3/graphics/ShapeDelegate.kt
-index d5b8aa7d7d..e20161442f 100644
+index d5b8aa7..e201614 100644
 --- a/src/com/android/launcher3/graphics/ShapeDelegate.kt
 +++ b/src/com/android/launcher3/graphics/ShapeDelegate.kt
 @@ -158,6 +158,17 @@ interface ShapeDelegate {
@@ -15422,7 +15422,7 @@ index d5b8aa7d7d..e20161442f 100644
                  ClipSpringAnimBuilder(target, pathProvider).toAnim(isReversed)
              } else {
 diff --git a/src/com/android/launcher3/graphics/ThemeManager.kt b/src/com/android/launcher3/graphics/ThemeManager.kt
-index 4c3488981d..2c122c14f6 100644
+index 4c34889..2c122c1 100644
 --- a/src/com/android/launcher3/graphics/ThemeManager.kt
 +++ b/src/com/android/launcher3/graphics/ThemeManager.kt
 @@ -101,21 +101,34 @@ constructor(
@@ -15466,7 +15466,7 @@ index 4c3488981d..2c122c14f6 100644
              }
          }
 diff --git a/src/com/android/launcher3/model/AllAppsList.java b/src/com/android/launcher3/model/AllAppsList.java
-index abffa7aeb4..428b8c91ea 100644
+index abffa7a..428b8c9 100644
 --- a/src/com/android/launcher3/model/AllAppsList.java
 +++ b/src/com/android/launcher3/model/AllAppsList.java
 @@ -164,7 +164,7 @@ public class AllAppsList {
@@ -15488,7 +15488,7 @@ index abffa7aeb4..428b8c91ea 100644
                      AppInfo.updateRuntimeFlagsForActivityTarget(appInfo, lai,
                              userCache.getUserInfo(user), apiWrapper, pmHelper, automationRepo);
 diff --git a/src/com/android/launcher3/model/LoaderTask.java b/src/com/android/launcher3/model/LoaderTask.java
-index f5dddb74a0..ed8c11f6f2 100644
+index f5dddb7..ed8c11f 100644
 --- a/src/com/android/launcher3/model/LoaderTask.java
 +++ b/src/com/android/launcher3/model/LoaderTask.java
 @@ -762,7 +762,8 @@ public class LoaderTask implements Runnable {
@@ -15512,7 +15512,7 @@ index f5dddb74a0..ed8c11f6f2 100644
  
      private List<ShortcutInfo> loadDeepShortcuts() {
 diff --git a/src/com/android/launcher3/model/WidgetsModel.java b/src/com/android/launcher3/model/WidgetsModel.java
-index 53f4e0d8d0..d22fae82a1 100644
+index 53f4e0d..d22fae8 100644
 --- a/src/com/android/launcher3/model/WidgetsModel.java
 +++ b/src/com/android/launcher3/model/WidgetsModel.java
 @@ -255,20 +255,47 @@ public class WidgetsModel {
@@ -15595,7 +15595,7 @@ index 53f4e0d8d0..d22fae82a1 100644
                      new PackageUserKey(item.componentName.getPackageName(), item.user));
          }
 diff --git a/src/com/android/launcher3/model/WorkspaceItemProcessor.kt b/src/com/android/launcher3/model/WorkspaceItemProcessor.kt
-index d10f8d17e7..22c62f9b86 100644
+index d10f8d1..22c62f9 100644
 --- a/src/com/android/launcher3/model/WorkspaceItemProcessor.kt
 +++ b/src/com/android/launcher3/model/WorkspaceItemProcessor.kt
 @@ -397,8 +397,8 @@ class WorkspaceItemProcessor(
@@ -15621,7 +15621,7 @@ index d10f8d17e7..22c62f9b86 100644
              collection.options = c.options
          } else {
 diff --git a/src/com/android/launcher3/popup/ArrowPopup.java b/src/com/android/launcher3/popup/ArrowPopup.java
-index b88344e1f0..7db2804d78 100644
+index b88344e..7db2804 100644
 --- a/src/com/android/launcher3/popup/ArrowPopup.java
 +++ b/src/com/android/launcher3/popup/ArrowPopup.java
 @@ -52,6 +52,7 @@ import com.android.launcher3.AbstractFloatingView;
@@ -15708,7 +15708,7 @@ index b88344e1f0..7db2804d78 100644
          getPopupContainer().removeView(mArrow);
          mOnCloseCallbacks.executeAllAndClear();
 diff --git a/src/com/android/launcher3/popup/PopupContainer.kt b/src/com/android/launcher3/popup/PopupContainer.kt
-index 3561789302..311c35f945 100644
+index 3561789..311c35f 100644
 --- a/src/com/android/launcher3/popup/PopupContainer.kt
 +++ b/src/com/android/launcher3/popup/PopupContainer.kt
 @@ -348,12 +348,31 @@ open class PopupContainer<T : ActivityContext>(
@@ -15769,7 +15769,7 @@ index 3561789302..311c35f945 100644
                  iconViewController.setIconVisible(true)
                  if (dragStarted) {
 diff --git a/src/com/android/launcher3/popup/PopupDataSource.kt b/src/com/android/launcher3/popup/PopupDataSource.kt
-index 113dc68e1e..ef85e361f1 100644
+index 113dc68..ef85e36 100644
 --- a/src/com/android/launcher3/popup/PopupDataSource.kt
 +++ b/src/com/android/launcher3/popup/PopupDataSource.kt
 @@ -76,8 +76,30 @@ object PopupDataSource {
@@ -15806,7 +15806,7 @@ index 113dc68e1e..ef85e361f1 100644
  
  object AppPairSystemShortcuts : PopupDataMapper {
 diff --git a/src/com/android/launcher3/popup/SystemShortcut.java b/src/com/android/launcher3/popup/SystemShortcut.java
-index 2bfa140d89..5f76218963 100644
+index 2bfa140..5f76218 100644
 --- a/src/com/android/launcher3/popup/SystemShortcut.java
 +++ b/src/com/android/launcher3/popup/SystemShortcut.java
 @@ -196,6 +196,34 @@ public abstract class SystemShortcut<T extends ActivityContext> extends ItemInfo
@@ -15845,7 +15845,7 @@ index 2bfa140d89..5f76218963 100644
  
          @Nullable
 diff --git a/src/com/android/launcher3/popup/WorkspaceLongPressOptions.kt b/src/com/android/launcher3/popup/WorkspaceLongPressOptions.kt
-index c1a3998b45..c075810976 100644
+index c1a3998..c075810 100644
 --- a/src/com/android/launcher3/popup/WorkspaceLongPressOptions.kt
 +++ b/src/com/android/launcher3/popup/WorkspaceLongPressOptions.kt
 @@ -74,6 +74,20 @@ object WorkspaceLongPressOptions {
@@ -15870,7 +15870,7 @@ index c1a3998b45..c075810976 100644
              add(
                  PopupData(
 diff --git a/src/com/android/launcher3/preview/LauncherPreviewRenderer.java b/src/com/android/launcher3/preview/LauncherPreviewRenderer.java
-index d6cef6e046..bc0355e02d 100644
+index d6cef6e..bc0355e 100644
 --- a/src/com/android/launcher3/preview/LauncherPreviewRenderer.java
 +++ b/src/com/android/launcher3/preview/LauncherPreviewRenderer.java
 @@ -59,6 +59,7 @@ import com.android.launcher3.LauncherPrefs;
@@ -15914,7 +15914,7 @@ index d6cef6e046..bc0355e02d 100644
      }
  
 diff --git a/src/com/android/launcher3/touch/ItemClickHandler.java b/src/com/android/launcher3/touch/ItemClickHandler.java
-index 9d7c2de765..331b763d7f 100644
+index 9d7c2de..331b763 100644
 --- a/src/com/android/launcher3/touch/ItemClickHandler.java
 +++ b/src/com/android/launcher3/touch/ItemClickHandler.java
 @@ -99,6 +99,7 @@ public class ItemClickHandler {
@@ -15939,7 +15939,7 @@ index 9d7c2de765..331b763d7f 100644
              // Open the requested folder
              folder.animateOpen();
 diff --git a/src/com/android/launcher3/touch/ItemLongClickListener.java b/src/com/android/launcher3/touch/ItemLongClickListener.java
-index 2c2fccc46e..481e508095 100644
+index 2c2fccc..481e508 100644
 --- a/src/com/android/launcher3/touch/ItemLongClickListener.java
 +++ b/src/com/android/launcher3/touch/ItemLongClickListener.java
 @@ -68,6 +68,8 @@ public class ItemLongClickListener {
@@ -15952,7 +15952,7 @@ index 2c2fccc46e..481e508095 100644
          return true;
      }
 diff --git a/src/com/android/launcher3/views/ClipIconView.java b/src/com/android/launcher3/views/ClipIconView.java
-index 9610e006c4..683f7c0224 100644
+index 9610e00..683f7c0 100644
 --- a/src/com/android/launcher3/views/ClipIconView.java
 +++ b/src/com/android/launcher3/views/ClipIconView.java
 @@ -29,6 +29,7 @@ import android.content.Context;
@@ -16011,7 +16011,7 @@ index 9610e006c4..683f7c0224 100644
  
      /**
 diff --git a/src/com/android/launcher3/views/DoubleShadowBubbleTextView.java b/src/com/android/launcher3/views/DoubleShadowBubbleTextView.java
-index 0fdaa1f97f..0bfa04d277 100644
+index 0fdaa1f..0bfa04d 100644
 --- a/src/com/android/launcher3/views/DoubleShadowBubbleTextView.java
 +++ b/src/com/android/launcher3/views/DoubleShadowBubbleTextView.java
 @@ -103,6 +103,9 @@ public class DoubleShadowBubbleTextView extends BubbleTextView {
@@ -16041,7 +16041,7 @@ index 0fdaa1f97f..0bfa04d277 100644
  
      private boolean skipDoubleShadow() {
 diff --git a/src/com/android/launcher3/views/FloatingIconView.java b/src/com/android/launcher3/views/FloatingIconView.java
-index ecf436398d..9cfa149ef2 100644
+index ecf4363..9cfa149 100644
 --- a/src/com/android/launcher3/views/FloatingIconView.java
 +++ b/src/com/android/launcher3/views/FloatingIconView.java
 @@ -27,6 +27,7 @@ import static com.android.launcher3.views.FloatingIconViewCompanion.setPropertie
@@ -16229,7 +16229,7 @@ index ecf436398d..9cfa149ef2 100644
          mOnTargetChangeRunnable = null;
          mBadge = null;
 diff --git a/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt b/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt
-index ac7fac3e69..aca911c178 100644
+index ac7fac3..aca911c 100644
 --- a/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt
 +++ b/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt
 @@ -42,17 +42,15 @@ class WidgetAppIconsRepositoryImpl @Inject constructor(private val iconCache: Ic

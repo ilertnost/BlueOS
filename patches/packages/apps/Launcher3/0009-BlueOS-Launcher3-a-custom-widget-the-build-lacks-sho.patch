@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 22:08:22 +0100
-Subject: [PATCH 09/25] BlueOS: Launcher3: a custom widget the build lacks
+Subject: [PATCH 09/28] BlueOS: Launcher3: a custom widget the build lacks
  shows the error card
 
 A build without the character's files has no Arona widget. Its placeholder
@@ -16,7 +16,7 @@ Change-Id: I2afadaaf371efaf5a70462033b5ce6feacac0426
  1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/src/com/android/launcher3/widget/custom/CustomWidgetManager.java b/src/com/android/launcher3/widget/custom/CustomWidgetManager.java
-index e8383a3645..638993189c 100644
+index e8383a3..6389931 100644
 --- a/src/com/android/launcher3/widget/custom/CustomWidgetManager.java
 +++ b/src/com/android/launcher3/widget/custom/CustomWidgetManager.java
 @@ -27,11 +27,13 @@ import android.content.ComponentName;

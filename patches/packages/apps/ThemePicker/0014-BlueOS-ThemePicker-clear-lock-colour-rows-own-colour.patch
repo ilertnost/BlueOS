@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 05:45:27 +0100
-Subject: [PATCH 14/24] BlueOS: ThemePicker: clear lock colour rows, own colour
+Subject: [PATCH 14/26] BlueOS: ThemePicker: clear lock colour rows, own colour
  per part, digit size
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -15,7 +15,7 @@ Change-Id: Ie53518e70b585006b91963c09e2e2ca603f568b5
  5 files changed, 155 insertions(+), 35 deletions(-)
 
 diff --git a/res/layout/floating_sheet_clock_size_content.xml b/res/layout/floating_sheet_clock_size_content.xml
-index b1384a7a..98152517 100644
+index b1384a7..9815251 100644
 --- a/res/layout/floating_sheet_clock_size_content.xml
 +++ b/res/layout/floating_sheet_clock_size_content.xml
 @@ -13,14 +13,21 @@
@@ -63,7 +63,7 @@ index b1384a7a..98152517 100644
 +        android:layout_marginHorizontal="@dimen/floating_sheet_content_horizontal_padding" />
 +</LinearLayout>
 diff --git a/res/values-ru/blueos_08_strings.xml b/res/values-ru/blueos_08_strings.xml
-index 2cb424e8..a7afde7a 100644
+index 2cb424e..a7afde7 100644
 --- a/res/values-ru/blueos_08_strings.xml
 +++ b/res/values-ru/blueos_08_strings.xml
 @@ -5,9 +5,9 @@
@@ -112,7 +112,7 @@ index 2cb424e8..a7afde7a 100644
 +    <string name="blueos_s_clock_size_pick">Размер цифр: %1$d %%</string>
  </resources>
 diff --git a/res/values/blueos_08_strings.xml b/res/values/blueos_08_strings.xml
-index 90f238a9..244536ae 100644
+index 90f238a..244536a 100644
 --- a/res/values/blueos_08_strings.xml
 +++ b/res/values/blueos_08_strings.xml
 @@ -5,9 +5,9 @@
@@ -161,7 +161,7 @@ index 90f238a9..244536ae 100644
 +    <string name="blueos_s_clock_size_pick">Digit size: %1$d %%</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index a1db70ce..7a672361 100644
+index a1db70c..7a67236 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -49,6 +49,7 @@ enum class BlueOSCustomizationOption(val page: String, val title: Int, val desc:
@@ -333,7 +333,7 @@ index a1db70ce..7a672361 100644
              }
              is Item.ChoiceStr -> {
 diff --git a/src/com/android/customization/picker/clock/ui/binder/ClockFloatingSheetBinder.kt b/src/com/android/customization/picker/clock/ui/binder/ClockFloatingSheetBinder.kt
-index c68cccbe..a795bbaf 100644
+index c68cccb..a795bba 100644
 --- a/src/com/android/customization/picker/clock/ui/binder/ClockFloatingSheetBinder.kt
 +++ b/src/com/android/customization/picker/clock/ui/binder/ClockFloatingSheetBinder.kt
 @@ -253,6 +253,35 @@ object ClockFloatingSheetBinder {

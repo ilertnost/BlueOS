@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 29 Oct 2026 18:11:23 +0100
-Subject: [PATCH 06/25] BlueOS: Launcher3: 0.8 label colours, title marquee,
+Subject: [PATCH 06/28] BlueOS: Launcher3: 0.8 label colours, title marquee,
  live weather icon in place, notes over the album art, icon plates exactly
  like the widgets
 MIME-Version: 1.0
@@ -25,7 +25,7 @@ Change-Id: I040f7a357d0eed5b064cad4958b7f025c954a8d9
  9 files changed, 189 insertions(+), 16 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 37e362ade3..1d527d1a20 100644
+index 37e362a..1d527d1 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -1,6 +1,8 @@
@@ -59,7 +59,7 @@ index 37e362ade3..1d527d1a20 100644
      <string-array name="blueos_plana_phr_morning">
          <item>Доброе утро, Сэнсэй|система в норме</item>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index afde364abc..da9d1d345d 100644
+index afde364..da9d1d3 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -2,6 +2,8 @@
@@ -83,7 +83,7 @@ index afde364abc..da9d1d345d 100644
      <item type="id" name="blueos_decorator" />
      <item type="id" name="blueos_applied_material" />
 diff --git a/src/com/android/launcher3/BubbleTextView.java b/src/com/android/launcher3/BubbleTextView.java
-index 81bd9abc1c..17875b6af2 100644
+index 0def97e..d5dbcb5 100644
 --- a/src/com/android/launcher3/BubbleTextView.java
 +++ b/src/com/android/launcher3/BubbleTextView.java
 @@ -182,6 +182,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
@@ -94,7 +94,7 @@ index 81bd9abc1c..17875b6af2 100644
      private DeviceProfile mDeviceProfile;
      private boolean mCenterVertically;
  
-@@ -948,6 +949,15 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -949,6 +950,15 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
      public void onDraw(Canvas canvas) {
          drawSelectedBackgroundIfNecessary(canvas);
  
@@ -110,7 +110,7 @@ index 81bd9abc1c..17875b6af2 100644
          super.onDraw(canvas);
          drawDotIfNecessary(canvas);
          drawRunningAppIndicatorIfNecessary(canvas);
-@@ -1244,8 +1254,13 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
+@@ -1245,8 +1255,13 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
                  // mTextAlpha could be null if setTextColor is called before BubbleTextView is
                  // initialized.
                  && (mTextAlpha == null || Float.compare(mTextAlpha.value, 1f) == 0)
@@ -127,7 +127,7 @@ index 81bd9abc1c..17875b6af2 100644
  
      private int getModifiedColor() {
 diff --git a/src/com/android/launcher3/Launcher.java b/src/com/android/launcher3/Launcher.java
-index 9d3341aa30..725f97b43c 100644
+index 9d3341a..725f97b 100644
 --- a/src/com/android/launcher3/Launcher.java
 +++ b/src/com/android/launcher3/Launcher.java
 @@ -394,6 +394,7 @@ public class Launcher extends StatefulActivity<LauncherState>
@@ -163,7 +163,7 @@ index 9d3341aa30..725f97b43c 100644
          mModel.removeCallbacks(modelCallbacks);
          mRotationHelper.destroy();
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index a1e77bdb11..b6f6be2208 100644
+index a1e77bd..b6f6be2 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -41,7 +41,8 @@ object BlueOSAronaWidget : CustomWidget {
@@ -185,7 +185,7 @@ index a1e77bdb11..b6f6be2208 100644
  
      init {
 diff --git a/src/com/android/launcher3/blueos/BlueOSIcons.kt b/src/com/android/launcher3/blueos/BlueOSIcons.kt
-index f9d558789a..8f46820b2d 100644
+index f9d5587..8f46820 100644
 --- a/src/com/android/launcher3/blueos/BlueOSIcons.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 @@ -1,6 +1,10 @@
@@ -252,7 +252,7 @@ index f9d558789a..8f46820b2d 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index 3f851885db..a3df0cfd1a 100644
+index 3f85188..a3df0cf 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -110,7 +110,8 @@ class BlueOSWeatherWidgetView(context: Context) : LauncherAppWidgetHostView(cont
@@ -281,7 +281,7 @@ index 3f851885db..a3df0cfd1a 100644
              Weather.Kind.SNOW -> R.string.blueos_weather_snow
              Weather.Kind.STORM -> R.string.blueos_weather_storm
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
-index 64bd5cd039..86e3f75ad5 100644
+index 64bd5cd..86e3f75 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -111,7 +111,7 @@ object BlueOSMaterial {
@@ -439,7 +439,7 @@ index 64bd5cd039..86e3f75ad5 100644
                  paint.style = Paint.Style.FILL; paint.textSize = 13 * dp
                  for (i in 0..2) {
 diff --git a/src/com/android/launcher3/util/Themes.java b/src/com/android/launcher3/util/Themes.java
-index 68dd376f70..6af05d4d6f 100644
+index 68dd376..6af05d4 100644
 --- a/src/com/android/launcher3/util/Themes.java
 +++ b/src/com/android/launcher3/util/Themes.java
 @@ -47,7 +47,12 @@ public class Themes {

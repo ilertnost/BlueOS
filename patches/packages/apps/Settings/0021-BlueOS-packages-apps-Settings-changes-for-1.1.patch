@@ -1,0 +1,1295 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 15 Dec 2026 16:30:15 +0100
+Subject: [PATCH 21/21] BlueOS: packages/apps/Settings changes for 1.1
+
+Change-Id: Ibad191bad7007d3262f88cdea957794b0e56632a
+---
+ res/values-es/blueos_strings.xml              |  20 +-
+ res/values-hi/blueos_strings.xml              |  20 +-
+ res/values-ja/blueos_strings.xml              |  20 +-
+ res/values-ko/blueos_strings.xml              |  20 +-
+ res/values-ru/blueos_strings.xml              |  20 +-
+ res/values-zh-rCN/blueos_strings.xml          |  20 +-
+ res/values/blueos_strings.xml                 |  20 +-
+ .../settings/blueos/BlueOSAssetsActivity.kt   | 734 +++++++++++-------
+ .../settings/blueos/BlueOSBackupActivity.kt   |  28 +
+ 9 files changed, 597 insertions(+), 305 deletions(-)
+
+diff --git a/res/values-es/blueos_strings.xml b/res/values-es/blueos_strings.xml
+index 066a8d2..f9cd14c 100644
+--- a/res/values-es/blueos_strings.xml
++++ b/res/values-es/blueos_strings.xml
+@@ -202,7 +202,7 @@
+     <string name="blueos_cat_jelly_title">Efecto gelatina en el fondo</string>
+     <string name="blueos_cat_jelly_summary">Las zonas seleccionadas del fondo rebotan y se tambalean al tocarlas o inclinar el teléfono</string>
+     <string name="blueos_cat_jelly_keywords">gelatina, fondo de pantalla, rebote, efectos</string>
+-    <string name="blueos_cat_arona_title">Arona y Plana</string>
++    <string name="blueos_cat_arona_title">Personajes</string>
+     <string name="blueos_cat_arona_summary">Compañera en la pantalla de bloqueo, reacciones al tacto, respuestas y widget</string>
+     <string name="blueos_cat_arona_keywords">arona, plana, compañera, personaje, pantalla de bloqueo, widget</string>
+     <string name="blueos_cat_sound_title">Volumen y voces de personajes de BlueOS</string>
+@@ -221,4 +221,22 @@
+     <string name="blueos_cat_boot_system_keywords">final de arranque, animación de inicio, arona, plana</string>
+     <string name="blueos_assets_k_speech">Modelo de voz</string>
+     <string name="blueos_assets_speech">Modelos de voz: <xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">Buscar por nombre…</string>
++    <string name="blueos_assets_empty_search">No se encontró nada</string>
++    <string name="blueos_assets_cat_all">Todo</string>
++    <string name="blueos_assets_cat_chars">Personajes</string>
++    <string name="blueos_assets_cat_sounds">Sonidos</string>
++    <string name="blueos_assets_cat_boot">Final de arranque</string>
++    <string name="blueos_assets_cat_wallpapers">Fondos</string>
++    <string name="blueos_assets_cat_speech">Voz</string>
++    <string name="blueos_assets_cat_chibi">Chibis</string>
++    <string name="blueos_assets_cat_lobby">Lobbies</string>
++    <string name="blueos_assets_sort_type">Por tipo</string>
++    <string name="blueos_assets_sort_az">A–Z</string>
++    <string name="blueos_assets_sort_za">Z–A</string>
++    <string name="blueos_assets_sort_size">Por tamaño</string>
++    <string name="blueos_assets_sort_new">Nuevos</string>
++    <string name="blueos_assets_sort_selected">Seleccionados</string>
++    <string name="blueos_assets_pick_shown">Mostrados: <xliff:g id="shown" example="20">%1$d</xliff:g> · Seleccionados: <xliff:g id="picked" example="4">%2$d</xliff:g> de <xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/res/values-hi/blueos_strings.xml b/res/values-hi/blueos_strings.xml
+index 9e5965a..58df7e9 100644
+--- a/res/values-hi/blueos_strings.xml
++++ b/res/values-hi/blueos_strings.xml
+@@ -202,7 +202,7 @@
+     <string name="blueos_cat_jelly_title">जेली वॉलपेपर प्रभाव</string>
+     <string name="blueos_cat_jelly_summary">चुने हुए वॉलपेपर हिस्से छूने और झुकाने पर स्प्रिंग की तरह हिलते हैं</string>
+     <string name="blueos_cat_jelly_keywords">जेली, वॉलपेपर, हिलना, प्रभाव, jelly</string>
+-    <string name="blueos_cat_arona_title">अरोना और प्लाना</string>
++    <string name="blueos_cat_arona_title">किरदार</string>
+     <string name="blueos_cat_arona_summary">लॉक स्क्रीन साथी, टच प्रतिक्रियाएँ, उत्तर और विजेट</string>
+     <string name="blueos_cat_arona_keywords">अरोना, प्लाना, साथी, कैरेक्टर, लॉक स्क्रीन, विजेट, arona, plana</string>
+     <string name="blueos_cat_sound_title">BlueOS कैरेक्टर वॉल्यूम और आवाज़ें</string>
+@@ -221,4 +221,22 @@
+     <string name="blueos_cat_boot_system_keywords">बूट फ़िनाले, बूट एनिमेशन, अरोना, प्लाना</string>
+     <string name="blueos_assets_k_speech">वाक् मॉडल</string>
+     <string name="blueos_assets_speech">वाक् मॉडल: <xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">नाम से खोजें…</string>
++    <string name="blueos_assets_empty_search">कुछ नहीं मिला</string>
++    <string name="blueos_assets_cat_all">सभी</string>
++    <string name="blueos_assets_cat_chars">किरदार</string>
++    <string name="blueos_assets_cat_sounds">ध्वनियाँ</string>
++    <string name="blueos_assets_cat_boot">बूट फ़िनाले</string>
++    <string name="blueos_assets_cat_wallpapers">वॉलपेपर</string>
++    <string name="blueos_assets_cat_speech">स्पीच</string>
++    <string name="blueos_assets_cat_chibi">चिबी</string>
++    <string name="blueos_assets_cat_lobby">लॉबी</string>
++    <string name="blueos_assets_sort_type">प्रकार से</string>
++    <string name="blueos_assets_sort_az">A–Z</string>
++    <string name="blueos_assets_sort_za">Z–A</string>
++    <string name="blueos_assets_sort_size">आकार से</string>
++    <string name="blueos_assets_sort_new">नए पहले</string>
++    <string name="blueos_assets_sort_selected">चयनित</string>
++    <string name="blueos_assets_pick_shown">दिखाए गए: <xliff:g id="shown" example="20">%1$d</xliff:g> · चुने गए: <xliff:g id="picked" example="4">%2$d</xliff:g> / <xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/res/values-ja/blueos_strings.xml b/res/values-ja/blueos_strings.xml
+index 2aeeaf7..5732706 100644
+--- a/res/values-ja/blueos_strings.xml
++++ b/res/values-ja/blueos_strings.xml
+@@ -202,7 +202,7 @@
+     <string name="blueos_cat_jelly_title">ジェリー壁紙エフェクト</string>
+     <string name="blueos_cat_jelly_summary">指定した壁紙エリアがタッチや傾きでゼリーのようにぷるぷる揺れます</string>
+     <string name="blueos_cat_jelly_keywords">ジェリー壁紙, ジェリー, 壁紙, 揺れ, エフェクト</string>
+-    <string name="blueos_cat_arona_title">アロナ＆プラナ</string>
++    <string name="blueos_cat_arona_title">キャラクター</string>
+     <string name="blueos_cat_arona_summary">ロック画面コンパニオン、タッチ反応、セリフ、ウィジェット</string>
+     <string name="blueos_cat_arona_keywords">アロナ, プラナ, コンパニオン, キャラクター, ロック画面, ウィジェット</string>
+     <string name="blueos_cat_sound_title">BlueOSキャラクター音量とボイス</string>
+@@ -221,4 +221,22 @@
+     <string name="blueos_cat_boot_system_keywords">起動フィナーレ, 起動アニメーション, アロナ, プラナ</string>
+     <string name="blueos_assets_k_speech">音声モデル</string>
+     <string name="blueos_assets_speech">音声モデル：<xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">名前で検索…</string>
++    <string name="blueos_assets_empty_search">見つかりません</string>
++    <string name="blueos_assets_cat_all">すべて</string>
++    <string name="blueos_assets_cat_chars">キャラ</string>
++    <string name="blueos_assets_cat_sounds">サウンド</string>
++    <string name="blueos_assets_cat_boot">起動フィナーレ</string>
++    <string name="blueos_assets_cat_wallpapers">壁紙</string>
++    <string name="blueos_assets_cat_speech">音声モデル</string>
++    <string name="blueos_assets_cat_chibi">ちび</string>
++    <string name="blueos_assets_cat_lobby">ロビー</string>
++    <string name="blueos_assets_sort_type">種類順</string>
++    <string name="blueos_assets_sort_az">A–Z</string>
++    <string name="blueos_assets_sort_za">Z–A</string>
++    <string name="blueos_assets_sort_size">サイズ順</string>
++    <string name="blueos_assets_sort_new">未追加優先</string>
++    <string name="blueos_assets_sort_selected">選択済み</string>
++    <string name="blueos_assets_pick_shown">表示: <xliff:g id="shown" example="20">%1$d</xliff:g> · 選択: <xliff:g id="picked" example="4">%2$d</xliff:g>/<xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/res/values-ko/blueos_strings.xml b/res/values-ko/blueos_strings.xml
+index 4f7d570..a4ef4d4 100644
+--- a/res/values-ko/blueos_strings.xml
++++ b/res/values-ko/blueos_strings.xml
+@@ -202,7 +202,7 @@
+     <string name="blueos_cat_jelly_title">젤리 배경화면 효과</string>
+     <string name="blueos_cat_jelly_summary">선택한 배경화면 영역이 터치와 기울기에 맞춰 탄력 있게 출렁임</string>
+     <string name="blueos_cat_jelly_keywords">젤리, 배경화면, 출렁임, 효과</string>
+-    <string name="blueos_cat_arona_title">아로나 및 프라나</string>
++    <string name="blueos_cat_arona_title">캐릭터</string>
+     <string name="blueos_cat_arona_summary">잠금 화면 동반자, 터치 반응, 대사 및 위젯</string>
+     <string name="blueos_cat_arona_keywords">아로나, 프라나, 동반자, 캐릭터, 잠금 화면, 위젯</string>
+     <string name="blueos_cat_sound_title">BlueOS 캐릭터 음량 및 음성</string>
+@@ -221,4 +221,22 @@
+     <string name="blueos_cat_boot_system_keywords">부팅 피날레, 부팅 애니메이션, 아로나, 프라나</string>
+     <string name="blueos_assets_k_speech">음성 모델</string>
+     <string name="blueos_assets_speech">음성 모델: <xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">이름으로 검색…</string>
++    <string name="blueos_assets_empty_search">결과 없음</string>
++    <string name="blueos_assets_cat_all">전체</string>
++    <string name="blueos_assets_cat_chars">캐릭터</string>
++    <string name="blueos_assets_cat_sounds">사운드</string>
++    <string name="blueos_assets_cat_boot">부팅 피날레</string>
++    <string name="blueos_assets_cat_wallpapers">배경화면</string>
++    <string name="blueos_assets_cat_speech">음성 모델</string>
++    <string name="blueos_assets_cat_chibi">치비</string>
++    <string name="blueos_assets_cat_lobby">로비</string>
++    <string name="blueos_assets_sort_type">유형순</string>
++    <string name="blueos_assets_sort_az">A–Z</string>
++    <string name="blueos_assets_sort_za">Z–A</string>
++    <string name="blueos_assets_sort_size">크기순</string>
++    <string name="blueos_assets_sort_new">새 항목</string>
++    <string name="blueos_assets_sort_selected">선택됨</string>
++    <string name="blueos_assets_pick_shown">표시: <xliff:g id="shown" example="20">%1$d</xliff:g> · 선택: <xliff:g id="picked" example="4">%2$d</xliff:g>/<xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
+index c353e35..e62f85d 100644
+--- a/res/values-ru/blueos_strings.xml
++++ b/res/values-ru/blueos_strings.xml
+@@ -194,7 +194,7 @@
+     <string name="blueos_cat_jelly_title">Эффект «Желе» на обоях</string>
+     <string name="blueos_cat_jelly_summary">Выбранные области обоев пружинят от касаний и наклона телефона</string>
+     <string name="blueos_cat_jelly_keywords">желе, обои, пружина, эффекты</string>
+-    <string name="blueos_cat_arona_title">Арона и Плана</string>
++    <string name="blueos_cat_arona_title">Персонажи</string>
+     <string name="blueos_cat_arona_summary">Персонаж на экране блокировки, касания, реплики и виджет</string>
+     <string name="blueos_cat_arona_keywords">арона, плана, персонаж, блокировка, виджет</string>
+     <string name="blueos_cat_sound_title">Громкость и голос персонажей BlueOS</string>
+@@ -213,4 +213,22 @@
+     <string name="blueos_cat_boot_system_keywords">финал загрузки, бутанимация, арона, плана</string>
+     <string name="blueos_assets_k_speech">Речевая модель</string>
+     <string name="blueos_assets_speech">Речевые модели: <xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">Поиск по названию…</string>
++    <string name="blueos_assets_empty_search">Ничего не найдено</string>
++    <string name="blueos_assets_cat_all">Все</string>
++    <string name="blueos_assets_cat_chars">Персонажи</string>
++    <string name="blueos_assets_cat_sounds">Звуки</string>
++    <string name="blueos_assets_cat_boot">Финал загрузки</string>
++    <string name="blueos_assets_cat_wallpapers">Обои</string>
++    <string name="blueos_assets_cat_speech">Речь</string>
++    <string name="blueos_assets_cat_chibi">Чиби</string>
++    <string name="blueos_assets_cat_lobby">Лобби</string>
++    <string name="blueos_assets_sort_type">По типу</string>
++    <string name="blueos_assets_sort_az">А–Я</string>
++    <string name="blueos_assets_sort_za">Я–А</string>
++    <string name="blueos_assets_sort_size">По размеру</string>
++    <string name="blueos_assets_sort_new">Новые</string>
++    <string name="blueos_assets_sort_selected">Выбранные</string>
++    <string name="blueos_assets_pick_shown">Показано: <xliff:g id="shown" example="20">%1$d</xliff:g> · Выбрано: <xliff:g id="picked" example="4">%2$d</xliff:g> из <xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/res/values-zh-rCN/blueos_strings.xml b/res/values-zh-rCN/blueos_strings.xml
+index 172707f..e0fee12 100644
+--- a/res/values-zh-rCN/blueos_strings.xml
++++ b/res/values-zh-rCN/blueos_strings.xml
+@@ -202,7 +202,7 @@
+     <string name="blueos_cat_jelly_title">果冻壁纸效果</string>
+     <string name="blueos_cat_jelly_summary">选定的壁纸区域在触摸和倾斜时弹性晃动</string>
+     <string name="blueos_cat_jelly_keywords">果冻壁纸, 壁纸, 晃动, 特效</string>
+-    <string name="blueos_cat_arona_title">阿罗娜与普拉娜</string>
++    <string name="blueos_cat_arona_title">角色</string>
+     <string name="blueos_cat_arona_summary">锁屏陪伴角色、触摸互动、语音台词与微件</string>
+     <string name="blueos_cat_arona_keywords">阿罗娜, 普拉娜, arona, plana, 陪伴, 角色, 锁屏, 微件</string>
+     <string name="blueos_cat_sound_title">BlueOS 角色音量与语音</string>
+@@ -221,4 +221,22 @@
+     <string name="blueos_cat_boot_system_keywords">开机尾声, 开机动画, 阿罗娜, 普拉娜</string>
+     <string name="blueos_assets_k_speech">语音模型</string>
+     <string name="blueos_assets_speech">语音模型：<xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">按名称搜索…</string>
++    <string name="blueos_assets_empty_search">未找到匹配项</string>
++    <string name="blueos_assets_cat_all">全部</string>
++    <string name="blueos_assets_cat_chars">角色</string>
++    <string name="blueos_assets_cat_sounds">音效</string>
++    <string name="blueos_assets_cat_boot">开机尾声</string>
++    <string name="blueos_assets_cat_wallpapers">壁纸</string>
++    <string name="blueos_assets_cat_speech">语音模型</string>
++    <string name="blueos_assets_cat_chibi">Q版</string>
++    <string name="blueos_assets_cat_lobby">大厅</string>
++    <string name="blueos_assets_sort_type">按类型</string>
++    <string name="blueos_assets_sort_az">A–Z</string>
++    <string name="blueos_assets_sort_za">Z–A</string>
++    <string name="blueos_assets_sort_size">按大小</string>
++    <string name="blueos_assets_sort_new">未添加优先</string>
++    <string name="blueos_assets_sort_selected">已选择</string>
++    <string name="blueos_assets_pick_shown">已显示：<xliff:g id="shown" example="20">%1$d</xliff:g> · 已选：<xliff:g id="picked" example="4">%2$d</xliff:g>/<xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
+index 434490b..6860c57 100644
+--- a/res/values/blueos_strings.xml
++++ b/res/values/blueos_strings.xml
+@@ -202,7 +202,7 @@
+     <string name="blueos_cat_jelly_title">Jelly wallpaper effect</string>
+     <string name="blueos_cat_jelly_summary">Selected wallpaper areas spring and wobble on touch and tilt</string>
+     <string name="blueos_cat_jelly_keywords">jelly, wallpaper, wobble, effects</string>
+-    <string name="blueos_cat_arona_title">Arona &amp; Plana</string>
++    <string name="blueos_cat_arona_title">Characters</string>
+     <string name="blueos_cat_arona_summary">Lock screen companion, touch reactions, replies and widget</string>
+     <string name="blueos_cat_arona_keywords">arona, plana, companion, character, lock screen, widget</string>
+     <string name="blueos_cat_sound_title">BlueOS character volume &amp; voices</string>
+@@ -221,4 +221,22 @@
+     <string name="blueos_cat_boot_system_keywords">boot finale, boot animation, arona, plana</string>
+     <string name="blueos_assets_k_speech">Speech model</string>
+     <string name="blueos_assets_speech">Speech models: <xliff:g id="count" example="2">%d</xliff:g></string>
++    <!-- 1.1: Assets picker search, categories & sort -->
++    <string name="blueos_assets_search_hint">Search by name…</string>
++    <string name="blueos_assets_empty_search">Nothing found</string>
++    <string name="blueos_assets_cat_all">All</string>
++    <string name="blueos_assets_cat_chars">Characters</string>
++    <string name="blueos_assets_cat_sounds">Sounds</string>
++    <string name="blueos_assets_cat_boot">Boot finale</string>
++    <string name="blueos_assets_cat_wallpapers">Wallpapers</string>
++    <string name="blueos_assets_cat_speech">Speech</string>
++    <string name="blueos_assets_cat_chibi">Chibis</string>
++    <string name="blueos_assets_cat_lobby">Lobbies</string>
++    <string name="blueos_assets_sort_type">By type</string>
++    <string name="blueos_assets_sort_az">A–Z</string>
++    <string name="blueos_assets_sort_za">Z–A</string>
++    <string name="blueos_assets_sort_size">By size</string>
++    <string name="blueos_assets_sort_new">New first</string>
++    <string name="blueos_assets_sort_selected">Selected</string>
++    <string name="blueos_assets_pick_shown">Shown: <xliff:g id="shown" example="20">%1$d</xliff:g> · Selected: <xliff:g id="picked" example="4">%2$d</xliff:g> of <xliff:g id="total" example="574">%3$d</xliff:g></string>
+ </resources>
+diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
+index 53bca23..5fc6cbd 100644
+--- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
++++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
+@@ -37,9 +37,16 @@ import android.util.TypedValue
+ import android.view.Gravity
+ import android.view.View
+ import android.view.ViewGroup
++import android.text.Editable
++import android.text.TextWatcher
+ import android.view.Window
++import android.view.WindowManager
++import android.widget.BaseAdapter
+ import android.widget.CheckBox
++import android.widget.EditText
++import android.widget.HorizontalScrollView
+ import android.widget.LinearLayout
++import android.widget.ListView
+ import android.widget.ProgressBar
+ import android.widget.ScrollView
+ import android.widget.TextView
+@@ -76,7 +83,7 @@ class BlueOSAssetsActivity : Activity() {
+      * One thing the user can pick: a character, the sounds, one chibi, one lobby — with everything that belongs to it
+      * (her voice, the words of her lines, the lobby's room, voices and music).
+      */
+-    private class Pack(val title: String, val have: Boolean, val order: Int) {
++    private class Pack(val title: String, val have: Boolean, val order: Int, val cat: Int) {
+         val files = mutableListOf<Pair<Source, (InputStream) -> Unit>>()
+         val targets = mutableListOf<Target>()
+         var desk = false                                                // carries the work page scene to cut
+@@ -95,10 +102,24 @@ class BlueOSAssetsActivity : Activity() {
+     }
+ 
+     /** Something already on the phone, for «Удалить → Выбрать». */
+-    private class Owned(val title: String, val files: List<File>) {
++    private class Owned(val title: String, val files: List<File>, val order: Int = 0, val cat: Int = CAT_CHARS) {
+         val size = files.sumOf { f -> f.walkTopDown().filter { it.isFile }.sumOf { it.length() } }
+     }
+ 
++    /** Normalized row model shared by both «Что добавить» and «Что удалить» pickers. */
++    private class PickEntry(
++        val index: Int,
++        val title: String,
++        val meta: String,
++        val size: Long,
++        val have: Boolean,
++        val order: Int,
++        val cat: Int,
++    ) {
++        val sortName: String = title.substringAfter(" · ", title).lowercase()
++        val searchBlob: String = title.lowercase()
++    }
++
+     private val main = Handler(Looper.getMainLooper())
+     private lateinit var statusCard: LinearLayout
+     private lateinit var statusTitle: TextView
+@@ -529,154 +550,347 @@ class BlueOSAssetsActivity : Activity() {
+         setContentView(content)
+         window?.apply {
+             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
++            clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM)
++            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+             val w = (resources.displayMetrics.widthPixels * 0.92f).toInt()
+             setLayout(w, ViewGroup.LayoutParams.WRAP_CONTENT)
+         }
+     }
+ 
++    private fun pickerChip(label: String, selected: Boolean, onClick: () -> Unit): TextView = TextView(this).apply {
++        text = label
++        setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
++        typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
++        setTextColor(if (selected) cOnPrimaryCont else cOnVar)
++        setPadding(dp(12), dp(6), dp(12), dp(6))
++        val bg = GradientDrawable().apply {
++            cornerRadius = dp(14).toFloat()
++            setColor(if (selected) cPrimaryCont else cItemOff)
++            if (!selected) setStroke(dp(1), cOutline)
++        }
++        background = RippleDrawable(ColorStateList.valueOf(cRipple), bg, null)
++        isClickable = true
++        isFocusable = true
++        setOnClickListener { onClick() }
++    }
++
+     /**
+-     * M3 Expressive «Что добавить» dialog: live selection counter, «Выбрать всё / Снять всё» tonal chip,
+-     * selectable rounded item cards, «Добавить всё» one-tap pill, and «Добавить (N)» primary pill.
++     * Unified M3 Expressive picker dialog for both «Что добавить» and «Что удалить»:
++     * virtualized ListView (smooth even on 500+ packs), instant search with clear button,
++     * category filter chips (All / Core / Chibis / Lobbies), sort chips (By type / A-Z / Z-A /
++     * By size / New first / Selected), and scoped Select-all / Clear-all on visible items.
+      */
+-    private fun choose(sc: Scan) {
+-        val packs = sc.packs
+-        val small = packs.size <= 12
+-        val checked = BooleanArray(packs.size) { !packs[it].have && (small || packs[it].order <= 1) }
+-
++    private fun showAssetPicker(
++        titleRes: Int,
++        entries: List<PickEntry>,
++        checked: BooleanArray,
++        destructive: Boolean,
++        extraActionText: String? = null,
++        onExtraAction: (() -> Unit)? = null,
++        primaryLabel: (Int) -> String,
++        onConfirm: (List<Int>) -> Unit,
++    ) {
+         val root = LinearLayout(this).apply {
+             orientation = LinearLayout.VERTICAL
+             background = cardShape(28f, cDialog)
+-            setPadding(dp(20), dp(22), dp(20), dp(18))
++            setPadding(dp(18), dp(20), dp(18), dp(16))
+         }
+         root.addView(TextView(this).apply {
+-            setText(R.string.blueos_assets_pick_title)
++            setText(titleRes)
+             setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+             typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+             setTextColor(cOn)
+         })
+ 
++        var query = ""
++        var catFilter = -1 // -1 all, 0..6 specific categories
++        var sortMode = 0   // 0 type, 1 A-Z, 2 Z-A, 3 size desc, 4 new first, 5 selected first
++        val visible = mutableListOf<PickEntry>()
++
++        val showSearch = entries.size > 6
++        val catMeta = listOf(
++            CAT_CHARS to R.string.blueos_assets_cat_chars,
++            CAT_SOUNDS to R.string.blueos_assets_cat_sounds,
++            CAT_BOOT to R.string.blueos_assets_cat_boot,
++            CAT_WALLPAPERS to R.string.blueos_assets_cat_wallpapers,
++            CAT_SPEECH to R.string.blueos_assets_cat_speech,
++            CAT_CHIBI to R.string.blueos_assets_cat_chibi,
++            CAT_LOBBY to R.string.blueos_assets_cat_lobby,
++        )
++        val catCounts = IntArray(CAT_COUNT)
++        entries.forEach { if (it.cat in catCounts.indices) catCounts[it.cat]++ }
++        val nonEmptyCats = catCounts.count { it > 0 }
++        val showCategories = nonEmptyCats >= 2
++        val showSort = entries.size > 1
++        val hasMixedHave = !destructive && entries.any { it.have } && entries.any { !it.have }
++
++        lateinit var rebuildList: () -> Unit
++
++        if (showSearch) {
++            val clearSearch = TextView(this).apply {
++                text = "✕"
++                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
++                setTextColor(cOnVar)
++                gravity = Gravity.CENTER
++                setPadding(dp(10), dp(6), dp(10), dp(6))
++                visibility = View.GONE
++            }
++            val searchInput = EditText(this).apply {
++                setHint(R.string.blueos_assets_search_hint)
++                setHintTextColor(cOnVar)
++                setTextColor(cOn)
++                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
++                isSingleLine = true
++                background = null
++                setPadding(dp(14), dp(9), dp(6), dp(9))
++            }
++            clearSearch.setOnClickListener { searchInput.setText("") }
++            searchInput.addTextChangedListener(object : TextWatcher {
++                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
++                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
++                override fun afterTextChanged(s: Editable?) {
++                    query = s?.toString().orEmpty()
++                    clearSearch.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
++                    rebuildList()
++                }
++            })
++            val searchBox = LinearLayout(this).apply {
++                orientation = LinearLayout.HORIZONTAL
++                gravity = Gravity.CENTER_VERTICAL
++                background = GradientDrawable().apply {
++                    cornerRadius = dp(16).toFloat()
++                    setColor(cItemOff)
++                    setStroke(dp(1), cOutline)
++                }
++                addView(searchInput, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++                addView(clearSearch, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
++            }
++            root.addView(searchBox, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                topMargin = dp(10)
++            })
++        }
++
++        val catRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
++        if (showCategories) {
++            root.addView(HorizontalScrollView(this).apply {
++                isHorizontalScrollBarEnabled = false
++                addView(catRow)
++            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                topMargin = dp(8)
++            })
++        }
++
++        val sortRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
++        if (showSort) {
++            root.addView(HorizontalScrollView(this).apply {
++                isHorizontalScrollBarEnabled = false
++                addView(sortRow)
++            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                topMargin = dp(6)
++            })
++        }
++
+         val summary = TextView(this).apply {
+-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
++            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+             setTextColor(cOnVar)
+         }
+         val toggleAll = TextView(this).apply {
+-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
++            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+             typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+             setTextColor(cOnSecondaryCont)
+-            setPadding(dp(14), dp(7), dp(14), dp(7))
+-            background = RippleDrawable(ColorStateList.valueOf(cRipple), cardShape(18f, cSecondaryCont), null)
++            setPadding(dp(12), dp(6), dp(12), dp(6))
++            background = RippleDrawable(ColorStateList.valueOf(cRipple), cardShape(16f, cSecondaryCont), null)
+             isClickable = true
+             isFocusable = true
+         }
+-        val bar = LinearLayout(this).apply {
++        root.addView(LinearLayout(this).apply {
+             orientation = LinearLayout.HORIZONTAL
+             gravity = Gravity.CENTER_VERTICAL
+-            setPadding(0, dp(10), 0, dp(10))
++            setPadding(0, dp(8), 0, dp(8))
+             addView(summary, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
+             addView(toggleAll)
+-        }
+-        root.addView(bar)
++        })
+ 
+-        val itemBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+-        val itemScroll = ScrollView(this).apply { addView(itemBox) }
+-        val maxListH = (resources.displayMetrics.heightPixels * 0.46f).toInt()
+-        root.addView(itemScroll, LinearLayout.LayoutParams(
+-            ViewGroup.LayoutParams.MATCH_PARENT,
+-            if (packs.size <= 5) ViewGroup.LayoutParams.WRAP_CONTENT else maxListH,
+-        ))
++        val emptyView = TextView(this).apply {
++            setText(R.string.blueos_assets_empty_search)
++            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
++            setTextColor(cOnVar)
++            gravity = Gravity.CENTER
++            setPadding(0, dp(24), 0, dp(24))
++            visibility = View.GONE
++        }
+ 
+-        lateinit var addBtn: TextView
+-        val rowViews = mutableListOf<Pair<LinearLayout, CheckBox>>()
++        lateinit var primaryBtn: TextView
++        val checkedBgColor = if (destructive) cErrorCont else cSecondaryCont
++        val checkTint = ColorStateList.valueOf(if (destructive) cError else cPrimary)
+ 
+-        fun styleRow(idx: Int) {
+-            val (row, cb) = rowViews[idx]
+-            val on = checked[idx]
+-            cb.isChecked = on
+-            row.background = RippleDrawable(
+-                ColorStateList.valueOf(cRipple),
+-                cardShape(16f, if (on) cSecondaryCont else cItemOff),
+-                null,
+-            )
++        val adapter = object : BaseAdapter() {
++            override fun getCount() = visible.size
++            override fun getItem(p: Int) = visible[p]
++            override fun getItemId(p: Int) = visible[p].index.toLong()
++            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
++                val e = visible[position]
++                val on = checked[e.index]
++                val wrap = (convertView as? LinearLayout) ?: LinearLayout(this@BlueOSAssetsActivity).apply {
++                    orientation = LinearLayout.VERTICAL
++                    setPadding(0, dp(3), 0, dp(3))
++                    val row = LinearLayout(this@BlueOSAssetsActivity).apply {
++                        tag = "row"
++                        orientation = LinearLayout.HORIZONTAL
++                        gravity = Gravity.CENTER_VERTICAL
++                        setPadding(dp(12), dp(10), dp(14), dp(10))
++                    }
++                    val cb = CheckBox(this@BlueOSAssetsActivity).apply {
++                        tag = "cb"
++                        isClickable = false
++                        isFocusable = false
++                        buttonTintList = checkTint
++                    }
++                    val texts = LinearLayout(this@BlueOSAssetsActivity).apply {
++                        orientation = LinearLayout.VERTICAL
++                        addView(TextView(this@BlueOSAssetsActivity).apply {
++                            tag = "title"
++                            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
++                            typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
++                            setTextColor(cOn)
++                        })
++                        addView(TextView(this@BlueOSAssetsActivity).apply {
++                            tag = "meta"
++                            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
++                            setTextColor(cOnVar)
++                            setPadding(0, dp(2), 0, 0)
++                        })
++                    }
++                    row.addView(cb, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                        marginEnd = dp(8)
++                    })
++                    row.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++                    addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
++                }
++                val row = wrap.findViewWithTag<LinearLayout>("row")
++                row.background = RippleDrawable(
++                    ColorStateList.valueOf(cRipple),
++                    cardShape(16f, if (on) checkedBgColor else cItemOff),
++                    null,
++                )
++                wrap.findViewWithTag<CheckBox>("cb").isChecked = on
++                wrap.findViewWithTag<TextView>("title").text = e.title
++                val metaTv = wrap.findViewWithTag<TextView>("meta")
++                if (e.meta.isNotEmpty()) {
++                    metaTv.text = e.meta
++                    metaTv.visibility = View.VISIBLE
++                } else {
++                    metaTv.visibility = View.GONE
++                }
++                return wrap
++            }
+         }
+ 
+         fun syncUi() {
+             val pickedCount = checked.count { it }
+-            val pickedBytes = packs.indices.filter { checked[it] }.sumOf { packs[it].size }
++            val pickedBytes = entries.filter { checked[it.index] }.sumOf { it.size }
++            val filtered = visible.size != entries.size
+             summary.text = buildString {
+-                append(getString(R.string.blueos_assets_pick_summary, pickedCount, packs.size))
++                if (filtered) append(getString(R.string.blueos_assets_pick_shown, visible.size, pickedCount, entries.size))
++                else append(getString(R.string.blueos_assets_pick_summary, pickedCount, entries.size))
+                 if (pickedBytes > 0) append(" · ").append(Formatter.formatShortFileSize(this@BlueOSAssetsActivity, pickedBytes))
+             }
+-            toggleAll.setText(if (checked.all { it }) R.string.blueos_assets_pick_none else R.string.blueos_assets_pick_all)
+-            addBtn.isEnabled = pickedCount > 0
+-            addBtn.alpha = if (pickedCount > 0) 1f else 0.4f
+-            addBtn.text = if (pickedCount > 0) getString(R.string.blueos_assets_pick_add_count, pickedCount)
+-            else getString(R.string.blueos_assets_pick_add)
+-        }
+-
+-        packs.forEachIndexed { idx, p ->
+-            val cb = CheckBox(this).apply {
+-                isClickable = false
+-                isFocusable = false
+-                buttonTintList = ColorStateList.valueOf(cPrimary)
+-            }
+-            val meta = buildString {
+-                if (p.size > 0) append(Formatter.formatShortFileSize(this@BlueOSAssetsActivity, p.size))
+-                if (p.have) {
+-                    if (isNotEmpty()) append(" · ")
+-                    append(getString(R.string.blueos_assets_have))
++            val allVisibleChecked = visible.isNotEmpty() && visible.all { checked[it.index] }
++            toggleAll.isEnabled = visible.isNotEmpty()
++            toggleAll.alpha = if (visible.isNotEmpty()) 1f else 0.4f
++            toggleAll.setText(if (allVisibleChecked) R.string.blueos_assets_pick_none else R.string.blueos_assets_pick_all)
++            primaryBtn.isEnabled = pickedCount > 0
++            primaryBtn.alpha = if (pickedCount > 0) 1f else 0.4f
++            primaryBtn.text = primaryLabel(pickedCount)
++        }
++
++        val listView = ListView(this).apply {
++            divider = null
++            dividerHeight = 0
++            selector = ColorDrawable(Color.TRANSPARENT)
++            this.adapter = adapter
++            setOnItemClickListener { _, _, pos, _ ->
++                if (pos !in visible.indices) return@setOnItemClickListener
++                val e = visible[pos]
++                checked[e.index] = !checked[e.index]
++                if (sortMode == 5) rebuildList() else {
++                    adapter.notifyDataSetChanged()
++                    syncUi()
+                 }
+             }
+-            val texts = LinearLayout(this).apply {
+-                orientation = LinearLayout.VERTICAL
+-                addView(TextView(this@BlueOSAssetsActivity).apply {
+-                    text = p.title
+-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+-                    typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+-                    setTextColor(cOn)
+-                })
+-                if (meta.isNotEmpty()) {
+-                    addView(TextView(this@BlueOSAssetsActivity).apply {
+-                        text = meta
+-                        setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+-                        setTextColor(cOnVar)
+-                        setPadding(0, dp(2), 0, 0)
++        }
++
++        val listH = if (entries.size <= 5) ViewGroup.LayoutParams.WRAP_CONTENT
++        else (resources.displayMetrics.heightPixels * 0.40f).toInt()
++        root.addView(emptyView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, listH))
++        root.addView(listView, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, listH))
++
++        rebuildList = {
++            if (showCategories) {
++                catRow.removeAllViews()
++                val cats = mutableListOf(-1 to "${getString(R.string.blueos_assets_cat_all)} (${entries.size})")
++                for ((cid, labelRes) in catMeta) {
++                    if (catCounts[cid] > 0) cats += cid to "${getString(labelRes)} (${catCounts[cid]})"
++                }
++                cats.forEachIndexed { i, (cid, label) ->
++                    catRow.addView(pickerChip(label, catFilter == cid) {
++                        catFilter = cid; rebuildList()
++                    }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                        if (i > 0) marginStart = dp(6)
+                     })
+                 }
+             }
+-            val row = LinearLayout(this).apply {
+-                orientation = LinearLayout.HORIZONTAL
+-                gravity = Gravity.CENTER_VERTICAL
+-                setPadding(dp(12), dp(11), dp(14), dp(11))
+-                isClickable = true
+-                isFocusable = true
+-                addView(cb, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+-                    marginEnd = dp(8)
+-                })
+-                addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+-                setOnClickListener {
+-                    checked[idx] = !checked[idx]
+-                    styleRow(idx)
+-                    syncUi()
++            if (showSort) {
++                sortRow.removeAllViews()
++                val sorts = mutableListOf(
++                    0 to R.string.blueos_assets_sort_type,
++                    1 to R.string.blueos_assets_sort_az,
++                    2 to R.string.blueos_assets_sort_za,
++                    3 to R.string.blueos_assets_sort_size,
++                )
++                if (hasMixedHave) sorts += 4 to R.string.blueos_assets_sort_new
++                sorts += 5 to R.string.blueos_assets_sort_selected
++                sorts.forEachIndexed { i, (sid, labelRes) ->
++                    sortRow.addView(pickerChip(getString(labelRes), sortMode == sid) {
++                        sortMode = sid; rebuildList()
++                    }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                        if (i > 0) marginStart = dp(6)
++                    })
+                 }
+             }
+-            rowViews += row to cb
+-            itemBox.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+-                if (idx > 0) topMargin = dp(6)
+-            })
++            val q = query.trim().lowercase()
++            val filtered = entries.filter { e ->
++                (catFilter == -1 || e.cat == catFilter) &&
++                    (q.isEmpty() || q in e.searchBlob)
++            }
++            val sorted = when (sortMode) {
++                1 -> filtered.sortedWith(compareBy<PickEntry> { it.sortName }.thenBy { it.order })
++                2 -> filtered.sortedWith(compareByDescending<PickEntry> { it.sortName }.thenBy { it.order })
++                3 -> filtered.sortedWith(compareByDescending<PickEntry> { it.size }.thenBy { it.sortName })
++                4 -> filtered.sortedWith(compareBy<PickEntry> { it.have }.thenBy { it.order }.thenBy { it.sortName })
++                5 -> filtered.sortedWith(compareByDescending<PickEntry> { checked[it.index] }.thenBy { it.order }.thenBy { it.sortName })
++                else -> filtered.sortedWith(compareBy<PickEntry> { it.order }.thenBy { it.sortName })
++            }
++            visible.clear()
++            visible.addAll(sorted)
++            adapter.notifyDataSetChanged()
++            val isEmpty = visible.isEmpty()
++            emptyView.visibility = if (isEmpty) View.VISIBLE else View.GONE
++            listView.visibility = if (isEmpty) View.GONE else View.VISIBLE
++            syncUi()
+         }
+ 
+         val dialog = createExpressiveDialog(root)
+ 
+-        val addAllBtn = pillButton(getString(R.string.blueos_assets_pick_add_all), cPrimaryCont, cOnPrimaryCont) {
+-            dialog.dismiss()
+-            val toAdd = packs.filter { !it.have }.ifEmpty { packs }
+-            startCopy(sc, toAdd)
+-        }
+-        addBtn = pillButton(getString(R.string.blueos_assets_pick_add), cPrimary, cOnPrimary) {
+-            val picked = packs.filterIndexed { i, _ -> checked[i] }
++        primaryBtn = pillButton(
++            primaryLabel(0),
++            if (destructive) cErrorCont else cPrimary,
++            if (destructive) cOnErrorCont else cOnPrimary,
++        ) {
++            val picked = entries.filter { checked[it.index] }.map { it.index }
+             if (picked.isNotEmpty()) {
+                 dialog.dismiss()
+-                startCopy(sc, picked)
++                onConfirm(picked)
+             }
+         }
+         val cancelBtn = TextView(this).apply {
+@@ -690,32 +904,85 @@ class BlueOSAssetsActivity : Activity() {
+             setOnClickListener { dialog.dismiss() }
+         }
+ 
+-        val actionsPrimary = LinearLayout(this).apply {
+-            orientation = LinearLayout.HORIZONTAL
+-            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+-            setPadding(0, dp(14), 0, 0)
+-            addView(addAllBtn, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
+-            addView(addBtn, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++        if (extraActionText != null && onExtraAction != null) {
++            val extraBtn = pillButton(extraActionText, cPrimaryCont, cOnPrimaryCont) {
++                dialog.dismiss()
++                onExtraAction()
++            }
++            root.addView(LinearLayout(this).apply {
++                orientation = LinearLayout.HORIZONTAL
++                gravity = Gravity.END or Gravity.CENTER_VERTICAL
++                setPadding(0, dp(12), 0, 0)
++                addView(extraBtn, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
++                addView(primaryBtn, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
++            })
++            root.addView(cancelBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                topMargin = dp(4)
++            })
++        } else {
++            root.addView(LinearLayout(this).apply {
++                orientation = LinearLayout.HORIZONTAL
++                gravity = Gravity.END or Gravity.CENTER_VERTICAL
++                setPadding(0, dp(12), 0, 0)
++                addView(cancelBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
++                    marginEnd = dp(8)
++                })
++                addView(primaryBtn)
++            })
+         }
+-        root.addView(actionsPrimary)
+-        root.addView(cancelBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+-            topMargin = dp(6)
+-        })
+ 
+         toggleAll.setOnClickListener {
+-            val all = !checked.all { it }
+-            for (i in checked.indices) {
+-                checked[i] = all
+-                styleRow(i)
++            if (visible.isEmpty()) return@setOnClickListener
++            val select = !visible.all { checked[it.index] }
++            for (e in visible) checked[e.index] = select
++            if (sortMode == 5) rebuildList() else {
++                adapter.notifyDataSetChanged()
++                syncUi()
+             }
+-            syncUi()
+         }
+ 
+-        for (i in checked.indices) styleRow(i)
+-        syncUi()
++        rebuildList()
+         dialog.show()
+     }
+ 
++    /**
++     * M3 Expressive «Что добавить» dialog with search, category chips, sort chips,
++     * live selection counter, «Добавить всё» one-tap pill, and «Добавить (N)» primary pill.
++     */
++    private fun choose(sc: Scan) {
++        val packs = sc.packs
++        val small = packs.size <= 12
++        val checked = BooleanArray(packs.size) { !packs[it].have && (small || packs[it].order <= 1) }
++        val entries = packs.mapIndexed { idx, p ->
++            val meta = buildString {
++                if (p.size > 0) append(Formatter.formatShortFileSize(this@BlueOSAssetsActivity, p.size))
++                if (p.have) {
++                    if (isNotEmpty()) append(" · ")
++                    append(getString(R.string.blueos_assets_have))
++                }
++            }
++            PickEntry(idx, p.title, meta, p.size, p.have, p.order, p.cat)
++        }
++        showAssetPicker(
++            titleRes = R.string.blueos_assets_pick_title,
++            entries = entries,
++            checked = checked,
++            destructive = false,
++            extraActionText = getString(R.string.blueos_assets_pick_add_all),
++            onExtraAction = {
++                val toAdd = packs.filter { !it.have }.ifEmpty { packs }
++                startCopy(sc, toAdd)
++            },
++            primaryLabel = { n ->
++                if (n > 0) getString(R.string.blueos_assets_pick_add_count, n)
++                else getString(R.string.blueos_assets_pick_add)
++            },
++            onConfirm = { pickedIdx ->
++                startCopy(sc, pickedIdx.map { packs[it] })
++            },
++        )
++    }
++
+     private fun startCopy(sc: Scan, picked: List<Pack>) {
+         setBusy(true, R.string.blueos_assets_copying)
+         Thread({
+@@ -884,10 +1151,10 @@ class BlueOSAssetsActivity : Activity() {
+         val found = match(sc.targets, sources)
+ 
+         // characters and sounds: the checked list of files (assets-files.txt)
+-        fun group(order: Int, title: Int, have: Boolean, scene: List<Source> = emptyList(), of: (String) -> Boolean) {
++        fun group(order: Int, cat: Int, title: Int, have: Boolean, scene: List<Source> = emptyList(), of: (String) -> Boolean) {
+             val ts = found.keys.filter { of(it.group) }.sortedBy { it.rel }
+             if (ts.isEmpty() && scene.isEmpty()) return
+-            val p = Pack(getString(title), have, order)
++            val p = Pack(getString(title), have, order, cat)
+             for (t in ts) {
+                 p.targets += t
+                 p.add(found.getValue(t)) { input ->
+@@ -908,8 +1175,8 @@ class BlueOSAssetsActivity : Activity() {
+         val scene = if (deskFound) emptyList() else sources.filter {
+             norm(it.name).startsWith(SCENE) && norm(it.name).substringAfterLast('.') in setOf("atlas", "skel", "png")
+         }
+-        group(0, R.string.blueos_assets_p_arona, File("$ADDED/spine/arona").isDirectory, scene) { it.startsWith("media/arona/") }
+-        group(0, R.string.blueos_assets_p_plana, File("$ADDED/spine/plana").isDirectory) { it.startsWith("media/plana/") }
++        group(0, CAT_CHARS, R.string.blueos_assets_p_arona, File("$ADDED/spine/arona").isDirectory, scene) { it.startsWith("media/arona/") }
++        group(0, CAT_CHARS, R.string.blueos_assets_p_plana, File("$ADDED/spine/plana").isDirectory) { it.startsWith("media/plana/") }
+         // 1.0.1: Additional voiced character lines (BlueOS_*.ogg, e.g. ElevenLabs-voiced weather/battery/sleep/angry)
+         val matchedSources = found.values.toSet()
+         for ((who, packTitle) in listOf("arona" to R.string.blueos_assets_p_arona, "plana" to R.string.blueos_assets_p_plana)) {
+@@ -922,15 +1189,15 @@ class BlueOSAssetsActivity : Activity() {
+             }.distinctBy { it.name.lowercase() }
+             if (extras.isNotEmpty()) {
+                 val existingPack = sc.packs.firstOrNull { it.title == getString(packTitle) }
+-                val pack = existingPack ?: Pack(getString(packTitle), File("$ADDED/$who/voice").isDirectory, 0).also { sc.packs += it }
++                val pack = existingPack ?: Pack(getString(packTitle), File("$ADDED/$who/voice").isDirectory, 0, CAT_CHARS).also { sc.packs += it }
+                 for (s in extras) {
+                     val outName = s.name.replace(Regex("^(?:arona|plana)_", RegexOption.IGNORE_CASE), "")
+                     pack.add(s) { input -> write(input, File("$ADDED/$who/voice/$outName")) }
+                 }
+             }
+         }
+-        group(1, R.string.blueos_assets_p_ui, File("$ADDED/audio/ui").isDirectory) { it == "media/audio/ui" }
+-        group(1, R.string.blueos_assets_p_melodies, false) {
++        group(1, CAT_SOUNDS, R.string.blueos_assets_p_ui, File("$ADDED/audio/ui").isDirectory) { it == "media/audio/ui" }
++        group(1, CAT_SOUNDS, R.string.blueos_assets_p_melodies, false) {
+             it == "media/audio/ringtones" || it == "media/audio/notifications" || it == "media/audio/alarms"
+         }
+ 
+@@ -952,7 +1219,7 @@ class BlueOSAssetsActivity : Activity() {
+         for (s in sources.filter { it.name.lowercase().endsWith(".glb") }.distinctBy { chibiName(it.name) }) {
+             val file = chibiName(s.name)
+             val name = file.substringBeforeLast('.')
+-            val p = Pack("$chibi · $name", File("$ADDED/$CHIBI/$file").isFile, 2)
++            val p = Pack("$chibi · $name", File("$ADDED/$CHIBI/$file").isFile, 2, CAT_CHIBI)
+             p.add(s) { input ->
+                 val f = File("$ADDED/$CHIBI/$file")
+                 write(input, f)
+@@ -962,7 +1229,7 @@ class BlueOSAssetsActivity : Activity() {
+             sc.packs += p
+         }
+         for (who in (voices.keys + texts.keys) - voicedWho) {          // a voice for a chibi already on the phone
+-            val p = Pack("${getString(R.string.blueos_assets_k_chibi_voice)} · $who", File("$ADDED/$CHIBI/voice/$who").isDirectory, 3)
++            val p = Pack("${getString(R.string.blueos_assets_k_chibi_voice)} · $who", File("$ADDED/$CHIBI/voice/$who").isDirectory, 3, CAT_CHIBI)
+             addChibiVoice(p, who)
+             sc.packs += p
+         }
+@@ -987,7 +1254,7 @@ class BlueOSAssetsActivity : Activity() {
+         for ((owner, files) in lobbyFiles(sources).groupBy { (_, dir) -> lobbyOwner(dir) }) {
+             val main = files.map { it.second }.firstOrNull { it.lowercase() == owner } ?: files.first().second
+             val skel = files.firstOrNull { (s, d) -> d == main && isLobbySkel(s.name) }?.first
+-            val p = Pack("$lobby · ${lobbyTitle(main)}", File("$ADDED/$LOBBY/$main").isDirectory, 4)
++            val p = Pack("$lobby · ${lobbyTitle(main)}", File("$ADDED/$LOBBY/$main").isDirectory, 4, CAT_LOBBY)
+             for ((s, dir) in files) {
+                 p.add(s) { input -> write(input, File("$ADDED/$LOBBY/$dir/${s.name.substring(0, norm(s.name).length)}")) }
+             }
+@@ -996,12 +1263,12 @@ class BlueOSAssetsActivity : Activity() {
+             sc.packs += p
+         }
+         for (key in lobbyVoices.keys - usedKeys) {                     // voices for a lobby already on the phone
+-            val p = Pack("${getString(R.string.blueos_assets_k_lobby_voice)} · $key", File("$ADDED/$LOBBY/_voice/$key").isDirectory, 5)
++            val p = Pack("${getString(R.string.blueos_assets_k_lobby_voice)} · $key", File("$ADDED/$LOBBY/_voice/$key").isDirectory, 5, CAT_LOBBY)
+             lobbyVoice(p, key)
+             sc.packs += p
+         }
+         (lobbyMusic.keys - usedMusic).takeIf { it.isNotEmpty() }?.let { rest ->
+-            val p = Pack(getString(R.string.blueos_assets_k_lobby_music), false, 5)
++            val p = Pack(getString(R.string.blueos_assets_k_lobby_music), false, 5, CAT_LOBBY)
+             rest.forEach { lobbyTune(p, it) }
+             sc.packs += p
+         }
+@@ -1011,7 +1278,7 @@ class BlueOSAssetsActivity : Activity() {
+             s.path.split('/', ':').any { d -> WALLPAPER_DIRS.any { it in d } } }.distinctBy { it.name.lowercase() }
+         if (walls.isNotEmpty()) {
+             val p = Pack("${getString(R.string.blueos_assets_k_wallpapers)} · ${walls.size}",
+-                File("$ADDED/$WALLPAPERS").list().orEmpty().isNotEmpty(), 1)
++                File("$ADDED/$WALLPAPERS").list().orEmpty().isNotEmpty(), 1, CAT_WALLPAPERS)
+             for (s in walls) p.add(s) { input -> write(input, File("$ADDED/$WALLPAPERS/${chibiName(s.name)}")) }
+             sc.packs += p
+         }
+@@ -1032,7 +1299,7 @@ class BlueOSAssetsActivity : Activity() {
+             if (modelFiles.isEmpty()) continue
+             val have = File("$ADDED/$SPEECH_MODELS/$lang/am/final.mdl").isFile
+             val label = SPEECH_LANG_LABELS[lang] ?: lang.uppercase()
+-            val p = Pack("${getString(R.string.blueos_assets_k_speech)} · $label", have, 1)
++            val p = Pack("${getString(R.string.blueos_assets_k_speech)} · $label", have, 1, CAT_SPEECH)
+             for (s in modelFiles) {
+                 val relDir = if (s.path == rootPath) "" else s.path.removePrefix(prefix) + "/"
+                 p.add(s) { input -> write(input, File("$ADDED/$SPEECH_MODELS/$lang/$relDir${s.name}")) }
+@@ -1087,7 +1354,7 @@ class BlueOSAssetsActivity : Activity() {
+     private fun addBootFinalePack(sc: Scan, who: String, s: Source) {
+         val label = getString(if (who == "plana") R.string.blueos_assets_g_plana else R.string.blueos_assets_g_arona)
+         val target = File("$ADDED/$BOOT_FINALE/$who.zip")
+-        val p = Pack("${getString(R.string.blueos_assets_k_boot_finale)} · $label", target.isFile && target.length() > 0L, 1)
++        val p = Pack("${getString(R.string.blueos_assets_k_boot_finale)} · $label", target.isFile && target.length() > 0L, 1, CAT_BOOT)
+         p.add(s) { input ->
+             write(input, target)
+             if (!isBootFinaleZip(target)) {
+@@ -1399,161 +1666,24 @@ class BlueOSAssetsActivity : Activity() {
+                 showAdded()
+                 if (items.isEmpty()) return@post
+                 val checked = BooleanArray(items.size)
+-
+-                val root = LinearLayout(this).apply {
+-                    orientation = LinearLayout.VERTICAL
+-                    background = cardShape(28f, cDialog)
+-                    setPadding(dp(20), dp(22), dp(20), dp(18))
+-                }
+-                root.addView(TextView(this).apply {
+-                    setText(R.string.blueos_assets_del_pick_title)
+-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+-                    typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+-                    setTextColor(cOn)
+-                })
+-
+-                val summary = TextView(this).apply {
+-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+-                    setTextColor(cOnVar)
+-                }
+-                val toggleAll = TextView(this).apply {
+-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+-                    typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+-                    setTextColor(cOnSecondaryCont)
+-                    setPadding(dp(14), dp(7), dp(14), dp(7))
+-                    background = RippleDrawable(ColorStateList.valueOf(cRipple), cardShape(18f, cSecondaryCont), null)
+-                    isClickable = true
+-                    isFocusable = true
+-                }
+-                root.addView(LinearLayout(this).apply {
+-                    orientation = LinearLayout.HORIZONTAL
+-                    gravity = Gravity.CENTER_VERTICAL
+-                    setPadding(0, dp(10), 0, dp(10))
+-                    addView(summary, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
+-                    addView(toggleAll)
+-                })
+-
+-                val itemBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+-                val itemScroll = ScrollView(this).apply { addView(itemBox) }
+-                val maxListH = (resources.displayMetrics.heightPixels * 0.46f).toInt()
+-                root.addView(itemScroll, LinearLayout.LayoutParams(
+-                    ViewGroup.LayoutParams.MATCH_PARENT,
+-                    if (items.size <= 5) ViewGroup.LayoutParams.WRAP_CONTENT else maxListH,
+-                ))
+-
+-                lateinit var delBtn: TextView
+-                val rowViews = mutableListOf<Pair<LinearLayout, CheckBox>>()
+-
+-                fun styleRow(idx: Int) {
+-                    val (row, cb) = rowViews[idx]
+-                    val on = checked[idx]
+-                    cb.isChecked = on
+-                    row.background = RippleDrawable(
+-                        ColorStateList.valueOf(cRipple),
+-                        cardShape(16f, if (on) cErrorCont else cItemOff),
+-                        null,
+-                    )
+-                }
+-
+-                fun syncUi() {
+-                    val pickedCount = checked.count { it }
+-                    val pickedBytes = items.indices.filter { checked[it] }.sumOf { items[it].size }
+-                    summary.text = buildString {
+-                        append(getString(R.string.blueos_assets_pick_summary, pickedCount, items.size))
+-                        if (pickedBytes > 0) append(" · ").append(Formatter.formatShortFileSize(this@BlueOSAssetsActivity, pickedBytes))
+-                    }
+-                    toggleAll.setText(if (checked.all { it }) R.string.blueos_assets_pick_none else R.string.blueos_assets_pick_all)
+-                    delBtn.isEnabled = pickedCount > 0
+-                    delBtn.alpha = if (pickedCount > 0) 1f else 0.4f
+-                    delBtn.text = if (pickedCount > 0) "${getString(R.string.blueos_assets_del_do)} ($pickedCount)"
+-                    else getString(R.string.blueos_assets_del_do)
+-                }
+-
+-                items.forEachIndexed { idx, o ->
+-                    val cb = CheckBox(this).apply {
+-                        isClickable = false
+-                        isFocusable = false
+-                        buttonTintList = ColorStateList.valueOf(cError)
+-                    }
+-                    val texts = LinearLayout(this).apply {
+-                        orientation = LinearLayout.VERTICAL
+-                        addView(TextView(this@BlueOSAssetsActivity).apply {
+-                            text = o.title
+-                            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+-                            typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+-                            setTextColor(cOn)
+-                        })
+-                        if (o.size > 0) {
+-                            addView(TextView(this@BlueOSAssetsActivity).apply {
+-                                text = Formatter.formatShortFileSize(this@BlueOSAssetsActivity, o.size)
+-                                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+-                                setTextColor(cOnVar)
+-                                setPadding(0, dp(2), 0, 0)
+-                            })
+-                        }
+-                    }
+-                    val row = LinearLayout(this).apply {
+-                        orientation = LinearLayout.HORIZONTAL
+-                        gravity = Gravity.CENTER_VERTICAL
+-                        setPadding(dp(12), dp(11), dp(14), dp(11))
+-                        isClickable = true
+-                        isFocusable = true
+-                        addView(cb, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+-                            marginEnd = dp(8)
+-                        })
+-                        addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+-                        setOnClickListener {
+-                            checked[idx] = !checked[idx]
+-                            styleRow(idx)
+-                            syncUi()
+-                        }
+-                    }
+-                    rowViews += row to cb
+-                    itemBox.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+-                        if (idx > 0) topMargin = dp(6)
+-                    })
++                val entries = items.mapIndexed { idx, o ->
++                    val meta = if (o.size > 0) Formatter.formatShortFileSize(this@BlueOSAssetsActivity, o.size) else ""
++                    PickEntry(idx, o.title, meta, o.size, have = true, order = o.order, cat = o.cat)
+                 }
+-
+-                val dialog = createExpressiveDialog(root)
+-                val cancelBtn = TextView(this).apply {
+-                    setText(android.R.string.cancel)
+-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+-                    typeface = Typeface.create("google-sans-text-medium", Typeface.NORMAL)
+-                    setTextColor(cOnVar)
+-                    gravity = Gravity.CENTER
+-                    setPadding(dp(16), dp(10), dp(16), dp(10))
+-                    background = RippleDrawable(ColorStateList.valueOf(cRipple), cardShape(20f, Color.TRANSPARENT), null)
+-                    setOnClickListener { dialog.dismiss() }
+-                }
+-                delBtn = pillButton(getString(R.string.blueos_assets_del_do), cErrorCont, cOnErrorCont) {
+-                    val picked = items.filterIndexed { i, _ -> checked[i] }
+-                    if (picked.isNotEmpty()) {
+-                        dialog.dismiss()
++                showAssetPicker(
++                    titleRes = R.string.blueos_assets_del_pick_title,
++                    entries = entries,
++                    checked = checked,
++                    destructive = true,
++                    primaryLabel = { n ->
++                        if (n > 0) "${getString(R.string.blueos_assets_del_do)} ($n)"
++                        else getString(R.string.blueos_assets_del_do)
++                    },
++                    onConfirm = { pickedIdx ->
++                        val picked = pickedIdx.map { items[it] }
+                         deleteFiles(picked.flatMap { it.files }, getString(R.string.blueos_assets_deleted_some, picked.size))
+-                    }
+-                }
+-                root.addView(LinearLayout(this).apply {
+-                    orientation = LinearLayout.HORIZONTAL
+-                    gravity = Gravity.END or Gravity.CENTER_VERTICAL
+-                    setPadding(0, dp(14), 0, 0)
+-                    addView(cancelBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+-                        marginEnd = dp(8)
+-                    })
+-                    addView(delBtn)
+-                })
+-
+-                toggleAll.setOnClickListener {
+-                    val all = !checked.all { it }
+-                    for (i in checked.indices) {
+-                        checked[i] = all
+-                        styleRow(i)
+-                    }
+-                    syncUi()
+-                }
+-
+-                for (i in checked.indices) styleRow(i)
+-                syncUi()
+-                dialog.show()
++                    },
++                )
+             }
+         }, "BlueOSAssets").start()
+     }
+@@ -1576,20 +1706,20 @@ class BlueOSAssetsActivity : Activity() {
+     /** What is on the phone now, in the same items as «Что добавить»: each with its voice (and a lobby's room, music). */
+     private fun installed(): List<Owned> {
+         val out = mutableListOf<Owned>()
+-        fun add(title: String, vararg paths: String) {
++        fun add(order: Int, cat: Int, title: String, vararg paths: String) {
+             val fs = paths.map { File("$ADDED/$it") }.filter { it.exists() }
+-            if (fs.isNotEmpty()) out += Owned(title, fs)
+-        }
+-        add(getString(R.string.blueos_assets_p_arona), "spine/arona", "spine/arona_desk", "arona")
+-        add(getString(R.string.blueos_assets_p_plana), "spine/plana", "plana")
+-        add(getString(R.string.blueos_assets_p_ui), "audio/ui")
+-        add(getString(R.string.blueos_assets_k_wallpapers), WALLPAPERS)
+-        add("${getString(R.string.blueos_assets_k_boot_finale)} · ${getString(R.string.blueos_assets_g_arona)}", "$BOOT_FINALE/arona.zip")
+-        add("${getString(R.string.blueos_assets_k_boot_finale)} · ${getString(R.string.blueos_assets_g_plana)}", "$BOOT_FINALE/plana.zip")
++            if (fs.isNotEmpty()) out += Owned(title, fs, order, cat)
++        }
++        add(0, CAT_CHARS, getString(R.string.blueos_assets_p_arona), "spine/arona", "spine/arona_desk", "arona")
++        add(0, CAT_CHARS, getString(R.string.blueos_assets_p_plana), "spine/plana", "plana")
++        add(1, CAT_SOUNDS, getString(R.string.blueos_assets_p_ui), "audio/ui")
++        add(1, CAT_WALLPAPERS, getString(R.string.blueos_assets_k_wallpapers), WALLPAPERS)
++        add(1, CAT_BOOT, "${getString(R.string.blueos_assets_k_boot_finale)} · ${getString(R.string.blueos_assets_g_arona)}", "$BOOT_FINALE/arona.zip")
++        add(1, CAT_BOOT, "${getString(R.string.blueos_assets_k_boot_finale)} · ${getString(R.string.blueos_assets_g_plana)}", "$BOOT_FINALE/plana.zip")
+         val speechRoot = File("$ADDED/$SPEECH_MODELS")
+         for (d in speechRoot.listFiles { f -> f.isDirectory }.orEmpty().sortedBy { it.name }) {
+             val label = SPEECH_LANG_LABELS[d.name] ?: d.name.uppercase()
+-            out += Owned("${getString(R.string.blueos_assets_k_speech)} · $label", listOf(d))
++            out += Owned("${getString(R.string.blueos_assets_k_speech)} · $label", listOf(d), order = 1, cat = CAT_SPEECH)
+         }
+ 
+         val chibiDir = File("$ADDED/$CHIBI")
+@@ -1598,11 +1728,11 @@ class BlueOSAssetsActivity : Activity() {
+         val chibi = getString(R.string.blueos_assets_k_chibi)
+         for (g in chibiDir.listFiles { f -> f.isFile && f.name.endsWith(".glb", true) }.orEmpty().sortedBy { it.name.lowercase() }) {
+             val who = g.nameWithoutExtension.lowercase()
+-            out += Owned("$chibi · ${g.nameWithoutExtension}", listOfNotNull(g, chibiVoices[who]))
++            out += Owned("$chibi · ${g.nameWithoutExtension}", listOfNotNull(g, chibiVoices[who]), order = 2, cat = CAT_CHIBI)
+             voiced += who
+         }
+         for ((who, d) in chibiVoices.toSortedMap()) {
+-            if (who !in voiced) out += Owned("${getString(R.string.blueos_assets_k_chibi_voice)} · $who", listOf(d))
++            if (who !in voiced) out += Owned("${getString(R.string.blueos_assets_k_chibi_voice)} · $who", listOf(d), order = 3, cat = CAT_CHIBI)
+         }
+ 
+         val lobbyDir = File("$ADDED/$LOBBY")
+@@ -1621,20 +1751,28 @@ class BlueOSAssetsActivity : Activity() {
+             for (k in lobbyKeys(d.name, voiceRefs(text), lobbyVoices.keys)) lobbyVoices[k]?.let { fs += it; usedKeys += k }
+             for (m in musicRefs(text)) music[m]?.let { fs += it; usedMusic += m }
+             claimed += fs
+-            out += Owned("$lobby · ${lobbyTitle(d.name)}", fs)
++            out += Owned("$lobby · ${lobbyTitle(d.name)}", fs, order = 4, cat = CAT_LOBBY)
+         }
+-        for (d in dirs) if (d !in claimed) out += Owned("$lobby · ${d.name}", listOf(d))
++        for (d in dirs) if (d !in claimed) out += Owned("$lobby · ${d.name}", listOf(d), order = 4, cat = CAT_LOBBY)
+         for ((k, d) in lobbyVoices.toSortedMap()) {
+-            if (k !in usedKeys) out += Owned("${getString(R.string.blueos_assets_k_lobby_voice)} · $k", listOf(d))
++            if (k !in usedKeys) out += Owned("${getString(R.string.blueos_assets_k_lobby_voice)} · $k", listOf(d), order = 5, cat = CAT_LOBBY)
+         }
+         music.filterKeys { it !in usedMusic }.values.takeIf { it.isNotEmpty() }?.let {
+-            out += Owned(getString(R.string.blueos_assets_k_lobby_music), it.toList())
++            out += Owned(getString(R.string.blueos_assets_k_lobby_music), it.toList(), order = 5, cat = CAT_LOBBY)
+         }
+         return out
+     }
+ 
+     companion object {
+         private const val TAG = "BlueOSAssets"
++        private const val CAT_CHARS = 0
++        private const val CAT_SOUNDS = 1
++        private const val CAT_BOOT = 2
++        private const val CAT_WALLPAPERS = 3
++        private const val CAT_SPEECH = 4
++        private const val CAT_CHIBI = 5
++        private const val CAT_LOBBY = 6
++        private const val CAT_COUNT = 7
+         private const val TG_CHANNEL_URL = "https://t.me/BlueOSfirmware"
+         private const val REQ_TREE = 1
+         private const val REQ_ZIP = 2
+diff --git a/src/com/android/settings/blueos/BlueOSBackupActivity.kt b/src/com/android/settings/blueos/BlueOSBackupActivity.kt
+index d72cb64..d4a19a9 100644
+--- a/src/com/android/settings/blueos/BlueOSBackupActivity.kt
++++ b/src/com/android/settings/blueos/BlueOSBackupActivity.kt
+@@ -85,8 +85,10 @@ class BlueOSBackupActivity : Activity() {
+                 if (mine(name) || name in SYSTEM) secure.put(name, value)
+             }
+         }
++        normalizeAppStyle(secure, Settings.Secure.getInt(contentResolver, "blueos_defaults_version", 0) >= 3)
+         return JSONObject().apply {
+             put(FORMAT, 1)
++            put(STYLE_SCHEMA, 1)
+             put("version", SystemProperties.get("ro.blueos.version", ""))
+             put("device", Build.DEVICE)
+             put("date", SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(Date()))
+@@ -145,6 +147,9 @@ class BlueOSBackupActivity : Activity() {
+         }
+         var n = 0
+         try {
++            // Older backups may contain an opening override even after the
++            // device itself has already migrated. Resolve against the file, not live settings.
++            normalizeAppStyle(secure, json.optInt(STYLE_SCHEMA, 0) >= 1)
+             now.filter { !secure.has(it) }.forEach { Settings.Secure.putString(cr, it, null) }
+             secure.keys().forEach { k ->
+                 if (!mine(k) && k !in SYSTEM) return@forEach                // only ours and the look's
+@@ -231,6 +236,29 @@ class BlueOSBackupActivity : Activity() {
+         private const val REQ_SAVE = 1
+         private const val REQ_LOAD = 2
+         private const val FORMAT = "blueos_settings"
++        private const val STYLE_SCHEMA = "app_transition_schema"
++        private const val STYLE = "blueos_app_transition_style"
++        private const val OPEN_TEST7 = "blueos_app_open_style"
++        private const val RETURN_BASE = "blueos_app_return_base"
++        private const val LEGACY_ACTIVITY_STYLE = "blueos_activity_transition_style"
++        private const val LEGACY_UNLOCK_STYLE = "blueos_unlock_reveal_style"
++
++        // Settings does not link BlueOSAronaLib. Keep this policy in sync with
++        // BlueOSSettings.migrateTest7AppStyle; existing files store values as strings.
++        private fun normalizeAppStyle(secure: JSONObject, unified: Boolean) {
++            val old = secure.optString(OPEN_TEST7).toIntOrNull()
++            secure.remove(OPEN_TEST7)
++            secure.remove(RETURN_BASE)
++            secure.remove(LEGACY_ACTIVITY_STYLE)
++            secure.remove(LEGACY_UNLOCK_STYLE)
++            val cur = if (secure.has(STYLE)) secure.optString(STYLE).toIntOrNull() else null
++            if (!unified && old != null && old in 5..6 && (cur == null || cur !in 5..6)) {
++                secure.put(STYLE, old.toString())
++            } else if (cur != null && cur != 0 && cur !in 5..6) {
++                secure.put(STYLE, "0")
++            }
++        }
++
+         /** State, not the user's choice: the weather's cache, what the home wallpaper shows, the first-boot mark. */
+         private val SKIP = setOf("blueos_weather", "blueos_wall_jelly_view", "blueos_defaults_version")
+         /** The look that isn't ours but goes with it: palette (Monet style, colour), lock screen clock, AOD. */

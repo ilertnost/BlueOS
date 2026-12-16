@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 22:09:44 +0700
-Subject: [PATCH 19/19] BlueOS: packages/apps/Settings changes for 1.0
+Subject: [PATCH 19/21] BlueOS: packages/apps/Settings changes for 1.0
 
 ---
  AndroidManifest.xml                           |  26 +
@@ -36,7 +36,7 @@ Subject: [PATCH 19/19] BlueOS: packages/apps/Settings changes for 1.0
  create mode 100644 src/com/android/settings/blueos/BlueOSDashboardFragment.java
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 4ffa0a9d880..7cbae172f35 100644
+index 29a5fb0..e789000 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -5290,6 +5290,25 @@
@@ -81,7 +81,7 @@ index 4ffa0a9d880..7cbae172f35 100644
      </application>
 diff --git a/res/drawable/ic_homepage_blueos.xml b/res/drawable/ic_homepage_blueos.xml
 new file mode 100644
-index 00000000000..5c90d11a41a
+index 0000000..5c90d11
 --- /dev/null
 +++ b/res/drawable/ic_homepage_blueos.xml
 @@ -0,0 +1,15 @@
@@ -102,7 +102,7 @@ index 00000000000..5c90d11a41a
 +</layer-list>
 diff --git a/res/drawable/ic_settings_blueos_expressive.xml b/res/drawable/ic_settings_blueos_expressive.xml
 new file mode 100644
-index 00000000000..4f246d70559
+index 0000000..4f246d7
 --- /dev/null
 +++ b/res/drawable/ic_settings_blueos_expressive.xml
 @@ -0,0 +1,5 @@
@@ -113,7 +113,7 @@ index 00000000000..4f246d70559
 +    android:tint="@color/homepage_blueos_foreground" />
 diff --git a/res/drawable/ic_settings_blueos_filled.xml b/res/drawable/ic_settings_blueos_filled.xml
 new file mode 100644
-index 00000000000..b967f9aabb6
+index 0000000..b967f9a
 --- /dev/null
 +++ b/res/drawable/ic_settings_blueos_filled.xml
 @@ -0,0 +1,30 @@
@@ -148,7 +148,7 @@ index 00000000000..b967f9aabb6
 +    </group>
 +</vector>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index ef3d851d5ff..5dd2cf751e1 100644
+index ef3d851..5dd2cf7 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -47,13 +47,24 @@
@@ -270,7 +270,7 @@ index ef3d851d5ff..5dd2cf751e1 100644
 +    <string name="blueos_cat_boot_system_keywords">финал загрузки, бутанимация, разблокировка по лицу</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 57e43ce9921..723b3797fbc 100644
+index 57e43ce..723b379 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -53,13 +53,24 @@
@@ -391,7 +391,7 @@ index 57e43ce9921..723b3797fbc 100644
 +    <string name="blueos_cat_boot_system_keywords">boot finale, boot animation, face unlock</string>
  </resources>
 diff --git a/res/values/colors.xml b/res/values/colors.xml
-index 4d076e2b82d..b0786e9ed0a 100644
+index 4d076e2..b0786e9 100644
 --- a/res/values/colors.xml
 +++ b/res/values/colors.xml
 @@ -72,6 +72,8 @@
@@ -404,7 +404,7 @@ index 4d076e2b82d..b0786e9ed0a 100644
      <color name="homepage_storage_background">@color/homepage_yellow_bg</color>
      <color name="homepage_battery_foreground">@color/homepage_green_fg</color>
 diff --git a/res/values/menu_keys.xml b/res/values/menu_keys.xml
-index 0bec725f6c1..043627c1128 100644
+index 0bec725..043627c 100644
 --- a/res/values/menu_keys.xml
 +++ b/res/values/menu_keys.xml
 @@ -28,6 +28,7 @@
@@ -417,7 +417,7 @@ index 0bec725f6c1..043627c1128 100644
      <string name="menu_key_security" translatable="false">top_level_security</string>
 diff --git a/res/xml/blueos_dashboard_fragment.xml b/res/xml/blueos_dashboard_fragment.xml
 new file mode 100644
-index 00000000000..9c71da11e67
+index 0000000..9c71da1
 --- /dev/null
 +++ b/res/xml/blueos_dashboard_fragment.xml
 @@ -0,0 +1,259 @@
@@ -681,7 +681,7 @@ index 00000000000..9c71da11e67
 +    </PreferenceCategory>
 +</PreferenceScreen>
 diff --git a/res/xml/configure_notification_settings.xml b/res/xml/configure_notification_settings.xml
-index a9bc5419bdf..29ce5193ec7 100644
+index a9bc541..29ce519 100644
 --- a/res/xml/configure_notification_settings.xml
 +++ b/res/xml/configure_notification_settings.xml
 @@ -238,5 +238,19 @@
@@ -705,7 +705,7 @@ index a9bc5419bdf..29ce5193ec7 100644
      </PreferenceCategory>
  </PreferenceScreen>
 diff --git a/res/xml/display_settings.xml b/res/xml/display_settings.xml
-index 6cc394735c0..fc419a2a251 100644
+index 6cc3947..fc419a2 100644
 --- a/res/xml/display_settings.xml
 +++ b/res/xml/display_settings.xml
 @@ -311,5 +311,57 @@
@@ -767,7 +767,7 @@ index 6cc394735c0..fc419a2a251 100644
      </PreferenceCategory>
  </PreferenceScreen>
 diff --git a/res/xml/gestures.xml b/res/xml/gestures.xml
-index 2b18c0cf06e..b336009017c 100644
+index 2b18c0c..b336009 100644
 --- a/res/xml/gestures.xml
 +++ b/res/xml/gestures.xml
 @@ -87,4 +87,30 @@
@@ -802,7 +802,7 @@ index 2b18c0cf06e..b336009017c 100644
 +    </Preference>
  </PreferenceScreen>
 diff --git a/res/xml/security_lockscreen_settings.xml b/res/xml/security_lockscreen_settings.xml
-index 49a56255981..b22799bdd2b 100644
+index 49a5625..b22799b 100644
 --- a/res/xml/security_lockscreen_settings.xml
 +++ b/res/xml/security_lockscreen_settings.xml
 @@ -94,6 +94,32 @@
@@ -839,7 +839,7 @@ index 49a56255981..b22799bdd2b 100644
  
      <PreferenceCategory
 diff --git a/res/xml/sound_settings.xml b/res/xml/sound_settings.xml
-index 378d70ac943..c58629d8f1b 100644
+index 378d70a..c58629d 100644
 --- a/res/xml/sound_settings.xml
 +++ b/res/xml/sound_settings.xml
 @@ -252,6 +252,21 @@
@@ -865,7 +865,7 @@ index 378d70ac943..c58629d8f1b 100644
          <SwitchPreferenceCompat
              android:key="vibrate_icon"
 diff --git a/res/xml/system_dashboard_fragment.xml b/res/xml/system_dashboard_fragment.xml
-index 3dae93a4d86..f91948b8ff9 100644
+index 3dae93a..f91948b 100644
 --- a/res/xml/system_dashboard_fragment.xml
 +++ b/res/xml/system_dashboard_fragment.xml
 @@ -172,6 +172,27 @@
@@ -897,7 +897,7 @@ index 3dae93a4d86..f91948b8ff9 100644
              android:key="reset_dashboard"
              android:title="@string/reset_dashboard_title"
 diff --git a/res/xml/top_level_settings.xml b/res/xml/top_level_settings.xml
-index 93f4c9fa963..9299a11bdc9 100644
+index 93f4c9f..9299a11 100644
 --- a/res/xml/top_level_settings.xml
 +++ b/res/xml/top_level_settings.xml
 @@ -55,6 +55,15 @@
@@ -917,7 +917,7 @@ index 93f4c9fa963..9299a11bdc9 100644
              android:fragment="com.android.settings.applications.AppDashboardFragment"
              android:icon="@drawable/ic_apps_filled"
 diff --git a/res/xml/top_level_settings_expressive.xml b/res/xml/top_level_settings_expressive.xml
-index 818c59b66f2..03840b1aa5d 100644
+index 818c59b..03840b1 100644
 --- a/res/xml/top_level_settings_expressive.xml
 +++ b/res/xml/top_level_settings_expressive.xml
 @@ -47,6 +47,15 @@
@@ -937,7 +937,7 @@ index 818c59b66f2..03840b1aa5d 100644
              android:fragment="com.android.settings.applications.AppDashboardFragment"
              android:icon="@drawable/ic_homepage_apps"
 diff --git a/res/xml/top_level_settings_expressive_desktop.xml b/res/xml/top_level_settings_expressive_desktop.xml
-index 16335e2de93..27b5b39ced0 100644
+index 16335e2..27b5b39 100644
 --- a/res/xml/top_level_settings_expressive_desktop.xml
 +++ b/res/xml/top_level_settings_expressive_desktop.xml
 @@ -65,6 +65,15 @@
@@ -957,7 +957,7 @@ index 16335e2de93..27b5b39ced0 100644
              android:fragment="com.android.settings.applications.AppDashboardFragment"
              android:icon="@drawable/ic_homepage_apps"
 diff --git a/src/com/android/settings/Settings.java b/src/com/android/settings/Settings.java
-index 5562158557e..e2a525b506e 100644
+index 5562158..e2a525b 100644
 --- a/src/com/android/settings/Settings.java
 +++ b/src/com/android/settings/Settings.java
 @@ -643,6 +643,7 @@ public class Settings extends SettingsActivity {
@@ -969,7 +969,7 @@ index 5562158557e..e2a525b506e 100644
          public ResetDashboardActivity() {
              super(ResetDashboardScreen.KEY, ResetDashboardFragment.class);
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index abe3f06e211..d6ee323bcb2 100644
+index abe3f06..d6ee323 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -11,8 +11,16 @@ package com.android.settings.blueos
@@ -2087,7 +2087,7 @@ index abe3f06e211..d6ee323bcb2 100644
          private val LOBBY_VOICE = Regex("""^(.+?)_MemorialLobby_\d+(_\d+)?\.(ogg|wav|mp3|m4a|opus)$""", RegexOption.IGNORE_CASE)
 diff --git a/src/com/android/settings/blueos/BlueOSBackupActivity.kt b/src/com/android/settings/blueos/BlueOSBackupActivity.kt
 new file mode 100644
-index 00000000000..d72cb64abcc
+index 0000000..d72cb64
 --- /dev/null
 +++ b/src/com/android/settings/blueos/BlueOSBackupActivity.kt
 @@ -0,0 +1,242 @@
@@ -2335,7 +2335,7 @@ index 00000000000..d72cb64abcc
 +}
 diff --git a/src/com/android/settings/blueos/BlueOSDashboardFragment.java b/src/com/android/settings/blueos/BlueOSDashboardFragment.java
 new file mode 100644
-index 00000000000..e4ab3918f31
+index 0000000..e4ab391
 --- /dev/null
 +++ b/src/com/android/settings/blueos/BlueOSDashboardFragment.java
 @@ -0,0 +1,42 @@
@@ -2382,7 +2382,7 @@ index 00000000000..e4ab3918f31
 +            new BaseSearchIndexProvider(R.xml.blueos_dashboard_fragment);
 +}
 diff --git a/src/com/android/settings/core/gateway/SettingsGateway.java b/src/com/android/settings/core/gateway/SettingsGateway.java
-index 2a05a30620c..34fc17bfbbc 100644
+index 2a05a30..34fc17b 100644
 --- a/src/com/android/settings/core/gateway/SettingsGateway.java
 +++ b/src/com/android/settings/core/gateway/SettingsGateway.java
 @@ -205,6 +205,7 @@ import com.android.settings.supervision.SupervisionDashboardFragment;

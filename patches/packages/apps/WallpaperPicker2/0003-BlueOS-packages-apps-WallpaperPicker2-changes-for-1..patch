@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 22:09:48 +0700
-Subject: [PATCH 3/3] BlueOS: packages/apps/WallpaperPicker2 changes for 1.0
+Subject: [PATCH 3/4] BlueOS: packages/apps/WallpaperPicker2 changes for 1.0
 
 ---
  res/layout/customization_picker2_options.xml  |  12 ++
@@ -27,7 +27,7 @@ Subject: [PATCH 3/3] BlueOS: packages/apps/WallpaperPicker2 changes for 1.0
  20 files changed, 713 insertions(+), 54 deletions(-)
 
 diff --git a/res/layout/customization_picker2_options.xml b/res/layout/customization_picker2_options.xml
-index b9373803e..27d0bd4e6 100644
+index b937380..27d0bd4 100644
 --- a/res/layout/customization_picker2_options.xml
 +++ b/res/layout/customization_picker2_options.xml
 @@ -46,6 +46,18 @@
@@ -50,7 +50,7 @@ index b9373803e..27d0bd4e6 100644
          android:id="@+id/lock_customization_option_container"
          android:layout_width="0dp"
 diff --git a/res/layout/customization_picker2_preview_header.xml b/res/layout/customization_picker2_preview_header.xml
-index fd69792b9..22c6a388f 100644
+index fd69792..22c6a38 100644
 --- a/res/layout/customization_picker2_preview_header.xml
 +++ b/res/layout/customization_picker2_preview_header.xml
 @@ -39,6 +39,29 @@
@@ -84,7 +84,7 @@ index fd69792b9..22c6a388f 100644
              android:id="@+id/lock_preview_label_container"
              android:layout_width="match_parent"
 diff --git a/res/layout/preview_pager2_desktop.xml b/res/layout/preview_pager2_desktop.xml
-index d8e983ab4..fcfc22abd 100644
+index d8e983a..fcfc22a 100644
 --- a/res/layout/preview_pager2_desktop.xml
 +++ b/res/layout/preview_pager2_desktop.xml
 @@ -32,6 +32,27 @@
@@ -126,7 +126,7 @@ index d8e983ab4..fcfc22abd 100644
          android:id="@+id/lock_preview" />
  
 diff --git a/res/values-ru/strings.xml b/res/values-ru/strings.xml
-index 8e513aa82..f945f6401 100644
+index 8e513aa..f945f64 100644
 --- a/res/values-ru/strings.xml
 +++ b/res/values-ru/strings.xml
 @@ -143,6 +143,7 @@
@@ -138,7 +138,7 @@ index 8e513aa82..f945f6401 100644
      <string name="home_screen_tab" msgid="1080445697837877526">"Главный экран"</string>
      <string name="reset" msgid="4945445169532850631">"Сбросить"</string>
 diff --git a/res/values/strings.xml b/res/values/strings.xml
-index f2f066f7d..e4510b336 100755
+index f2f066f..e4510b3 100755
 --- a/res/values/strings.xml
 +++ b/res/values/strings.xml
 @@ -523,6 +523,8 @@
@@ -151,7 +151,7 @@ index f2f066f7d..e4510b336 100755
      Label for a navigational tab/button that takes the user to a UI that lets them customize the
      lock screen.
 diff --git a/res/xml/preview_pager_motion_scene.xml b/res/xml/preview_pager_motion_scene.xml
-index 4a96d1a9f..dac881ad0 100644
+index 4a96d1a..dac881a 100644
 --- a/res/xml/preview_pager_motion_scene.xml
 +++ b/res/xml/preview_pager_motion_scene.xml
 @@ -17,7 +17,18 @@
@@ -415,7 +415,7 @@ index 4a96d1a9f..dac881ad0 100644
 \ No newline at end of file
 +</MotionScene>
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt
-index c6a851530..9d4c44b7e 100644
+index c6a8515..9d4c44b 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt
 @@ -17,9 +17,16 @@
@@ -585,7 +585,7 @@ index c6a851530..9d4c44b7e 100644
 +    }
  }
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/PreviewAlphaAnimationBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/PreviewAlphaAnimationBinder.kt
-index c328add4d..41a490ab3 100644
+index c328add..41a490a 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/PreviewAlphaAnimationBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/PreviewAlphaAnimationBinder.kt
 @@ -43,6 +43,11 @@ object PreviewAlphaAnimationBinder {
@@ -646,7 +646,7 @@ index c328add4d..41a490ab3 100644
                      viewModel.lockPreviewAlpha.collect { (alpha, showLabel, shouldAnimate) ->
                          val shadeAlpha = 1 - alpha
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt
-index 86f1976ce..c92cc0778 100644
+index 86f1976..c92cc07 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt
 @@ -17,10 +17,18 @@ package com.android.wallpaper.picker.common.preview.ui.binder
@@ -786,7 +786,7 @@ index 86f1976ce..c92cc0778 100644
      private const val LOW_RES_BITMAP_BLUR_RADIUS: Float = 150f
  }
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt
-index ae92b3233..f533978d8 100644
+index ae92b32..f533978 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt
 @@ -87,7 +87,8 @@ object WallpaperPreviewBinder {
@@ -808,7 +808,7 @@ index ae92b3233..f533978d8 100644
                                  // TODO (b/348462236): investigate cinematic wallpaper toggle case
                                  // Previously all live wallpaper services are shut down to enable
 diff --git a/src/com/android/wallpaper/picker/customization/ui/CustomizationPickerFragment.kt b/src/com/android/wallpaper/picker/customization/ui/CustomizationPickerFragment.kt
-index 9c8b8e919..75d6f34b8 100644
+index 5a28354..2d832e4 100644
 --- a/src/com/android/wallpaper/picker/customization/ui/CustomizationPickerFragment.kt
 +++ b/src/com/android/wallpaper/picker/customization/ui/CustomizationPickerFragment.kt
 @@ -34,6 +34,7 @@ import android.view.accessibility.AccessibilityNodeInfo
@@ -819,7 +819,7 @@ index 9c8b8e919..75d6f34b8 100644
  import android.widget.Toolbar
  import androidx.activity.OnBackPressedCallback
  import androidx.activity.addCallback
-@@ -412,6 +413,7 @@ class CustomizationPickerFragment :
+@@ -431,6 +432,7 @@ class CustomizationPickerFragment :
                      view = view,
                      screen = LOCK_SCREEN,
                  )
@@ -827,7 +827,7 @@ index 9c8b8e919..75d6f34b8 100644
              val homeScreenCustomizationOptionEntries: List<Pair<CustomizationOption, View>> =
                  initCustomizationOptionEntries(
                      customizationOptionsData = customizationOptionsData,
-@@ -1017,6 +1019,19 @@ class CustomizationPickerFragment :
+@@ -1051,6 +1053,19 @@ class CustomizationPickerFragment :
              )
          }
  
@@ -847,7 +847,7 @@ index 9c8b8e919..75d6f34b8 100644
          return PreviewPagerViews(
              previewPager = previewPager,
              lockPreviewLabel = previewPager.requireViewById(R.id.lock_preview_label),
-@@ -1031,6 +1046,10 @@ class CustomizationPickerFragment :
+@@ -1065,6 +1080,10 @@ class CustomizationPickerFragment :
              homePreviewShade = homePreviewShade,
              clockHostView = clockHostView,
              clockFaceClickDelegateView = rootView.requireViewById(R.id.clock_face_click_delegate),
@@ -858,7 +858,7 @@ index 9c8b8e919..75d6f34b8 100644
          )
      }
  
-@@ -1085,6 +1104,39 @@ class CustomizationPickerFragment :
+@@ -1119,6 +1138,39 @@ class CustomizationPickerFragment :
              )
          }
  
@@ -898,7 +898,7 @@ index 9c8b8e919..75d6f34b8 100644
          bindPreview(
              screen = LOCK_SCREEN,
              previewPager = previewPagerViews.previewPager,
-@@ -1154,6 +1206,24 @@ class CustomizationPickerFragment :
+@@ -1188,6 +1240,24 @@ class CustomizationPickerFragment :
          )
      }
  
@@ -923,7 +923,7 @@ index 9c8b8e919..75d6f34b8 100644
      private fun initCustomizationOptionEntries(
          customizationOptionsData: CustomizationOptionsData,
          view: View,
-@@ -1378,6 +1448,8 @@ class CustomizationPickerFragment :
+@@ -1412,6 +1482,8 @@ class CustomizationPickerFragment :
       * onSurfaceDestroyed, during Fragment transition.
       */
      private fun setPreviewPagerVisible(previewPager: View, isVisible: Boolean) {
@@ -932,7 +932,7 @@ index 9c8b8e919..75d6f34b8 100644
          val lockPreviewLabel: View = previewPager.requireViewById(R.id.lock_preview_label)
          val homePreviewLabel: View = previewPager.requireViewById(R.id.home_preview_label)
          val lockPreview: View = previewPager.requireViewById(R.id.lock_preview)
-@@ -1386,6 +1458,8 @@ class CustomizationPickerFragment :
+@@ -1420,6 +1492,8 @@ class CustomizationPickerFragment :
          val lockWorkspaceSurface: SurfaceView = lockPreview.requireViewById(R.id.workspace_surface)
          val homeWallpaperSurface: SurfaceView = homePreview.requireViewById(R.id.wallpaper_surface)
          val homeWorkspaceSurface: SurfaceView = homePreview.requireViewById(R.id.workspace_surface)
@@ -942,7 +942,7 @@ index 9c8b8e919..75d6f34b8 100644
          lockWallpaperSurface.visibility = if (isVisible) View.VISIBLE else View.INVISIBLE
          lockWorkspaceSurface.visibility = if (isVisible) View.VISIBLE else View.INVISIBLE
 diff --git a/src/com/android/wallpaper/picker/customization/ui/binder/CustomizationPickerBinder2.kt b/src/com/android/wallpaper/picker/customization/ui/binder/CustomizationPickerBinder2.kt
-index efd3467a2..585d0f63f 100644
+index efd3467..585d0f6 100644
 --- a/src/com/android/wallpaper/picker/customization/ui/binder/CustomizationPickerBinder2.kt
 +++ b/src/com/android/wallpaper/picker/customization/ui/binder/CustomizationPickerBinder2.kt
 @@ -44,6 +44,7 @@ import com.android.wallpaper.picker.data.WallpaperModel
@@ -1031,7 +1031,7 @@ index efd3467a2..585d0f63f 100644
              }
          }
 diff --git a/src/com/android/wallpaper/picker/customization/ui/binder/PreviewPagerBinder.kt b/src/com/android/wallpaper/picker/customization/ui/binder/PreviewPagerBinder.kt
-index 971cfe676..6d2ec5642 100644
+index 971cfe6..6d2ec56 100644
 --- a/src/com/android/wallpaper/picker/customization/ui/binder/PreviewPagerBinder.kt
 +++ b/src/com/android/wallpaper/picker/customization/ui/binder/PreviewPagerBinder.kt
 @@ -38,7 +38,8 @@ object PreviewPagerBinder {
@@ -1045,7 +1045,7 @@ index 971cfe676..6d2ec5642 100644
                          }
                      }
 diff --git a/src/com/android/wallpaper/picker/customization/ui/util/CustomizationOptionViewUtil.kt b/src/com/android/wallpaper/picker/customization/ui/util/CustomizationOptionViewUtil.kt
-index 02c7186cb..1beedfb1f 100644
+index 02c7186..1beedfb 100644
 --- a/src/com/android/wallpaper/picker/customization/ui/util/CustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/picker/customization/ui/util/CustomizationOptionViewUtil.kt
 @@ -16,11 +16,13 @@
@@ -1077,7 +1077,7 @@ index 02c7186cb..1beedfb1f 100644
 +    ): List<View> = emptyList()
  }
 diff --git a/src/com/android/wallpaper/picker/customization/ui/view/PreviewPagerViews.kt b/src/com/android/wallpaper/picker/customization/ui/view/PreviewPagerViews.kt
-index 9b98715f0..7a1ea8601 100644
+index 9b98715..7a1ea86 100644
 --- a/src/com/android/wallpaper/picker/customization/ui/view/PreviewPagerViews.kt
 +++ b/src/com/android/wallpaper/picker/customization/ui/view/PreviewPagerViews.kt
 @@ -32,4 +32,8 @@ data class PreviewPagerViews(
@@ -1090,7 +1090,7 @@ index 9b98715f0..7a1ea8601 100644
 +    val lobbyPreviewShade: View? = null,
  )
 diff --git a/src/com/android/wallpaper/picker/customization/ui/viewmodel/CustomizationPickerViewModel2.kt b/src/com/android/wallpaper/picker/customization/ui/viewmodel/CustomizationPickerViewModel2.kt
-index 1f0946ed8..a2708abe3 100644
+index 1f0946e..a2708ab 100644
 --- a/src/com/android/wallpaper/picker/customization/ui/viewmodel/CustomizationPickerViewModel2.kt
 +++ b/src/com/android/wallpaper/picker/customization/ui/viewmodel/CustomizationPickerViewModel2.kt
 @@ -92,10 +92,18 @@ constructor(
@@ -1239,7 +1239,7 @@ index 1f0946ed8..a2708abe3 100644
                                  alpha = PREVIEW_SHOW_ALPHA,
                                  showLabel = false,
 diff --git a/src/com/android/wallpaper/picker/preview/ui/binder/FullWallpaperPreviewBinder.kt b/src/com/android/wallpaper/picker/preview/ui/binder/FullWallpaperPreviewBinder.kt
-index e3ab62468..1813a3178 100644
+index e3ab624..1813a31 100644
 --- a/src/com/android/wallpaper/picker/preview/ui/binder/FullWallpaperPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/preview/ui/binder/FullWallpaperPreviewBinder.kt
 @@ -425,6 +425,7 @@ object FullWallpaperPreviewBinder {
@@ -1251,7 +1251,7 @@ index e3ab62468..1813a3178 100644
                                  fullResImageView.doOnLayout {
                                      val imageSize =
 diff --git a/src/com/android/wallpaper/picker/preview/ui/binder/SmallWallpaperPreviewBinder.kt b/src/com/android/wallpaper/picker/preview/ui/binder/SmallWallpaperPreviewBinder.kt
-index 252a6d7ea..5f46791f4 100644
+index 252a6d7..5f46791 100644
 --- a/src/com/android/wallpaper/picker/preview/ui/binder/SmallWallpaperPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/preview/ui/binder/SmallWallpaperPreviewBinder.kt
 @@ -208,6 +208,7 @@ object SmallWallpaperPreviewBinder {
@@ -1263,7 +1263,7 @@ index 252a6d7ea..5f46791f4 100644
                                  // This is to possibly shut down all live wallpaper services
                                  // if they exist; otherwise static wallpaper can not show up.
 diff --git a/src/com/android/wallpaper/picker/preview/ui/binder/StaticWallpaperPreviewBinder.kt b/src/com/android/wallpaper/picker/preview/ui/binder/StaticWallpaperPreviewBinder.kt
-index eb7f57b1c..d2e7a1816 100644
+index eb7f57b..d2e7a18 100644
 --- a/src/com/android/wallpaper/picker/preview/ui/binder/StaticWallpaperPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/preview/ui/binder/StaticWallpaperPreviewBinder.kt
 @@ -31,6 +31,8 @@ import androidx.core.view.doOnLayout
@@ -1297,7 +1297,7 @@ index eb7f57b1c..d2e7a1816 100644
  
          // surfaceView.width and surfaceFrame.width here can be different,
 diff --git a/src/com/android/wallpaper/picker/preview/ui/view/ClickableMotionLayout.kt b/src/com/android/wallpaper/picker/preview/ui/view/ClickableMotionLayout.kt
-index b742e2640..783513d58 100644
+index b742e26..783513d 100644
 --- a/src/com/android/wallpaper/picker/preview/ui/view/ClickableMotionLayout.kt
 +++ b/src/com/android/wallpaper/picker/preview/ui/view/ClickableMotionLayout.kt
 @@ -59,6 +59,11 @@ class ClickableMotionLayout(context: Context, attrs: AttributeSet?) : MotionLayo

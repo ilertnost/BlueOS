@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 09:53:34 +0100
-Subject: [PATCH 2/4] BlueOS: Glimpse: Photo widgets 0.6.1
+Subject: [PATCH 2/5] BlueOS: Glimpse: Photo widgets 0.6.1
 
 - Placed right away and set up by a tap (configuration_optional): the
   launcher dropped the widget when the setup came back after the photo

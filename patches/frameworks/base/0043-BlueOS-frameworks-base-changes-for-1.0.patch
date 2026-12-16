@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 22:09:36 +0700
-Subject: [PATCH 43/43] BlueOS: frameworks/base changes for 1.0
+Subject: [PATCH 43/45] BlueOS: frameworks/base changes for 1.0
 
 ---
  cmds/bootanimation/BootAnimation.cpp          |   83 +
@@ -67,10 +67,10 @@ Subject: [PATCH 43/43] BlueOS: frameworks/base changes for 1.0
  create mode 100644 packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSKeyguardPreviewOverlay.kt
 
 diff --git a/cmds/bootanimation/BootAnimation.cpp b/cmds/bootanimation/BootAnimation.cpp
-index d79462dabedb..839a0d49df82 100644
+index b70afbac5..75abc992a 100644
 --- a/cmds/bootanimation/BootAnimation.cpp
 +++ b/cmds/bootanimation/BootAnimation.cpp
-@@ -1450,6 +1450,20 @@ bool BootAnimation::movie() {
+@@ -1476,6 +1476,20 @@ bool BootAnimation::movie() {
      releaseAnimation(mAnimation);
      mAnimation = nullptr;
  
@@ -91,7 +91,7 @@ index d79462dabedb..839a0d49df82 100644
      return false;
  }
  
-@@ -1520,6 +1534,75 @@ void BootAnimation::initDynamicColors() {
+@@ -1546,6 +1560,75 @@ void BootAnimation::initDynamicColors() {
      mImageColorProgressLocation = glGetUniformLocation(mImageShader, U_COLOR_PROGRESS);
  }
  
@@ -168,10 +168,10 @@ index d79462dabedb..839a0d49df82 100644
      ATRACE_CALL();
      const size_t numParts = animation.parts.size();
 diff --git a/cmds/bootanimation/BootAnimation.h b/cmds/bootanimation/BootAnimation.h
-index 2ff23e588448..3cc2fb708eed 100644
+index 4e299fc58..2f4b3612f 100644
 --- a/cmds/bootanimation/BootAnimation.h
 +++ b/cmds/bootanimation/BootAnimation.h
-@@ -209,6 +209,7 @@ private:
+@@ -211,6 +211,7 @@ private:
      bool validClock(const Animation::Part& part);
      Animation* loadAnimation(const String8&);
      bool playAnimation(const Animation&);
@@ -180,7 +180,7 @@ index 2ff23e588448..3cc2fb708eed 100644
      bool parseAnimationDesc(Animation&);
      bool preloadZip(Animation &animation);
 diff --git a/core/java/android/widget/BlueOSVisualizerView.java b/core/java/android/widget/BlueOSVisualizerView.java
-index 28008e20c62e..b292142a0485 100644
+index 28008e20c..b292142a0 100644
 --- a/core/java/android/widget/BlueOSVisualizerView.java
 +++ b/core/java/android/widget/BlueOSVisualizerView.java
 @@ -349,15 +349,18 @@ public class BlueOSVisualizerView extends View {
@@ -207,7 +207,7 @@ index 28008e20c62e..b292142a0485 100644
              tick();
          }
 diff --git a/libs/WindowManager/Shell/src/com/android/wm/shell/dagger/WMShellModule.java b/libs/WindowManager/Shell/src/com/android/wm/shell/dagger/WMShellModule.java
-index 237f47124837..341023591ca9 100644
+index 237f47124..341023591 100644
 --- a/libs/WindowManager/Shell/src/com/android/wm/shell/dagger/WMShellModule.java
 +++ b/libs/WindowManager/Shell/src/com/android/wm/shell/dagger/WMShellModule.java
 @@ -303,7 +303,8 @@ public abstract class WMShellModule {
@@ -221,7 +221,7 @@ index 237f47124837..341023591ca9 100644
          }
          return new CaptionWindowDecorViewModel(
 diff --git a/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/CaptionWindowDecoration.java b/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/CaptionWindowDecoration.java
-index 2ef399fa9c98..5ef34352cd7e 100644
+index 2ef399fa9..5ef34352c 100644
 --- a/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/CaptionWindowDecoration.java
 +++ b/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/CaptionWindowDecoration.java
 @@ -31,9 +31,12 @@ import android.app.ActivityManager;
@@ -354,7 +354,7 @@ index 2ef399fa9c98..5ef34352cd7e 100644
          if (mResult.mRootView == null) {
              return;
 diff --git a/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/viewholder/AppHeaderViewHolder.kt b/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/viewholder/AppHeaderViewHolder.kt
-index 747f5f7820df..1dfbb55784bc 100644
+index 747f5f782..1dfbb5578 100644
 --- a/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/viewholder/AppHeaderViewHolder.kt
 +++ b/libs/WindowManager/Shell/src/com/android/wm/shell/windowdecor/viewholder/AppHeaderViewHolder.kt
 @@ -580,19 +580,80 @@ class AppHeaderViewHolder(
@@ -447,7 +447,7 @@ index 747f5f7820df..1dfbb55784bc 100644
          // App chip.
          openMenuButton.apply {
 diff --git a/packages/SystemUI/AndroidManifest.xml b/packages/SystemUI/AndroidManifest.xml
-index 6f45c37dc8a5..e6e297de6c36 100644
+index 6f45c37dc..e6e297de6 100644
 --- a/packages/SystemUI/AndroidManifest.xml
 +++ b/packages/SystemUI/AndroidManifest.xml
 @@ -18,6 +18,7 @@
@@ -459,7 +459,7 @@ index 6f45c37dc8a5..e6e297de6c36 100644
      xmlns:tools="http://schemas.android.com/tools"
      coreApp="true">
 diff --git a/packages/SystemUI/compose/features/src/com/android/systemui/statusbar/phone/SystemUIDialogFactoryExt.kt b/packages/SystemUI/compose/features/src/com/android/systemui/statusbar/phone/SystemUIDialogFactoryExt.kt
-index ace9e84de64e..4045ee78c424 100644
+index ace9e84de..4045ee78c 100644
 --- a/packages/SystemUI/compose/features/src/com/android/systemui/statusbar/phone/SystemUIDialogFactoryExt.kt
 +++ b/packages/SystemUI/compose/features/src/com/android/systemui/statusbar/phone/SystemUIDialogFactoryExt.kt
 @@ -21,6 +21,7 @@ import android.content.Context
@@ -554,7 +554,7 @@ index ace9e84de64e..4045ee78c424 100644
                                  Color(
                                      ColorUtils.compositeColors(
 diff --git a/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/mediastream/ui/composable/MediaStreamStyle.kt b/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/mediastream/ui/composable/MediaStreamStyle.kt
-index dcd7d53f91d2..081fe853138b 100644
+index dcd7d53f9..081fe8531 100644
 --- a/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/mediastream/ui/composable/MediaStreamStyle.kt
 +++ b/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/mediastream/ui/composable/MediaStreamStyle.kt
 @@ -24,6 +24,7 @@ import androidx.compose.ui.unit.Dp
@@ -591,7 +591,7 @@ index dcd7d53f91d2..081fe853138b 100644
                  MediaStreamStyle(
                      paddingStart = 18.dp,
 diff --git a/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/volume/ui/composable/VolumeSlider.kt b/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/volume/ui/composable/VolumeSlider.kt
-index 902b27c6e224..d401397d8bed 100644
+index 902b27c6e..d401397d8 100644
 --- a/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/volume/ui/composable/VolumeSlider.kt
 +++ b/packages/SystemUI/compose/features/src/com/android/systemui/volume/panel/component/volume/ui/composable/VolumeSlider.kt
 @@ -40,6 +40,7 @@ import androidx.compose.material3.Text
@@ -653,7 +653,7 @@ index 902b27c6e224..d401397d8bed 100644
 +        }
  }
 diff --git a/packages/SystemUI/res/values-ru/blueos_08_strings.xml b/packages/SystemUI/res/values-ru/blueos_08_strings.xml
-index 7dc617c001c6..090bfeb690a1 100644
+index 7dc617c00..090bfeb69 100644
 --- a/packages/SystemUI/res/values-ru/blueos_08_strings.xml
 +++ b/packages/SystemUI/res/values-ru/blueos_08_strings.xml
 @@ -8,4 +8,6 @@
@@ -664,7 +664,7 @@ index 7dc617c001c6..090bfeb690a1 100644
 +    <string name="blueos_lock_conversation_stop">Завершить разговор с персонажем</string>
  </resources>
 diff --git a/packages/SystemUI/res/values-ru/blueos_strings.xml b/packages/SystemUI/res/values-ru/blueos_strings.xml
-index 4cbbbe273c0f..53b377cf75f0 100644
+index 4cbbbe273..53b377cf7 100644
 --- a/packages/SystemUI/res/values-ru/blueos_strings.xml
 +++ b/packages/SystemUI/res/values-ru/blueos_strings.xml
 @@ -11,4 +11,5 @@
@@ -674,7 +674,7 @@ index 4cbbbe273c0f..53b377cf75f0 100644
 +    <string name="blueos_character_volume">Громкость персонажей</string>
  </resources>
 diff --git a/packages/SystemUI/res/values/blueos_08_strings.xml b/packages/SystemUI/res/values/blueos_08_strings.xml
-index 8052dc90c157..98071e40c522 100644
+index 8052dc90c..98071e40c 100644
 --- a/packages/SystemUI/res/values/blueos_08_strings.xml
 +++ b/packages/SystemUI/res/values/blueos_08_strings.xml
 @@ -10,4 +10,6 @@
@@ -685,7 +685,7 @@ index 8052dc90c157..98071e40c522 100644
 +    <string name="blueos_lock_conversation_stop">End character conversation</string>
  </resources>
 diff --git a/packages/SystemUI/res/values/blueos_strings.xml b/packages/SystemUI/res/values/blueos_strings.xml
-index 8cf3ee5a05af..67663d7e47ff 100644
+index 8cf3ee5a0..67663d7e4 100644
 --- a/packages/SystemUI/res/values/blueos_strings.xml
 +++ b/packages/SystemUI/res/values/blueos_strings.xml
 @@ -19,4 +19,5 @@
@@ -695,7 +695,7 @@ index 8cf3ee5a05af..67663d7e47ff 100644
 +    <string name="blueos_character_volume">Character volume</string>
  </resources>
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
-index 7ef8080c7fb8..8df117994120 100644
+index 7ef8080c7..8df117994 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 @@ -24,11 +24,12 @@ import org.json.JSONObject
@@ -2804,7 +2804,7 @@ index 7ef8080c7fb8..8df117994120 100644
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSScreenColorSampler.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSScreenColorSampler.kt
 new file mode 100644
-index 000000000000..14068193a1b0
+index 000000000..14068193a
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSScreenColorSampler.kt
 @@ -0,0 +1,337 @@
@@ -3147,7 +3147,7 @@ index 000000000000..14068193a1b0
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSVolumeStyle.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSVolumeStyle.kt
 new file mode 100644
-index 000000000000..34801f751259
+index 000000000..34801f751
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSVolumeStyle.kt
 @@ -0,0 +1,109 @@
@@ -3261,7 +3261,7 @@ index 000000000000..34801f751259
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
-index 35434240c73b..dfdbfa610cca 100644
+index 35434240c..dfdbfa610 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 @@ -74,6 +74,25 @@ object BlueOSLobby {
@@ -3299,7 +3299,7 @@ index 35434240c73b..dfdbfa610cca 100644
  
      // ---------------------------------------------------------------- the slide (re-applied every frame: SystemUI's
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index ccbbc53c0ace..4e076fe66dde 100644
+index ccbbc53c0..4e076fe66 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -10,8 +10,12 @@
@@ -3536,7 +3536,7 @@ index ccbbc53c0ace..4e076fe66dde 100644
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSKeyguardPreviewOverlay.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSKeyguardPreviewOverlay.kt
 new file mode 100644
-index 000000000000..e570dd0a3e78
+index 000000000..e570dd0a3
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSKeyguardPreviewOverlay.kt
 @@ -0,0 +1,921 @@
@@ -4462,7 +4462,7 @@ index 000000000000..e570dd0a3e78
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
-index 356db2a68c7e..baad8dce5297 100644
+index 356db2a68..baad8dce5 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 @@ -9,18 +9,76 @@
@@ -8608,7 +8608,7 @@ index 356db2a68c7e..baad8dce5297 100644
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index cb066ecc72d0..375860edd0ff 100644
+index cb066ecc7..375860edd 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -53,6 +53,7 @@ import kotlin.math.PI
@@ -8960,7 +8960,7 @@ index cb066ecc72d0..375860edd0ff 100644
          """
      }
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
-index 57569682799b..d95847c060e5 100644
+index 575696827..d95847c06 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 @@ -123,11 +123,27 @@ internal object BlueOSMediaWidget {
@@ -9050,7 +9050,7 @@ index 57569682799b..d95847c060e5 100644
              rv.setViewVisibility(R.id.blueos_eq_idle, if (track.playing) View.GONE else View.VISIBLE)
              if (kind.eqStyle == BlueOSVisualizerView.STYLE_RING) {
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
-index 0b4cf54709fd..38944b31134c 100644
+index 0b4cf5470..38944b311 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 @@ -193,6 +193,12 @@ internal object BlueOSTogglesWidget {
@@ -9106,7 +9106,7 @@ index 0b4cf54709fd..38944b31134c 100644
                  toggle.viewId,
                  PendingIntent.getBroadcast(
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
-index 62f476d7286a..b8758b2b75c0 100644
+index 62f476d72..b8758b2b7 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
 @@ -304,7 +304,7 @@ object BlueOSMusicPulse {
@@ -9129,7 +9129,7 @@ index 62f476d7286a..b8758b2b75c0 100644
  
      private val check: Runnable = object : Runnable {
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
-index b4ac8d737fb2..2602b88226f9 100644
+index b4ac8d737..2602b8822 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 @@ -51,9 +51,10 @@ object BlueOSWidgetStyle {
@@ -9147,7 +9147,7 @@ index b4ac8d737fb2..2602b88226f9 100644
          }
          // 0.7.1: light ↔ dark theme: the «Сводка» picks its text layout by the theme, redraw it right away
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreview.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreview.kt
-index 1467762ac97f..61b4e2cf8dd2 100644
+index 1467762ac..61b4e2cf8 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreview.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreview.kt
 @@ -38,13 +38,14 @@ data class KeyguardPreview(
@@ -9194,7 +9194,7 @@ index 1467762ac97f..61b4e2cf8dd2 100644
 +    }
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreviewRenderer.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreviewRenderer.kt
-index 45f00758e6ef..d948bcc50ae0 100644
+index 45f00758e..d948bcc50 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreviewRenderer.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardPreviewRenderer.kt
 @@ -130,6 +130,9 @@ constructor(
@@ -9266,7 +9266,7 @@ index 45f00758e6ef..d948bcc50ae0 100644
  
      private fun setupShortcuts(keyguardRootView: ConstraintLayout) {
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardRemotePreviewManager.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardRemotePreviewManager.kt
-index 024e9f6bbd08..ff67f8e17161 100644
+index 024e9f6bb..ff67f8e17 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardRemotePreviewManager.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/preview/KeyguardRemotePreviewManager.kt
 @@ -61,8 +61,8 @@ constructor(
@@ -9290,7 +9290,7 @@ index 024e9f6bbd08..ff67f8e17161 100644
              return null
          }
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/DeviceEntryIconView.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/DeviceEntryIconView.kt
-index d4f2d7c43ef5..91dc05b296e0 100644
+index d4f2d7c43..91dc05b29 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/DeviceEntryIconView.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/DeviceEntryIconView.kt
 @@ -62,7 +62,7 @@ constructor(
@@ -9303,7 +9303,7 @@ index d4f2d7c43ef5..91dc05b296e0 100644
      init {
          setupIconStates()
 diff --git a/packages/SystemUI/src/com/android/systemui/navigationbar/gestural/EdgeBackGestureHandler.java b/packages/SystemUI/src/com/android/systemui/navigationbar/gestural/EdgeBackGestureHandler.java
-index 8a083c19ad3a..afeaf3389b8d 100644
+index 8a083c19a..afeaf3389 100644
 --- a/packages/SystemUI/src/com/android/systemui/navigationbar/gestural/EdgeBackGestureHandler.java
 +++ b/packages/SystemUI/src/com/android/systemui/navigationbar/gestural/EdgeBackGestureHandler.java
 @@ -38,6 +38,8 @@ import android.app.ActivityManager;
@@ -9356,7 +9356,7 @@ index 8a083c19ad3a..afeaf3389b8d 100644
                  displayBackGestureHandler.onMotionEvent(ev);
                  dispatchToBackAnimation(ev);
 diff --git a/packages/SystemUI/src/com/android/systemui/qs/composefragment/QSFragmentCompose.kt b/packages/SystemUI/src/com/android/systemui/qs/composefragment/QSFragmentCompose.kt
-index 7e5adc5b30bf..490cf0f22919 100644
+index 7e5adc5b3..490cf0f22 100644
 --- a/packages/SystemUI/src/com/android/systemui/qs/composefragment/QSFragmentCompose.kt
 +++ b/packages/SystemUI/src/com/android/systemui/qs/composefragment/QSFragmentCompose.kt
 @@ -716,7 +716,7 @@ constructor(
@@ -9369,7 +9369,7 @@ index 7e5adc5b30bf..490cf0f22919 100644
                  // When always compose is false, this will always be true, and we'll be
                  // listening whenever this is composed. When always compose is true, we
 diff --git a/packages/SystemUI/src/com/android/systemui/qs/composefragment/viewmodel/QSFragmentComposeViewModel.kt b/packages/SystemUI/src/com/android/systemui/qs/composefragment/viewmodel/QSFragmentComposeViewModel.kt
-index 09eb89dcfd09..4ca29e206320 100644
+index 09eb89dcf..4ca29e206 100644
 --- a/packages/SystemUI/src/com/android/systemui/qs/composefragment/viewmodel/QSFragmentComposeViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/qs/composefragment/viewmodel/QSFragmentComposeViewModel.kt
 @@ -32,6 +32,7 @@ import com.android.internal.logging.UiEventLogger
@@ -9405,7 +9405,7 @@ index 09eb89dcfd09..4ca29e206320 100644
          hydrator.hydratedStateOf(
              traceName = "qqsBottomPadding",
 diff --git a/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingController.java b/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingController.java
-index 80aa748a0e4b..71ed444cfa6c 100644
+index 80aa748a0..71ed444cf 100644
 --- a/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingController.java
 +++ b/packages/SystemUI/src/com/android/systemui/screenrecord/RecordingController.java
 @@ -26,6 +26,8 @@ import android.content.Context;
@@ -9463,7 +9463,7 @@ index 80aa748a0e4b..71ed444cfa6c 100644
              if (isRecording) {
                  cb.onRecordingStart();
 diff --git a/packages/SystemUI/src/com/android/systemui/screenrecord/data/repository/ScreenRecordingServiceRepository.kt b/packages/SystemUI/src/com/android/systemui/screenrecord/data/repository/ScreenRecordingServiceRepository.kt
-index 2cb728abfa99..55cbf8cfabf9 100644
+index 2cb728abf..55cbf8cfa 100644
 --- a/packages/SystemUI/src/com/android/systemui/screenrecord/data/repository/ScreenRecordingServiceRepository.kt
 +++ b/packages/SystemUI/src/com/android/systemui/screenrecord/data/repository/ScreenRecordingServiceRepository.kt
 @@ -30,6 +30,7 @@ import android.view.Display
@@ -9513,7 +9513,7 @@ index 2cb728abfa99..55cbf8cfabf9 100644
                              }
                              is Starting -> {
 diff --git a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
-index 15bb93fade32..eaad5346bbcf 100644
+index 15bb93fad..eaad5346b 100644
 --- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
 +++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
 @@ -41,6 +41,8 @@ import androidx.compose.runtime.getValue
@@ -9627,7 +9627,7 @@ index 15bb93fade32..eaad5346bbcf 100644
  
      /**
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/NotificationListener.java b/packages/SystemUI/src/com/android/systemui/statusbar/NotificationListener.java
-index 9099c29c6323..b2eb84ed6b3e 100644
+index 9099c29c6..b2eb84ed6 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/NotificationListener.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/NotificationListener.java
 @@ -33,6 +33,7 @@ import com.android.systemui.plugins.PluginManager;
@@ -9663,7 +9663,7 @@ index 9099c29c6323..b2eb84ed6b3e 100644
              if (isKeyInRankingMap(key, rankingMap)) {
                  Log.wtf(TAG, "Extra ranking in removal after plugins for " + key
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/chips/sharetoapp/ui/viewmodel/ShareToAppChipViewModel.kt b/packages/SystemUI/src/com/android/systemui/statusbar/chips/sharetoapp/ui/viewmodel/ShareToAppChipViewModel.kt
-index 18c289376290..193f05f7c152 100644
+index 18c289376..193f05f7c 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/chips/sharetoapp/ui/viewmodel/ShareToAppChipViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/chips/sharetoapp/ui/viewmodel/ShareToAppChipViewModel.kt
 @@ -308,6 +308,7 @@ constructor(
@@ -9675,7 +9675,7 @@ index 18c289376290..193f05f7c152 100644
          )
      }
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/chips/ui/viewmodel/OngoingActivityChipsViewModel.kt b/packages/SystemUI/src/com/android/systemui/statusbar/chips/ui/viewmodel/OngoingActivityChipsViewModel.kt
-index fa11ffd80b3d..42646efd5b98 100644
+index fa11ffd80..42646efd5 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/chips/ui/viewmodel/OngoingActivityChipsViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/chips/ui/viewmodel/OngoingActivityChipsViewModel.kt
 @@ -17,6 +17,7 @@
@@ -9731,7 +9731,7 @@ index fa11ffd80b3d..42646efd5b98 100644
                          if (!chip.isHidden) shownSlotsRemaining--
                      } else {
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor.kt b/packages/SystemUI/src/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor.kt
-index d6bbbc5ab325..00bda744a379 100644
+index d6bbbc5ab..00bda744a 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor.kt
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/notification/icon/domain/interactor/NotificationIconsInteractor.kt
 @@ -17,6 +17,7 @@ package com.android.systemui.statusbar.notification.icon.domain.interactor
@@ -9780,7 +9780,7 @@ index d6bbbc5ab325..00bda744a379 100644
              .flowOn(bgContext)
  
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
-index 6c727b4faf5a..4453d6732fce 100644
+index 6c727b4fa..4453d6732 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
 @@ -98,6 +98,8 @@ public class KeyguardStatusBarView extends RelativeLayout {
@@ -9852,7 +9852,7 @@ index 6c727b4faf5a..4453d6732fce 100644
      void onUserInfoChanged(Drawable picture) {
          mMultiUserAvatar.setImageDrawable(picture);
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationIconContainer.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationIconContainer.java
-index 310aa92af67e..e41c81e0bf3c 100644
+index 310aa92af..e41c81e0b 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationIconContainer.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationIconContainer.java
 @@ -433,10 +433,10 @@ public class NotificationIconContainer extends ViewGroup {
@@ -9871,7 +9871,7 @@ index 310aa92af67e..e41c81e0bf3c 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
-index 311d0bfe6dd3..be80fa723a86 100644
+index 311d0bfe6..be80fa723 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
 @@ -58,6 +58,9 @@ public class PhoneStatusBarView extends FrameLayout {
@@ -10035,7 +10035,7 @@ index 311d0bfe6dd3..be80fa723a86 100644
  
      private void updateSafeInsets() {
 diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
-index 2520e0fdf6cc..cbd8b8c9fb12 100644
+index 2520e0fdf..cbd8b8c9f 100644
 --- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 +++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 @@ -71,6 +71,8 @@ import androidx.annotation.VisibleForTesting;
@@ -10091,7 +10091,7 @@ index 2520e0fdf6cc..cbd8b8c9fb12 100644
          final MaterialDynamicColors dynamicColors = new MaterialDynamicColors();
          final int[] colors = {
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/binder/VolumeDialogRingerViewBinder.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/binder/VolumeDialogRingerViewBinder.kt
-index 4e1f921e1ef1..3cba2c05bcc3 100644
+index 4e1f921e1..3cba2c05b 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/binder/VolumeDialogRingerViewBinder.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/binder/VolumeDialogRingerViewBinder.kt
 @@ -39,6 +39,7 @@ import com.android.app.tracing.coroutines.launchInTraced
@@ -10276,7 +10276,7 @@ index 4e1f921e1ef1..3cba2c05bcc3 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/RingerButtonUiModel.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/RingerButtonUiModel.kt
-index 832f1c3471d6..631279b398af 100644
+index 832f1c347..631279b39 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/RingerButtonUiModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/RingerButtonUiModel.kt
 @@ -19,6 +19,7 @@ package com.android.systemui.volume.dialog.ringer.ui.viewmodel
@@ -10320,7 +10320,7 @@ index 832f1c3471d6..631279b398af 100644
                  tintColor = context.getColor(internalR.color.materialColorOnPrimary),
                  backgroundColor = context.getColor(internalR.color.materialColorPrimary),
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/VolumeDialogRingerDrawerViewModel.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/VolumeDialogRingerDrawerViewModel.kt
-index b163135486e5..559346031879 100644
+index b16313548..559346031 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/VolumeDialogRingerDrawerViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/ringer/ui/viewmodel/VolumeDialogRingerDrawerViewModel.kt
 @@ -34,6 +34,7 @@ import com.android.systemui.dagger.qualifiers.Application
@@ -10345,7 +10345,7 @@ index b163135486e5..559346031879 100644
      private val drawerState = MutableStateFlow<RingerDrawerState>(RingerDrawerState.Initial)
      private val orientation: StateFlow<Int> =
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/settings/ui/binder/VolumeDialogSettingsButtonViewBinder.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/settings/ui/binder/VolumeDialogSettingsButtonViewBinder.kt
-index cf9136b4daf4..7e52c3a63f3f 100644
+index cf9136b4d..7e52c3a63 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/settings/ui/binder/VolumeDialogSettingsButtonViewBinder.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/settings/ui/binder/VolumeDialogSettingsButtonViewBinder.kt
 @@ -16,10 +16,12 @@
@@ -10374,7 +10374,7 @@ index cf9136b4daf4..7e52c3a63f3f 100644
          viewModel.isVisible
              .onEach { isVisible -> button.visibility = if (isVisible) View.VISIBLE else View.GONE }
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSliderViewBinder.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSliderViewBinder.kt
-index 3b5a8e93db81..778e3c31bff3 100644
+index 3b5a8e93d..778e3c31b 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSliderViewBinder.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSliderViewBinder.kt
 @@ -30,13 +30,16 @@ import androidx.compose.runtime.LaunchedEffect
@@ -10420,7 +10420,7 @@ index 3b5a8e93db81..778e3c31bff3 100644
                  activeTickColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                  inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSlidersViewBinder.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSlidersViewBinder.kt
-index 7322fd8b5597..9d9dbd204b4d 100644
+index 7322fd8b5..9d9dbd204 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSlidersViewBinder.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/VolumeDialogSlidersViewBinder.kt
 @@ -27,6 +27,7 @@ import androidx.compose.ui.util.fastForEachIndexed
@@ -10487,7 +10487,7 @@ index 7322fd8b5597..9d9dbd204b4d 100644
          (layers.getDrawable(0) as BackgroundBlurDrawable).setBlurRadius(
              if (supported) {
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/viewmodel/VolumeDialogSlidersViewModel.kt b/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/viewmodel/VolumeDialogSlidersViewModel.kt
-index 5ba05e1fce0c..4aa83da31d03 100644
+index 5ba05e1fc..4aa83da31 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/viewmodel/VolumeDialogSlidersViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/dialog/sliders/ui/viewmodel/VolumeDialogSlidersViewModel.kt
 @@ -16,6 +16,9 @@
@@ -10522,7 +10522,7 @@ index 5ba05e1fce0c..4aa83da31d03 100644
      val sliders: Flow<VolumeDialogSliderUiModel> =
          slidersInteractor.sliders
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/panel/component/button/ui/composable/VolumePanelButton.kt b/packages/SystemUI/src/com/android/systemui/volume/panel/component/button/ui/composable/VolumePanelButton.kt
-index 11213e9adb25..a0121a86710e 100644
+index 11213e9ad..a0121a867 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/panel/component/button/ui/composable/VolumePanelButton.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/panel/component/button/ui/composable/VolumePanelButton.kt
 @@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.semantics
@@ -10595,7 +10595,7 @@ index 11213e9adb25..a0121a86710e 100644
                  } else {
                      Color.Unspecified
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/slider/ui/viewmodel/SliderState.kt b/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/slider/ui/viewmodel/SliderState.kt
-index b1d183404a9f..de59ba827a13 100644
+index b1d183404..de59ba827 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/slider/ui/viewmodel/SliderState.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/slider/ui/viewmodel/SliderState.kt
 @@ -16,8 +16,23 @@
@@ -10700,7 +10700,7 @@ index b1d183404a9f..de59ba827a13 100644
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/AudioVolumeComponentViewModel.kt b/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/AudioVolumeComponentViewModel.kt
-index 0813eac9459e..f26c15a5ad51 100644
+index 0813eac94..f26c15a5a 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/AudioVolumeComponentViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/AudioVolumeComponentViewModel.kt
 @@ -19,6 +19,7 @@ package com.android.systemui.volume.panel.component.volume.ui.viewmodel
@@ -10747,7 +10747,7 @@ index 0813eac9459e..f26c15a5ad51 100644
  
      init {
 diff --git a/packages/SystemUI/src/com/android/systemui/volume/ui/navigation/VolumeNavigator.kt b/packages/SystemUI/src/com/android/systemui/volume/ui/navigation/VolumeNavigator.kt
-index 0b90c98e9d4e..a3d7e1250b21 100644
+index f51f63917..24bb28ad2 100644
 --- a/packages/SystemUI/src/com/android/systemui/volume/ui/navigation/VolumeNavigator.kt
 +++ b/packages/SystemUI/src/com/android/systemui/volume/ui/navigation/VolumeNavigator.kt
 @@ -20,12 +20,14 @@ import android.app.Dialog
@@ -10765,7 +10765,7 @@ index 0b90c98e9d4e..a3d7e1250b21 100644
  import com.android.systemui.compose.modifiers.sysUiResTagContainer
  import com.android.systemui.dagger.SysUISingleton
  import com.android.systemui.dagger.qualifiers.Application
-@@ -112,6 +114,7 @@ constructor(
+@@ -105,6 +107,7 @@ constructor(
      }
  
      private fun createNewVolumePanelDialog(): Dialog {
@@ -10773,7 +10773,7 @@ index 0b90c98e9d4e..a3d7e1250b21 100644
          return dialogFactory.createBottomSheet(
              content = { dialog ->
                  LaunchedEffect(dialog) {
-@@ -122,16 +125,29 @@ constructor(
+@@ -115,16 +118,29 @@ constructor(
                  }
  
                  val coroutineScope = rememberCoroutineScope()
@@ -10809,7 +10809,7 @@ index 0b90c98e9d4e..a3d7e1250b21 100644
      }
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
-index 1d467fb0607e..d66b1364ab12 100644
+index 1d467fb06..d66b1364a 100644
 --- a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 +++ b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 @@ -24,8 +24,12 @@ import android.annotation.Nullable;
@@ -11146,7 +11146,7 @@ index 1d467fb0607e..d66b1364ab12 100644
          }
  
 diff --git a/packages/SystemUI/tests/utils/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/VolumeSlidersViewModelKosmos.kt b/packages/SystemUI/tests/utils/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/VolumeSlidersViewModelKosmos.kt
-index a6a4f8368941..c1078e083ee9 100644
+index a6a4f8368..c1078e083 100644
 --- a/packages/SystemUI/tests/utils/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/VolumeSlidersViewModelKosmos.kt
 +++ b/packages/SystemUI/tests/utils/src/com/android/systemui/volume/panel/component/volume/ui/viewmodel/VolumeSlidersViewModelKosmos.kt
 @@ -16,8 +16,10 @@

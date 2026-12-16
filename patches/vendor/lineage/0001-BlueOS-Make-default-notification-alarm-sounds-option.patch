@@ -11,7 +11,7 @@ Change-Id: I3bd26b14c66613dfa107ad699c1b8a032e10e6e5
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/config/common_mobile.mk b/config/common_mobile.mk
-index 83ad397c..7542ac4d 100644
+index 83ad397..7542ac4 100644
 --- a/config/common_mobile.mk
 +++ b/config/common_mobile.mk
 @@ -8,10 +8,10 @@ include vendor/lineage/config/aosp_audio.mk

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 04:49:34 +0100
-Subject: [PATCH 2/9] BlueOS: Etar: Widgets 0.6
+Subject: [PATCH 02/10] BlueOS: Etar: Widgets 0.6
 
 - Date widget: card transparency, the user's font, one event in one row.
 - New countdown widget: days until a picked date (once or every year),
@@ -37,7 +37,7 @@ Change-Id: Id0b8de031ea24d482cf5228a695f5d9bbb52324f
  create mode 100644 app/src/main/res/xml/blueos_countdown_widget_info.xml
 
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index c53abfa2..9202a323 100644
+index c53abfa..9202a32 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
 @@ -302,6 +302,8 @@
@@ -83,7 +83,7 @@ index c53abfa2..9202a323 100644
              <intent-filter>
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java
 new file mode 100644
-index 00000000..2120964c
+index 0000000..2120964
 --- /dev/null
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java
 @@ -0,0 +1,84 @@
@@ -173,7 +173,7 @@ index 00000000..2120964c
 +}
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
 new file mode 100644
-index 00000000..30d9d202
+index 0000000..30d9d20
 --- /dev/null
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
 @@ -0,0 +1,189 @@
@@ -367,7 +367,7 @@ index 00000000..30d9d202
 +    }
 +}
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index e1b26ddf..bde6fc3a 100644
+index e1b26dd..bde6fc3 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -32,6 +32,7 @@ import android.provider.CalendarContract;
@@ -444,7 +444,7 @@ index e1b26ddf..bde6fc3a 100644
                  rv.setTextViewText(views[1], event.title);
 diff --git a/app/src/main/res/color/blueos_widget_card_bg.xml b/app/src/main/res/color/blueos_widget_card_bg.xml
 deleted file mode 100644
-index 7252c413..00000000
+index 7252c41..0000000
 --- a/app/src/main/res/color/blueos_widget_card_bg.xml
 +++ /dev/null
 @@ -1,5 +0,0 @@
@@ -454,7 +454,7 @@ index 7252c413..00000000
 -    <item android:alpha="0.9" android:color="@color/blueos_widget_card" />
 -</selector>
 diff --git a/app/src/main/res/drawable/blueos_widget_card.xml b/app/src/main/res/drawable/blueos_widget_card.xml
-index a44eb949..d8eba383 100644
+index a44eb94..d8eba38 100644
 --- a/app/src/main/res/drawable/blueos_widget_card.xml
 +++ b/app/src/main/res/drawable/blueos_widget_card.xml
 @@ -1,7 +1,7 @@
@@ -469,7 +469,7 @@ index a44eb949..d8eba383 100644
  </shape>
 diff --git a/app/src/main/res/drawable/blueos_widget_card_accent.xml b/app/src/main/res/drawable/blueos_widget_card_accent.xml
 new file mode 100644
-index 00000000..7ee0c326
+index 0000000..7ee0c32
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_widget_card_accent.xml
 @@ -0,0 +1,7 @@
@@ -482,7 +482,7 @@ index 00000000..7ee0c326
 +</shape>
 diff --git a/app/src/main/res/drawable/blueos_widget_outline.xml b/app/src/main/res/drawable/blueos_widget_outline.xml
 new file mode 100644
-index 00000000..0c532d77
+index 0000000..0c532d7
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_widget_outline.xml
 @@ -0,0 +1,7 @@
@@ -495,7 +495,7 @@ index 00000000..0c532d77
 +</shape>
 diff --git a/app/src/main/res/layout/blueos_countdown_config.xml b/app/src/main/res/layout/blueos_countdown_config.xml
 new file mode 100644
-index 00000000..8418442a
+index 0000000..8418442
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_countdown_config.xml
 @@ -0,0 +1,55 @@
@@ -556,7 +556,7 @@ index 00000000..8418442a
 +</ScrollView>
 diff --git a/app/src/main/res/layout/blueos_countdown_widget.xml b/app/src/main/res/layout/blueos_countdown_widget.xml
 new file mode 100644
-index 00000000..cf366d89
+index 0000000..cf366d8
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_countdown_widget.xml
 @@ -0,0 +1,61 @@
@@ -622,7 +622,7 @@ index 00000000..cf366d89
 +    </LinearLayout>
 +</FrameLayout>
 diff --git a/app/src/main/res/layout/blueos_date_widget.xml b/app/src/main/res/layout/blueos_date_widget.xml
-index 11c162d6..9fb22e5c 100644
+index 11c162d..9fb22e5 100644
 --- a/app/src/main/res/layout/blueos_date_widget.xml
 +++ b/app/src/main/res/layout/blueos_date_widget.xml
 @@ -1,147 +1,169 @@
@@ -908,7 +908,7 @@ index 11c162d6..9fb22e5c 100644
 +    </LinearLayout>
 +</FrameLayout>
 diff --git a/app/src/main/res/values-night/blueos_widget_colors.xml b/app/src/main/res/values-night/blueos_widget_colors.xml
-index 68e51dc9..72d408c9 100644
+index 68e51dc..72d408c 100644
 --- a/app/src/main/res/values-night/blueos_widget_colors.xml
 +++ b/app/src/main/res/values-night/blueos_widget_colors.xml
 @@ -1,9 +1,10 @@
@@ -924,7 +924,7 @@ index 68e51dc9..72d408c9 100644
 +    <color name="blueos_widget_on_primary_container">@android:color/system_on_primary_container_dark</color>
  </resources>
 diff --git a/app/src/main/res/values-ru/blueos_strings.xml b/app/src/main/res/values-ru/blueos_strings.xml
-index 5941f288..6c9d617c 100644
+index 5941f28..6c9d617 100644
 --- a/app/src/main/res/values-ru/blueos_strings.xml
 +++ b/app/src/main/res/values-ru/blueos_strings.xml
 @@ -1,8 +1,27 @@
@@ -958,7 +958,7 @@ index 5941f288..6c9d617c 100644
 +    </plurals>
  </resources>
 diff --git a/app/src/main/res/values/blueos_strings.xml b/app/src/main/res/values/blueos_strings.xml
-index 66a02e8c..fa5599af 100644
+index 66a02e8..fa5599a 100644
 --- a/app/src/main/res/values/blueos_strings.xml
 +++ b/app/src/main/res/values/blueos_strings.xml
 @@ -1,10 +1,27 @@
@@ -993,7 +993,7 @@ index 66a02e8c..fa5599af 100644
 +    </plurals>
  </resources>
 diff --git a/app/src/main/res/values/blueos_widget_colors.xml b/app/src/main/res/values/blueos_widget_colors.xml
-index 187cfa55..5ab84cfd 100644
+index 187cfa5..5ab84cf 100644
 --- a/app/src/main/res/values/blueos_widget_colors.xml
 +++ b/app/src/main/res/values/blueos_widget_colors.xml
 @@ -1,9 +1,10 @@
@@ -1010,7 +1010,7 @@ index 187cfa55..5ab84cfd 100644
  </resources>
 diff --git a/app/src/main/res/xml/blueos_countdown_widget_info.xml b/app/src/main/res/xml/blueos_countdown_widget_info.xml
 new file mode 100644
-index 00000000..0ce1e280
+index 0000000..0ce1e28
 --- /dev/null
 +++ b/app/src/main/res/xml/blueos_countdown_widget_info.xml
 @@ -0,0 +1,17 @@
@@ -1032,7 +1032,7 @@ index 00000000..0ce1e280
 +    android:widgetCategory="home_screen"
 +    android:widgetFeatures="reconfigurable" />
 diff --git a/app/src/main/res/xml/blueos_date_widget_info.xml b/app/src/main/res/xml/blueos_date_widget_info.xml
-index 94c285be..b528eafd 100644
+index 94c285b..b528eaf 100644
 --- a/app/src/main/res/xml/blueos_date_widget_info.xml
 +++ b/app/src/main/res/xml/blueos_date_widget_info.xml
 @@ -10,6 +10,6 @@

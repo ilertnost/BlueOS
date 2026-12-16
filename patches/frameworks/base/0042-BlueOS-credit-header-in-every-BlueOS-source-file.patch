@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 14 Nov 2026 09:54:14 +0700
-Subject: [PATCH 42/43] BlueOS: credit header in every BlueOS source file
+Subject: [PATCH 42/45] BlueOS: credit header in every BlueOS source file
 
 So that anyone reusing BlueOS code (or their tools) sees where it
 comes from and what the licence asks: keep NOTICE and credit BlueOS by GDmio.
@@ -27,7 +27,7 @@ Change-Id: Ic4c5b3d8b90326db1a9c8953dd0cbcc976dec969
  16 files changed, 100 insertions(+), 110 deletions(-)
 
 diff --git a/core/java/android/widget/BlueOSVisualizerView.java b/core/java/android/widget/BlueOSVisualizerView.java
-index d547d1c04f99..28008e20c62e 100644
+index d547d1c04..28008e20c 100644
 --- a/core/java/android/widget/BlueOSVisualizerView.java
 +++ b/core/java/android/widget/BlueOSVisualizerView.java
 @@ -1,17 +1,10 @@
@@ -54,7 +54,7 @@ index d547d1c04f99..28008e20c62e 100644
  
  package android.widget;
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/BlueOSMoeThemes.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/BlueOSMoeThemes.kt
-index 1aca813b162a..46c5005a3a35 100644
+index 1aca813b1..46c5005a3 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/BlueOSMoeThemes.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/BlueOSMoeThemes.kt
 @@ -1,6 +1,10 @@
@@ -70,7 +70,7 @@ index 1aca813b162a..46c5005a3a35 100644
  
  package com.android.systemui.shared.clocks
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
-index 2535f1a91466..7abad000d276 100644
+index 2535f1a91..7abad000d 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 @@ -1,6 +1,10 @@
@@ -86,7 +86,7 @@ index 2535f1a91466..7abad000d276 100644
  
  package com.android.systemui.shared.clocks.view
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
-index f4566e68abfc..7ef8080c7fb8 100644
+index f4566e68a..7ef8080c7 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 @@ -1,17 +1,10 @@
@@ -113,7 +113,7 @@ index f4566e68abfc..7ef8080c7fb8 100644
  
  package com.android.systemui.blueos
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
-index a8c1bea3c160..35434240c73b 100644
+index a8c1bea3c..35434240c 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 @@ -1,3 +1,12 @@
@@ -130,7 +130,7 @@ index a8c1bea3c160..35434240c73b 100644
  
  import android.animation.Animator
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index 526028dc728f..ccbbc53c0ace 100644
+index 526028dc7..ccbbc53c0 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -1,3 +1,12 @@
@@ -147,7 +147,7 @@ index 526028dc728f..ccbbc53c0ace 100644
  
  import android.animation.ValueAnimator
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
-index f8dfb3898256..a1270d56c5d8 100644
+index f8dfb3898..a1270d56c 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 @@ -1,3 +1,12 @@
@@ -164,7 +164,7 @@ index f8dfb3898256..a1270d56c5d8 100644
  
  import android.app.WallpaperColors
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
-index 19c4f042a41b..356db2a68c7e 100644
+index 19c4f042a..356db2a68 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 @@ -1,3 +1,12 @@
@@ -181,7 +181,7 @@ index 19c4f042a41b..356db2a68c7e 100644
  
  import android.content.Context
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index 7e541f22eace..cb066ecc72d0 100644
+index 7e541f22e..cb066ecc7 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -1,17 +1,10 @@
@@ -208,7 +208,7 @@ index 7e541f22eace..cb066ecc72d0 100644
  
  package com.android.systemui.blueos.wallpaper
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
-index 93bc9a4495bc..93aaf06bcde3 100644
+index 93bc9a449..93aaf06bc 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
 @@ -1,3 +1,12 @@
@@ -225,7 +225,7 @@ index 93bc9a4495bc..93aaf06bcde3 100644
  
  import android.Manifest
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
-index 42d2f974d5c3..d9f5cf651939 100644
+index 42d2f974d..d9f5cf651 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 @@ -1,17 +1,10 @@
@@ -252,7 +252,7 @@ index 42d2f974d5c3..d9f5cf651939 100644
  
  package com.android.systemui.blueos.widgets
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
-index 5aa40f48c21f..57569682799b 100644
+index 5aa40f48c..575696827 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 @@ -1,17 +1,10 @@
@@ -279,7 +279,7 @@ index 5aa40f48c21f..57569682799b 100644
  
  package com.android.systemui.blueos.widgets
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
-index d1636889a799..fc01da182016 100644
+index d1636889a..fc01da182 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 @@ -1,17 +1,10 @@
@@ -306,7 +306,7 @@ index d1636889a799..fc01da182016 100644
  
  package com.android.systemui.blueos.widgets
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
-index dcb832a42d72..0b4cf54709fd 100644
+index dcb832a42..0b4cf5470 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 @@ -1,17 +1,10 @@
@@ -333,7 +333,7 @@ index dcb832a42d72..0b4cf54709fd 100644
  
  package com.android.systemui.blueos.widgets
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
-index 7ee4061980cd..62f476d7286a 100644
+index 7ee406198..62f476d72 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
 @@ -1,17 +1,10 @@
@@ -360,7 +360,7 @@ index 7ee4061980cd..62f476d7286a 100644
  
  package com.android.systemui.blueos.widgets
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
-index 0f1864c7a207..b4ac8d737fb2 100644
+index 0f1864c7a..b4ac8d737 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 @@ -1,17 +1,10 @@

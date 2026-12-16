@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 12:33:42 +0100
-Subject: [PATCH 21/43] BlueOS: SystemUI: BlueOS defaults on a fresh phone
+Subject: [PATCH 21/45] BlueOS: SystemUI: BlueOS defaults on a fresh phone
 
 - BlueOSDefaults (once, before setup finishes; updates keep the user's
   choices): light theme, the brand palette with "Bright colors"
@@ -20,7 +20,7 @@ Change-Id: I3381ef5b02984dcdca2c72bd8efb9599a6003c75
  create mode 100644 packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 
 diff --git a/packages/SystemUI/res/values/config.xml b/packages/SystemUI/res/values/config.xml
-index 140bb805af52..a223dc6c5d3d 100644
+index 140bb805a..a223dc6c5 100644
 --- a/packages/SystemUI/res/values/config.xml
 +++ b/packages/SystemUI/res/values/config.xml
 @@ -855,6 +855,12 @@
@@ -51,7 +51,7 @@ index 140bb805af52..a223dc6c5d3d 100644
      <!-- Package name for the app that implements the wallpaper picker. -->
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 new file mode 100644
-index 000000000000..7c4774fee34a
+index 000000000..7c4774fee
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 @@ -0,0 +1,69 @@
@@ -125,7 +125,7 @@ index 000000000000..7c4774fee34a
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/communal/widgets/CommunalWidgetModule.kt b/packages/SystemUI/src/com/android/systemui/communal/widgets/CommunalWidgetModule.kt
-index a235e7ae2b6a..5d4ced09179c 100644
+index a235e7ae2..5d4ced091 100644
 --- a/packages/SystemUI/src/com/android/systemui/communal/widgets/CommunalWidgetModule.kt
 +++ b/packages/SystemUI/src/com/android/systemui/communal/widgets/CommunalWidgetModule.kt
 @@ -81,7 +81,8 @@ interface CommunalWidgetModule {
@@ -139,7 +139,7 @@ index a235e7ae2b6a..5d4ced09179c 100644
      }
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
-index 463bfe85d0a3..94ec751452cc 100644
+index 463bfe85d..94ec75145 100644
 --- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 +++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 @@ -70,6 +70,7 @@ import androidx.annotation.VisibleForTesting;

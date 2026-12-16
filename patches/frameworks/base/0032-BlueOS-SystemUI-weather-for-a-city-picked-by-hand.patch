@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 22:56:27 +0100
-Subject: [PATCH 32/43] BlueOS: SystemUI: weather for a city picked by hand
+Subject: [PATCH 32/45] BlueOS: SystemUI: weather for a city picked by hand
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Change-Id: I44694fe70c8b7807c144f41f4a6238d2d19fd9e7
@@ -10,7 +10,7 @@ Change-Id: I44694fe70c8b7807c144f41f4a6238d2d19fd9e7
  1 file changed, 19 insertions(+), 3 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
-index 690aa1e6c32a..93bc9a4495bc 100644
+index 690aa1e6c..93bc9a449 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
 @@ -50,6 +50,14 @@ object BlueOSWeather {

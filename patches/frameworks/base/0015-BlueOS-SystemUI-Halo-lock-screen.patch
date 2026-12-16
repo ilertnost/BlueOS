@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 00:53:01 +0200
-Subject: [PATCH 15/43] BlueOS: SystemUI: Halo lock screen
+Subject: [PATCH 15/45] BlueOS: SystemUI: Halo lock screen
 
 - Halo is the default clock (lockscreen_clock_id_fallback).
 - The wallpaper under the clock and under the date is sampled (region sampling,
@@ -39,7 +39,7 @@ Change-Id: I53889ed0e900edc22976e2f26b878464999018e7
  create mode 100644 packages/SystemUI/res/drawable/blueos_slice_card_bg.xml
 
 diff --git a/packages/SystemUI/AndroidManifest.xml b/packages/SystemUI/AndroidManifest.xml
-index 5fd3d1e20ce5..1bd8b98cc5de 100644
+index 5fd3d1e20..1bd8b98cc 100644
 --- a/packages/SystemUI/AndroidManifest.xml
 +++ b/packages/SystemUI/AndroidManifest.xml
 @@ -48,6 +48,8 @@
@@ -52,7 +52,7 @@ index 5fd3d1e20ce5..1bd8b98cc5de 100644
      <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
      <uses-permission android:name="android.permission.GET_APP_OPS_STATS" />
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
-index c02649cce883..392b8476e2fd 100644
+index c02649cce..392b8476e 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 @@ -43,6 +43,7 @@ import com.android.systemui.plugins.keyguard.ui.clocks.ThemeConfig
@@ -75,7 +75,7 @@ index c02649cce883..392b8476e2fd 100644
                  )
                  refreshTime()
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
-index bb849a9c4c01..b2e847ca6b62 100644
+index bb849a9c4..b2e847ca6 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 @@ -42,6 +42,7 @@ import com.android.systemui.shared.Flags.enableAiClocks
@@ -98,7 +98,7 @@ index bb849a9c4c01..b2e847ca6b62 100644
                  )
              }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
-index 7e3c853567ae..3976b9c7b653 100644
+index 7e3c85356..3976b9c7b 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 @@ -10,9 +10,90 @@ import android.graphics.Canvas
@@ -194,7 +194,7 @@ index 7e3c853567ae..3976b9c7b653 100644
  /** Horizontal radius of the halo, as a part of the width of the hours */
  internal const val HALO_RX_FRACTION = 0.3f
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
-index ea1b94cfaa99..4653ad1023ad 100644
+index ea1b94cfa..4653ad102 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 @@ -29,7 +29,7 @@ import com.android.systemui.shared.clocks.FlexClockContext
@@ -269,7 +269,7 @@ index ea1b94cfaa99..4653ad1023ad 100644
  
      override fun updateFontVariations(lsAxes: ClockAxisStyle): FontVariations {
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
-index 7d4272aec083..8544ad46b30e 100644
+index 7d4272aec..8544ad46b 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 @@ -47,7 +47,7 @@ import kotlin.collections.max
@@ -317,7 +317,7 @@ index 7d4272aec083..8544ad46b30e 100644
  
      private fun accentFor(digitColor: Int): Int = haloAccentFor(context, digitColor)
 diff --git a/packages/SystemUI/res-keyguard/layout/keyguard_slice_view.xml b/packages/SystemUI/res-keyguard/layout/keyguard_slice_view.xml
-index d789505138d8..2e62abb76400 100644
+index d78950513..2e62abb76 100644
 --- a/packages/SystemUI/res-keyguard/layout/keyguard_slice_view.xml
 +++ b/packages/SystemUI/res-keyguard/layout/keyguard_slice_view.xml
 @@ -41,4 +41,29 @@
@@ -352,7 +352,7 @@ index d789505138d8..2e62abb76400 100644
  </com.android.keyguard.KeyguardSliceView>
 diff --git a/packages/SystemUI/res/drawable/blueos_slice_card_bar.xml b/packages/SystemUI/res/drawable/blueos_slice_card_bar.xml
 new file mode 100644
-index 000000000000..4ddb07cc5294
+index 000000000..4ddb07cc5
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_slice_card_bar.xml
 @@ -0,0 +1,7 @@
@@ -365,7 +365,7 @@ index 000000000000..4ddb07cc5294
 +</shape>
 diff --git a/packages/SystemUI/res/drawable/blueos_slice_card_bg.xml b/packages/SystemUI/res/drawable/blueos_slice_card_bg.xml
 new file mode 100644
-index 000000000000..8c4fc4d03d13
+index 000000000..8c4fc4d03
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_slice_card_bg.xml
 @@ -0,0 +1,7 @@
@@ -377,7 +377,7 @@ index 000000000000..8c4fc4d03d13
 +    <corners android:radius="16dp" />
 +</shape>
 diff --git a/packages/SystemUI/res/values-ru/blueos_strings.xml b/packages/SystemUI/res/values-ru/blueos_strings.xml
-index 253adadb82fc..de1a8950d147 100644
+index 253adadb8..de1a8950d 100644
 --- a/packages/SystemUI/res/values-ru/blueos_strings.xml
 +++ b/packages/SystemUI/res/values-ru/blueos_strings.xml
 @@ -2,4 +2,11 @@
@@ -393,7 +393,7 @@ index 253adadb82fc..de1a8950d147 100644
 +    <string name="blueos_slice_event_tomorrow">Завтра, <xliff:g id="time" example="10:00" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">%1$s</xliff:g></string>
  </resources>
 diff --git a/packages/SystemUI/res/values/blueos_strings.xml b/packages/SystemUI/res/values/blueos_strings.xml
-index 3aa545a18755..e36244de1d90 100644
+index 3aa545a18..e36244de1 100644
 --- a/packages/SystemUI/res/values/blueos_strings.xml
 +++ b/packages/SystemUI/res/values/blueos_strings.xml
 @@ -1,6 +1,19 @@
@@ -418,7 +418,7 @@ index 3aa545a18755..e36244de1d90 100644
 +    <string name="blueos_slice_event_tomorrow">Tomorrow, <xliff:g id="time" example="10:00" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">%1$s</xliff:g></string>
  </resources>
 diff --git a/packages/SystemUI/res/values/strings.xml b/packages/SystemUI/res/values/strings.xml
-index d025a3ff3a9d..de54b990aa2b 100644
+index d025a3ff3..de54b990a 100644
 --- a/packages/SystemUI/res/values/strings.xml
 +++ b/packages/SystemUI/res/values/strings.xml
 @@ -3361,8 +3361,8 @@
@@ -433,7 +433,7 @@ index d025a3ff3a9d..de54b990aa2b 100644
      <!-- SysUI Tuner: Format string for describing launching an app [CHAR LIMIT=60] -->
      <string name="tuner_launch_app">Launch <xliff:g id="app" example="Settings">%1$s</xliff:g></string>
 diff --git a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
-index 5473eada2df6..955596e33fe1 100644
+index 5473eada2..955596e33 100644
 --- a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 +++ b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 @@ -44,11 +44,11 @@ import com.android.systemui.dagger.qualifiers.Background
@@ -520,7 +520,7 @@ index 5473eada2df6..955596e33fe1 100644
      }
  }
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
-index 062ff3828a60..0fdad6f092d6 100644
+index 062ff3828..0fdad6f09 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 @@ -23,6 +23,7 @@ import android.annotation.ColorInt;
@@ -738,7 +738,7 @@ index 062ff3828a60..0fdad6f092d6 100644
  
      /**
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
-index dd67b23910ba..d8f3a957a729 100644
+index dd67b2391..d8f3a957a 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 @@ -21,6 +21,7 @@ import static android.app.slice.Slice.HINT_LIST_ITEM;
@@ -800,7 +800,7 @@ index dd67b23910ba..d8f3a957a729 100644
                  TAG + "@" + Integer.toHexString(
                          KeyguardSliceViewController.this.hashCode()));
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java
-index 8e04eee6c212..fafce89088c2 100644
+index 8e04eee6c..fafce8908 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java
 @@ -16,14 +16,19 @@

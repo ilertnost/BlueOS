@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 23:24:30 +0700
-Subject: [PATCH 21/25] =?UTF-8?q?BlueOS:=20Launcher3:=20=C2=AB=D0=9F=D1=80?=
+Subject: [PATCH 21/28] =?UTF-8?q?BlueOS:=20Launcher3:=20=C2=AB=D0=9F=D1=80?=
  =?UTF-8?q?=D0=BE=D0=BA=D1=80=D1=83=D1=82=D0=BA=D0=B0=20=D0=BE=D0=B1=D0=BE?=
  =?UTF-8?q?=D0=B5=D0=B2=C2=BB=20off=20keeps=20the=20wallpaper=20in=20the?=
  =?UTF-8?q?=20middle;=20jelly=20touches=20from=20the=20whole=20home=20scre?=
@@ -23,7 +23,7 @@ Change-Id: Ic9a3182c7c7e2c92339cde7c0d284b6c885d7f59
  4 files changed, 43 insertions(+), 9 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
-index ffbd6974ec..9c24f4a6d7 100644
+index ffbd697..9c24f4a 100644
 --- a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 @@ -22,21 +22,24 @@ import android.view.View
@@ -59,7 +59,7 @@ index ffbd6974ec..9c24f4a6d7 100644
          }
          if (!active) return
 diff --git a/src/com/android/launcher3/dragndrop/DragLayer.java b/src/com/android/launcher3/dragndrop/DragLayer.java
-index 1e688c3d2e..7794f904d8 100644
+index 1e688c3..7794f90 100644
 --- a/src/com/android/launcher3/dragndrop/DragLayer.java
 +++ b/src/com/android/launcher3/dragndrop/DragLayer.java
 @@ -252,6 +252,10 @@ public class DragLayer extends BaseDragLayer<Launcher> implements LauncherOverla
@@ -74,7 +74,7 @@ index 1e688c3d2e..7794f904d8 100644
              // launcher sees it as usual, and when she takes it the views that saw its start get a cancel
              if (mBlueOSChibi != null && mBlueOSChibi.dispatch(ev)) return true;
 diff --git a/src/com/android/launcher3/touch/WorkspaceTouchListener.java b/src/com/android/launcher3/touch/WorkspaceTouchListener.java
-index 248338722a..b2a5e3d1bb 100644
+index 2483387..b2a5e3d 100644
 --- a/src/com/android/launcher3/touch/WorkspaceTouchListener.java
 +++ b/src/com/android/launcher3/touch/WorkspaceTouchListener.java
 @@ -94,8 +94,6 @@ public class WorkspaceTouchListener extends GestureDetector.SimpleOnGestureListe
@@ -87,7 +87,7 @@ index 248338722a..b2a5e3d1bb 100644
          if (mBoxSelectionHelper != null) {
              mBoxSelectionHelper.onTouchEvent(ev);
 diff --git a/src/com/android/launcher3/util/WallpaperOffsetInterpolator.java b/src/com/android/launcher3/util/WallpaperOffsetInterpolator.java
-index 22e434f6ba..e6aa88b16f 100644
+index 22e434f..e6aa88b 100644
 --- a/src/com/android/launcher3/util/WallpaperOffsetInterpolator.java
 +++ b/src/com/android/launcher3/util/WallpaperOffsetInterpolator.java
 @@ -46,6 +46,16 @@ public class WallpaperOffsetInterpolator {

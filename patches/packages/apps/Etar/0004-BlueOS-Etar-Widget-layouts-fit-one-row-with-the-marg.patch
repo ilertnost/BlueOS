@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 10:26:41 +0100
-Subject: [PATCH 4/9] BlueOS: Etar: Widget layouts fit one row with the margin
+Subject: [PATCH 04/10] BlueOS: Etar: Widget layouts fit one row with the
+ margin
 
 The date widget shows one event on one line in one row; the countdown's
 number follows the rows (32 / 44 / 56 sp) and its title is one line.
@@ -15,7 +16,7 @@ Change-Id: I4241b737cd3904cd515f28fc21791184b5e00191
  4 files changed, 33 insertions(+), 9 deletions(-)
 
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
-index 30d9d202..ba5c24f8 100644
+index 30d9d20..ba5c24f 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
 @@ -26,13 +26,17 @@ import android.content.Intent;
@@ -68,7 +69,7 @@ index 30d9d202..ba5c24f8 100644
  
      /** The picked date, or for a yearly one its next time from today (Feb 29 → Feb 28). */
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index bde6fc3a..520f4b4f 100644
+index bde6fc3..520f4b4 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -114,10 +114,11 @@ public class BlueOSDateWidgetProvider extends AppWidgetProvider {
@@ -110,7 +111,7 @@ index bde6fc3a..520f4b4f 100644
                  ? R.string.blueos_date_widget_no_events
                  : R.string.blueos_date_widget_no_access));
 diff --git a/app/src/main/res/layout/blueos_countdown_widget.xml b/app/src/main/res/layout/blueos_countdown_widget.xml
-index 3e6f40ae..04860a28 100644
+index 3e6f40a..04860a2 100644
 --- a/app/src/main/res/layout/blueos_countdown_widget.xml
 +++ b/app/src/main/res/layout/blueos_countdown_widget.xml
 @@ -37,7 +37,7 @@
@@ -123,7 +124,7 @@ index 3e6f40ae..04860a28 100644
                  android:textSize="13sp" />
  
 diff --git a/app/src/main/res/layout/blueos_date_widget.xml b/app/src/main/res/layout/blueos_date_widget.xml
-index bbbf4c33..589256e2 100644
+index bbbf4c3..589256e 100644
 --- a/app/src/main/res/layout/blueos_date_widget.xml
 +++ b/app/src/main/res/layout/blueos_date_widget.xml
 @@ -27,7 +27,7 @@

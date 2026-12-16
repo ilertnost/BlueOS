@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 05:45:27 +0100
-Subject: [PATCH 31/43] BlueOS: SystemUI: lock clock colours are drawn as
+Subject: [PATCH 31/45] BlueOS: SystemUI: lock clock colours are drawn as
  picked, on every clock form; digit size
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -23,7 +23,7 @@ Change-Id: I8aad51a2f8d7f07f1c24295e2be8ced954ad9012
  13 files changed, 91 insertions(+), 39 deletions(-)
 
 diff --git a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DefaultClockFaceLayout.kt b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DefaultClockFaceLayout.kt
-index 03ff0004240d..0ccb3a9cace9 100644
+index 03ff00042..0ccb3a9ca 100644
 --- a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DefaultClockFaceLayout.kt
 +++ b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DefaultClockFaceLayout.kt
 @@ -217,7 +217,10 @@ open class DefaultClockFaceLayout(val view: View) : ClockFaceLayout {
@@ -39,7 +39,7 @@ index 03ff0004240d..0ccb3a9cace9 100644
              connect(
                  ClockViewIds.LOCKSCREEN_CLOCK_VIEW_SMALL,
 diff --git a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
-index a4497b6c3c04..01c324b9af02 100644
+index a4497b6c3..01c324b9a 100644
 --- a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 +++ b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 @@ -374,6 +374,8 @@ abstract class DigitalClockTextView(private val clockCtx: ClockContext) :
@@ -77,7 +77,7 @@ index a4497b6c3c04..01c324b9af02 100644
              restoreToCount(layer)
          }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
-index 39e86d707623..fd113c60b678 100644
+index 39e86d707..fd113c60b 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 @@ -195,12 +195,15 @@ class FlexClockTextViewController(
@@ -115,7 +115,7 @@ index 39e86d707623..fd113c60b678 100644
              }
  
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
-index 683c72e65d5b..2c194a5cc7dc 100644
+index 683c72e65..2c194a5cc 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 @@ -194,7 +194,14 @@ constructor(
@@ -146,7 +146,7 @@ index 683c72e65d5b..2c194a5cc7dc 100644
  
              override fun onTargetRegionChanged(targetRegion: VRect) {}
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
-index 5729caae14dc..2535f1a91466 100644
+index 5729caae1..2535f1a91 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 @@ -351,12 +351,12 @@ internal fun View.liveHalo() {
@@ -168,7 +168,7 @@ index 5729caae14dc..2535f1a91466 100644
      else -> context.getColor(android.R.color.system_accent1_700)
  }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
-index 94753904a339..40e75bb3c9f2 100644
+index 94753904a..40e75bb3c 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 @@ -66,6 +66,9 @@ class FlexClockTextView(clockCtx: FlexClockContext, private val isLargeClock: Bo
@@ -191,7 +191,7 @@ index 94753904a339..40e75bb3c9f2 100644
              haloPaint, haloOval, withVisibility(color, visibility))
      }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
-index ccdf944a07c0..c7a939cdbfb0 100644
+index ccdf944a0..c7a939cdb 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 @@ -140,6 +140,15 @@ class FlexClockViewGroup(clockCtx: FlexClockContext) :
@@ -246,7 +246,7 @@ index ccdf944a07c0..c7a939cdbfb0 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
-index 6abcae9a8aba..4d49bf2fa865 100644
+index 6abcae9a8..4d49bf2fa 100644
 --- a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 +++ b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 @@ -515,15 +515,14 @@ constructor(
@@ -270,7 +270,7 @@ index 6abcae9a8aba..4d49bf2fa865 100644
          batteryController.addCallback(batteryCallback)
          keyguardUpdateMonitor.registerCallback(keyguardUpdateMonitorCallback)
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
-index 64cedfb8ab97..936349e8933a 100644
+index 64cedfb8a..936349e89 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 @@ -122,8 +122,6 @@ public class KeyguardSliceViewController extends ViewController<KeyguardSliceVie
@@ -300,7 +300,7 @@ index 64cedfb8ab97..936349e8933a 100644
                  TAG + "@" + Integer.toHexString(
                          KeyguardSliceViewController.this.hashCode()));
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
-index 98bd08fb5fb8..f8dfb3898256 100644
+index 98bd08fb5..f8dfb3898 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 @@ -158,13 +158,15 @@ class BlueOSLockProtection(context: Context) : View(context), WallpaperManager.L
@@ -323,7 +323,7 @@ index 98bd08fb5fb8..f8dfb3898256 100644
          fun k(a: Float) = ColorUtils.setAlphaComponent(tint, (a * 255).toInt().coerceIn(0, 255))
          paint.shader = if (dimming.all { it < .005f }) null else LinearGradient(0f, 0f, 0f, height.coerceAtLeast(1).toFloat(),
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/binder/KeyguardClockViewBinder.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/binder/KeyguardClockViewBinder.kt
-index 0148ecb3b73d..d73ca7d21cc9 100644
+index 0148ecb3b..d73ca7d21 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/binder/KeyguardClockViewBinder.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/binder/KeyguardClockViewBinder.kt
 @@ -43,6 +43,7 @@ import com.android.systemui.plugins.keyguard.ui.clocks.AodClockBurnInModel
@@ -351,7 +351,7 @@ index 0148ecb3b73d..d73ca7d21cc9 100644
                          viewModel.shouldDateWeatherBeBelowSmallClock.collect {
                              blueprintInteractor.refreshBlueprint(
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/sections/ClockSection.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/sections/ClockSection.kt
-index e40bd7a49dc1..4ee0d1044c22 100644
+index e40bd7a49..4ee0d1044 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/sections/ClockSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/sections/ClockSection.kt
 @@ -224,7 +224,8 @@ constructor(
@@ -375,7 +375,7 @@ index e40bd7a49dc1..4ee0d1044c22 100644
                  context.resources.getDimensionPixelSize(
                      R.dimen.keyguard_status_view_bottom_margin
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/viewmodel/KeyguardPreviewSmartspaceViewModel.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/viewmodel/KeyguardPreviewSmartspaceViewModel.kt
-index 4d94b218cc90..7ea91afd785a 100644
+index 4d94b218c..7ea91afd7 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/viewmodel/KeyguardPreviewSmartspaceViewModel.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/viewmodel/KeyguardPreviewSmartspaceViewModel.kt
 @@ -88,7 +88,8 @@ constructor(

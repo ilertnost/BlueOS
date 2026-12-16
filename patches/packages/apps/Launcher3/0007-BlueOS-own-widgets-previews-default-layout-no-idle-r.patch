@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 11:33:45 +0100
-Subject: [PATCH 07/25] BlueOS: own widgets' previews, default layout, no idle
+Subject: [PATCH 07/28] BlueOS: own widgets' previews, default layout, no idle
  redraws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,7 +34,7 @@ Change-Id: I405d85eabdfed9521487e4461950ecf98a8c1c24
  12 files changed, 496 insertions(+), 81 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 1d527d1a20..2351266414 100644
+index 1d527d1..2351266 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -52,6 +52,14 @@
@@ -53,7 +53,7 @@ index 1d527d1a20..2351266414 100644
          <item>Доброе утро, Сэнсэй|система в норме</item>
          <item>Подключение подтверждено|готова к работе</item>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index da9d1d345d..a3cff9505b 100644
+index da9d1d3..a3cff95 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -55,6 +55,14 @@
@@ -72,7 +72,7 @@ index da9d1d345d..a3cff9505b 100644
          <item>Good morning, Sensei|all systems normal</item>
          <item>Connection confirmed|ready to work</item>
 diff --git a/res/xml/default_workspace_4x5.xml b/res/xml/default_workspace_4x5.xml
-index 26d9ccb636..b272e8de54 100644
+index 26d9ccb..b272e8d 100644
 --- a/res/xml/default_workspace_4x5.xml
 +++ b/res/xml/default_workspace_4x5.xml
 @@ -14,9 +14,9 @@
@@ -218,7 +218,7 @@ index 26d9ccb636..b272e8de54 100644
          launcher:packageName="com.android.vending"
          launcher:className="com.android.vending.AssetBrowserActivity"
 diff --git a/src/com/android/launcher3/AutoInstallsLayout.java b/src/com/android/launcher3/AutoInstallsLayout.java
-index 5dc29b1799..3fe32678dd 100644
+index 5dc29b1..3fe3267 100644
 --- a/src/com/android/launcher3/AutoInstallsLayout.java
 +++ b/src/com/android/launcher3/AutoInstallsLayout.java
 @@ -502,6 +502,21 @@ public class AutoInstallsLayout {
@@ -244,7 +244,7 @@ index 5dc29b1799..3fe32678dd 100644
              mValues.put(Favorites.SPANY, element.get(ATTR_SPAN_Y));
              mValues.put(Favorites.ITEM_TYPE, Favorites.ITEM_TYPE_APPWIDGET);
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index b6f6be2208..19592967d0 100644
+index b6f6be2..1959296 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -32,6 +32,7 @@ import org.blueos.arona.AronaReplies
@@ -383,7 +383,7 @@ index b6f6be2208..19592967d0 100644
      }
  
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index a3df0cfd1a..1e4ca7dfc4 100644
+index a3df0cf..1e4ca7d 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -18,6 +18,7 @@ import com.android.launcher3.widget.LauncherAppWidgetHostView
@@ -503,7 +503,7 @@ index a3df0cfd1a..1e4ca7dfc4 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
-index 86e3f75ad5..210a350f72 100644
+index 86e3f75..210a350 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -32,14 +32,46 @@ import android.widget.FrameLayout
@@ -964,7 +964,7 @@ index 86e3f75ad5..210a350f72 100644
              paint.maskFilter = null
              canvas.restore()
 diff --git a/src/com/android/launcher3/model/WidgetsModel.java b/src/com/android/launcher3/model/WidgetsModel.java
-index 84900e8127..53f4e0d8d0 100644
+index 84900e8..53f4e0d 100644
 --- a/src/com/android/launcher3/model/WidgetsModel.java
 +++ b/src/com/android/launcher3/model/WidgetsModel.java
 @@ -268,6 +268,12 @@ public class WidgetsModel {
@@ -981,7 +981,7 @@ index 84900e8127..53f4e0d8d0 100644
      }
  
 diff --git a/src/com/android/launcher3/widget/DatabaseWidgetPreviewLoader.java b/src/com/android/launcher3/widget/DatabaseWidgetPreviewLoader.java
-index 393d25a3c1..26534e2562 100644
+index 393d25a..26534e2 100644
 --- a/src/com/android/launcher3/widget/DatabaseWidgetPreviewLoader.java
 +++ b/src/com/android/launcher3/widget/DatabaseWidgetPreviewLoader.java
 @@ -125,6 +125,20 @@ public class DatabaseWidgetPreviewLoader {
@@ -1006,7 +1006,7 @@ index 393d25a3c1..26534e2562 100644
                  && ((widgetInfo.generatedPreviewCategories & WIDGET_CATEGORY_HOME_SCREEN) != 0)) {
              result.remoteViews = new WidgetManagerHelper(mContext)
 diff --git a/src/com/android/launcher3/widget/custom/CustomWidget.kt b/src/com/android/launcher3/widget/custom/CustomWidget.kt
-index ebb3cffb32..d2a6ab5a99 100644
+index ebb3cff..d2a6ab5 100644
 --- a/src/com/android/launcher3/widget/custom/CustomWidget.kt
 +++ b/src/com/android/launcher3/widget/custom/CustomWidget.kt
 @@ -30,4 +30,10 @@ interface CustomWidget {
@@ -1021,7 +1021,7 @@ index ebb3cffb32..d2a6ab5a99 100644
 +    fun preview(context: Context, width: Int, height: Int): android.graphics.Bitmap? = null
  }
 diff --git a/src/com/android/launcher3/widget/custom/CustomWidgetManager.java b/src/com/android/launcher3/widget/custom/CustomWidgetManager.java
-index 3fe4f8dc8c..65e0b981e6 100644
+index 3fe4f8d..65e0b98 100644
 --- a/src/com/android/launcher3/widget/custom/CustomWidgetManager.java
 +++ b/src/com/android/launcher3/widget/custom/CustomWidgetManager.java
 @@ -138,6 +138,13 @@ public class CustomWidgetManager implements PluginListener<CustomWidgetPlugin> {
@@ -1039,7 +1039,7 @@ index 3fe4f8dc8c..65e0b981e6 100644
       * Returns the stream of custom widgets.
       */
 diff --git a/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt b/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt
-index f7e60d3703..ac7fac3e69 100644
+index f7e60d3..ac7fac3 100644
 --- a/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt
 +++ b/src/com/android/launcher3/widgetpicker/repository/WidgetAppIconsRepositoryImpl.kt
 @@ -42,11 +42,17 @@ class WidgetAppIconsRepositoryImpl @Inject constructor(private val iconCache: Ic

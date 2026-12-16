@@ -98098,7 +98098,7 @@ z9D_w8&>#R%A^?L4)mKvs4-Z#GBH*g<0MTfWEr6l3i-Gb*1pNiNOH=}a@bkt7VI+3A
 j!BIgdELtKg)EkbFP?6Y?0ODv_43Gej>>%Z5FU9@`_gL(V
 
 diff --git a/overlay/common/frameworks/base/core/res/res/values/config.xml b/overlay/common/frameworks/base/core/res/res/values/config.xml
-index b34eb8fd..c4bd1cc5 100644
+index b34eb8f..c4bd1cc 100644
 --- a/overlay/common/frameworks/base/core/res/res/values/config.xml
 +++ b/overlay/common/frameworks/base/core/res/res/values/config.xml
 @@ -179,13 +179,6 @@

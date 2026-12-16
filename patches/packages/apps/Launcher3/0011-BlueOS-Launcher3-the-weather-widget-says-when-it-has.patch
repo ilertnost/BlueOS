@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 22:56:28 +0100
-Subject: [PATCH 11/25] BlueOS: Launcher3: the weather widget says when it has
+Subject: [PATCH 11/28] BlueOS: Launcher3: the weather widget says when it has
  no data
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -13,7 +13,7 @@ Change-Id: Ic6609888aa4e66bb825071947ec941b2a81769c1
  3 files changed, 33 insertions(+), 5 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 2351266414..962ccb31dd 100644
+index 2351266..962ccb3 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -10,7 +10,8 @@
@@ -27,7 +27,7 @@ index 2351266414..962ccb31dd 100644
      <string name="blueos_weather_cloudy">Облачно</string>
      <string name="blueos_weather_rain">Дождь</string>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index a3cff9505b..1ae90bf582 100644
+index a3cff95..1ae90bf 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -11,7 +11,8 @@
@@ -41,7 +41,7 @@ index a3cff9505b..1ae90bf582 100644
      <string name="blueos_weather_cloudy">Cloudy</string>
      <string name="blueos_weather_rain">Rain</string>
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index 1e4ca7dfc4..c35dd187d7 100644
+index 1e4ca7d..c35dd18 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -116,6 +116,11 @@ class BlueOSWeatherWidgetView(context: Context) : LauncherAppWidgetHostView(cont

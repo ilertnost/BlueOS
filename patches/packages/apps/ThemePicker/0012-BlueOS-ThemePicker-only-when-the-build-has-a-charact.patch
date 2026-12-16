@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 11:59:16 +0100
-Subject: [PATCH 12/24] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=9F?=
+Subject: [PATCH 12/26] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=9F?=
  =?UTF-8?q?=D0=B5=D1=80=D1=81=D0=BE=D0=BD=D0=B0=D0=B6=C2=BB=20only=20when?=
  =?UTF-8?q?=20the=20build=20has=20a=20character?=
 MIME-Version: 1.0
@@ -15,7 +15,7 @@ Change-Id: Ic217484c0f3165a1ed69399354bfae74e0c2d3d1
  1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index b5d72a3d..7b91fd2b 100644
+index b5d72a3..7b91fd2 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -123,8 +123,10 @@ constructor(

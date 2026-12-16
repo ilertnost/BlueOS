@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: BlueOS <blueos@localhost>
 Date: Sat, 24 Oct 2026 03:52:56 +0200
-Subject: [PATCH 01/43] BlueOS: bootanimation: Follow the system theme or a
+Subject: [PATCH 01/45] BlueOS: bootanimation: Follow the system theme or a
  user choice
 
 Plays bootanimation-dark.zip when persist.sys.blueos.bootanim is dark, or auto and the system theme (persist.sys.theme) is dark.
@@ -12,10 +12,10 @@ Change-Id: I94784744b6fbf76a481f93543ef2db25049777db
  1 file changed, 35 insertions(+), 3 deletions(-)
 
 diff --git a/cmds/bootanimation/BootAnimation.cpp b/cmds/bootanimation/BootAnimation.cpp
-index eb55bbdf09ed..d79462dabedb 100644
+index 31b87d852..b70afbac5 100644
 --- a/cmds/bootanimation/BootAnimation.cpp
 +++ b/cmds/bootanimation/BootAnimation.cpp
-@@ -666,12 +666,44 @@ bool BootAnimation::findBootAnimationFileInternal(const std::vector<std::string>
+@@ -692,12 +692,44 @@ bool BootAnimation::findBootAnimationFileInternal(const std::vector<std::string>
      return false;
  }
  

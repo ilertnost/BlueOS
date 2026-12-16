@@ -18,12 +18,12 @@
 
 | Устройство | Релиз | Инструкция |
 | --- | --- | --- |
-| **Google Pixel 6a** (`bluejay`) | [BlueOS 1.0.1](https://github.com/m89wppy/BlueOS/releases/tag/v1.0.1-bluejay) | [Установка](docs/install/INSTALL.ru.md) |
+| **Google Pixel 6a** (`bluejay`) | [BlueOS 1.1](https://github.com/m89wppy/BlueOS/releases/tag/v1.1-bluejay) | [Установка](docs/install/INSTALL.ru.md) |
 | **Google Pixel 6** (`oriole`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-oriole) | [Установка](docs/install/INSTALL-Pixel6.ru.md) |
 | **Samsung Galaxy S20 FE Snapdragon** (`r8q`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-r8q) | [Установка](docs/install/INSTALL-S20FE.ru.md) |
 | **Xiaomi Redmi Note 8 / 8T** (`ginkgo`, `willow`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-ginkgo) | [Установка](docs/install/INSTALL-RedmiNote8.ru.md) |
 | **Xiaomi 12 Pro** (`zeus`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-zeus) | [Установка](docs/install/INSTALL-Xiaomi12Pro.ru.md) |
-| **TrebleDroid GSI** (`arm64_bvN4`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-gsi-treble) | [Инструкция по DSU](docs/install/GSI.ru.md) |
+| **TrebleDroid GSI** (`arm64_bvN4`) | [BlueOS 1.1](https://github.com/m89wppy/BlueOS/releases/tag/v1.1-gsi-treble) | [Инструкция по DSU](docs/install/GSI.ru.md) |
 | **POCO X3 Pro** (`vayu`, `bhima`) | [BlueOS 0.9.0](https://github.com/m89wppy/BlueOS/releases/tag/v0.9.0-vayu) | [Установка](docs/install/INSTALL-POCOX3Pro.ru.md) |
 | **Xiaomi Mi 9 Transparent Edition** (`cepheus`) | [BlueOS 0.9.0](https://github.com/m89wppy/BlueOS/releases/tag/v0.9.0-cepheus) | [Установка](docs/install/INSTALL-Mi9.ru.md) |
 | **OnePlus 9 Pro** (`lemonadep`) | [BlueOS 0.9.0](https://github.com/m89wppy/BlueOS/releases/tag/v0.9.0-lemonadep) | [Установка](docs/install/INSTALL-OnePlus9Pro.ru.md) |
@@ -31,7 +31,18 @@
 
 Перед прошивкой сделайте резервную копию — разблокировка загрузчика и форматирование стирают все данные. Совместимость GSI зависит от устройства.
 
-## Что нового в 1.0.1
+## Что нового в 1.1
+
+В BlueOS 1.1 появились **Блю-тян** (собственный оригинальный маскот BlueOS с озвучкой на 7 языках и полноценным голосовым ассистентом), часы **Fastfetch 2.0** и новые стили экрана блокировки, обновлённый **Динамический остров 1.1**, собственные анимации приложений в стиле **iOS и One UI**, полноценный **HSV-выбор цвета** и обновлённый менеджер **«Файлы персонажа»** с поиском, категориями и сортировкой.
+
+- **Блю-тян (оригинальный маскот BlueOS):** встроенная Spine-модель и озвучка на 7 языках (`ru`, `en`, `es`, `zh`, `ja`, `ko`, `hi`), отдельный виджет, полноценная поддержка голосового ассистента (ключевые фразы, отдельный голос/промпт, живой липсинк) и умная вёрстка текста виджета.
+- **Fastfetch 2.0 и новые часы:** единые часы Fastfetch (11 макетов, 10 тем, 9 рамок, 9 стилей цифр, фирменные векторные/ASCII/пиксельные логотипы BlueOS и ASCII-арт Ароны, Планы и Блю-тян с настройкой оформления), а также часы **Schale HUD**, **7×9 Dot Matrix** и исправленный предпросмотр.
+- **Динамический остров 1.1:** переработанные карточки таймера, секундомера, звонка и записи экрана в едином стиле с музыкой, плавное переключение источников, закрытие приложений прямо в остров с пружинным отскоком, 32-полосные эквалайзеры уровня виджетов, бесшовная бегущая строка и стабильные уведомления таймера/секундомера в Часах.
+- **Собственные анимации приложений (iOS и One UI):** написанные с нуля имитации One UI и пружинные анимации iOS с бесшовным 2-слойным размытием, наследованием скорости свайпа и плавным скруглением (чистый Android по-прежнему доступен как вариант, стороннего кода анимаций из других ROM нет).
+- **Настройка и исправления:** полноценный 2D HSV-выбор цвета с живым сравнением «было/стало», мгновенное обновление папок при смене светлой/тёмной темы и палитры, поиск/7 категорий/6 сортировок в «Файлах персонажа» и исправленный рывок анимации при открытии «Обои и стиль».
+
+<details>
+<summary>Что нового в 1.0.1</summary>
 
 В BlueOS 1.0.1 крупно обновился ассистент, появились 5 новых языков, свой ник вместо «Сэнсэй», раздельные виджеты Ароны и Планы, ускорился динамический цвет острова и исправлены локальные обновления и баги 1.0.
 
@@ -41,6 +52,8 @@
 - **Отдельные виджеты Ароны и Планы:** теперь их можно разместить на рабочем столе одновременно, а у общего виджета «Персонаж» появились индивидуальные настройки Material 3 Expressive.
 - **Быстрый цвет динамического острова и порядок в настройках:** динамический режим быстрее подстраивается под экран, настройки BlueOS разделены на 4 логичные категории с прямым входом в голосового ассистента.
 - **Исправления:** починены локальное обновление и загрузки OTA в «Обновлении системы» (`init.lineage-updater.rc`) и убран фоновый SELinux-спам в `Updater`; исправлены чёрное превью обоев при первой установке, артефакты эквалайзера на обоях после альбомного режима и зависание эквалайзера после остановки звука.
+
+</details>
 
 <details>
 <summary>Полный обзор возможностей 1.0</summary>
@@ -102,7 +115,7 @@ BlueOS — неофициальный фанатский проект, не св
 
 - [Сборка из исходников](docs/BUILDING.ru.md) и [портирование на другие устройства](docs/PORTING.ru.md)
 - [Инструкция для ИИ-агентов](AGENTS.md)
-- [Исходники релиза 1.0.1](https://github.com/m89wppy/BlueOS/tree/v1.0.1-bluejay) · [Благодарности](docs/THANKS.ru.md)
+- [Исходники релиза 1.1](https://github.com/m89wppy/BlueOS/tree/v1.1-bluejay) · [Благодарности](docs/THANKS.ru.md)
 
 **Структура репозитория**
 - `config/blueos.mk` — подключение BlueOS к сборке LineageOS (одна строка в `vendor/extra/product.mk`).

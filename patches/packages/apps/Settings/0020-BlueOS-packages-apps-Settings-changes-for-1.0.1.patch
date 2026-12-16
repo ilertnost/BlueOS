@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 23:18:40 +0700
-Subject: [PATCH] BlueOS: packages/apps/Settings changes for 1.0.1
+Subject: [PATCH 20/21] BlueOS: packages/apps/Settings changes for 1.0.1
 
 Change-Id: Ia156cd284ef5c4b5069330ed10924108ad77bd0b
 ---
@@ -28,7 +28,7 @@ Change-Id: Ia156cd284ef5c4b5069330ed10924108ad77bd0b
 
 diff --git a/res/values-es/blueos_strings.xml b/res/values-es/blueos_strings.xml
 new file mode 100644
-index 00000000000..066a8d2420f
+index 0000000..066a8d2
 --- /dev/null
 +++ b/res/values-es/blueos_strings.xml
 @@ -0,0 +1,224 @@
@@ -258,7 +258,7 @@ index 00000000000..066a8d2420f
 +</resources>
 diff --git a/res/values-hi/blueos_strings.xml b/res/values-hi/blueos_strings.xml
 new file mode 100644
-index 00000000000..9e5965a395c
+index 0000000..9e5965a
 --- /dev/null
 +++ b/res/values-hi/blueos_strings.xml
 @@ -0,0 +1,224 @@
@@ -488,7 +488,7 @@ index 00000000000..9e5965a395c
 +</resources>
 diff --git a/res/values-ja/blueos_strings.xml b/res/values-ja/blueos_strings.xml
 new file mode 100644
-index 00000000000..2aeeaf7bdf3
+index 0000000..2aeeaf7
 --- /dev/null
 +++ b/res/values-ja/blueos_strings.xml
 @@ -0,0 +1,224 @@
@@ -718,7 +718,7 @@ index 00000000000..2aeeaf7bdf3
 +</resources>
 diff --git a/res/values-ko/blueos_strings.xml b/res/values-ko/blueos_strings.xml
 new file mode 100644
-index 00000000000..4f7d5703786
+index 0000000..4f7d570
 --- /dev/null
 +++ b/res/values-ko/blueos_strings.xml
 @@ -0,0 +1,224 @@
@@ -947,7 +947,7 @@ index 00000000000..4f7d5703786
 +    <string name="blueos_assets_speech">음성 모델: <xliff:g id="count" example="2">%d</xliff:g></string>
 +</resources>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 5dd2cf751e1..c353e356d2c 100644
+index 5dd2cf7..c353e35 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -158,26 +158,36 @@
@@ -1020,7 +1020,7 @@ index 5dd2cf751e1..c353e356d2c 100644
  </resources>
 diff --git a/res/values-zh-rCN/blueos_strings.xml b/res/values-zh-rCN/blueos_strings.xml
 new file mode 100644
-index 00000000000..172707fa0bd
+index 0000000..172707f
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_strings.xml
 @@ -0,0 +1,224 @@
@@ -1249,7 +1249,7 @@ index 00000000000..172707fa0bd
 +    <string name="blueos_assets_speech">语音模型：<xliff:g id="count" example="2">%d</xliff:g></string>
 +</resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 723b3797fbc..434490b857b 100644
+index 723b379..434490b 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -166,26 +166,36 @@
@@ -1319,7 +1319,7 @@ index 723b3797fbc..434490b857b 100644
 +    <string name="blueos_assets_speech">Speech models: <xliff:g id="count" example="2">%d</xliff:g></string>
  </resources>
 diff --git a/res/xml/blueos_dashboard_fragment.xml b/res/xml/blueos_dashboard_fragment.xml
-index 9c71da11e67..7e6ac0d2afb 100644
+index 9c71da1..7e6ac0d 100644
 --- a/res/xml/blueos_dashboard_fragment.xml
 +++ b/res/xml/blueos_dashboard_fragment.xml
 @@ -1,5 +1,5 @@
@@ -1470,7 +1470,7 @@ index 9c71da11e67..7e6ac0d2afb 100644
          <Preference
              android:key="blueos_hub_assets"
 diff --git a/res/xml/display_settings.xml b/res/xml/display_settings.xml
-index fc419a2a251..140bda5452c 100644
+index fc419a2..140bda5 100644
 --- a/res/xml/display_settings.xml
 +++ b/res/xml/display_settings.xml
 @@ -110,16 +110,6 @@
@@ -1525,7 +1525,7 @@ index fc419a2a251..140bda5452c 100644
          </Preference>
      </PreferenceCategory>
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index d6ee323bcb2..53bca23cbd5 100644
+index d6ee323..53bca23 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -388,6 +388,8 @@ class BlueOSAssetsActivity : Activity() {
@@ -1642,7 +1642,7 @@ index d6ee323bcb2..53bca23cbd5 100644
          private val WALLPAPER_EXT = setOf("jpg", "jpeg", "png", "webp")
          private val WALLPAPER_DIRS = listOf("обои", "wallpaper")
 diff --git a/src/com/android/settings/blueos/BlueOSThanksActivity.kt b/src/com/android/settings/blueos/BlueOSThanksActivity.kt
-index 49f63c3a7d2..e387dbe6f70 100755
+index 49f63c3..e387dbe 100755
 --- a/src/com/android/settings/blueos/BlueOSThanksActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSThanksActivity.kt
 @@ -1,15 +1,16 @@
@@ -1891,7 +1891,7 @@ index 49f63c3a7d2..e387dbe6f70 100755
  }
  
 diff --git a/src/com/android/settings/core/gateway/SettingsGateway.java b/src/com/android/settings/core/gateway/SettingsGateway.java
-index 34fc17bfbbc..b7549c08141 100644
+index 34fc17b..b7549c0 100644
 --- a/src/com/android/settings/core/gateway/SettingsGateway.java
 +++ b/src/com/android/settings/core/gateway/SettingsGateway.java
 @@ -192,8 +192,13 @@ import com.android.settings.regionalpreferences.NumberingSystemLocaleListFragmen
@@ -1922,7 +1922,7 @@ index 34fc17bfbbc..b7549c08141 100644
  
      public static final String[] SETTINGS_FOR_RESTRICTED = {
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java b/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java
-index 61fac91bc5e..ea16c2f1b44 100644
+index 61fac91..ea16c2f 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java
 @@ -68,15 +68,24 @@ public class BlueOSEasterEggActivity extends Activity {
@@ -1953,7 +1953,7 @@ index 61fac91bc5e..ea16c2f1b44 100644
          title.setTextColor(getColor(android.R.color.system_neutral1_50));
          title.setGravity(Gravity.CENTER);
 diff --git a/src/com/android/settings/safetycenter/ui/DeviceUnlockSubpageFragment.kt b/src/com/android/settings/safetycenter/ui/DeviceUnlockSubpageFragment.kt
-index ead157e5a9d..9bc0f937a01 100644
+index ead157e..9bc0f93 100644
 --- a/src/com/android/settings/safetycenter/ui/DeviceUnlockSubpageFragment.kt
 +++ b/src/com/android/settings/safetycenter/ui/DeviceUnlockSubpageFragment.kt
 @@ -18,6 +18,7 @@ package com.android.settings.safetycenter.ui

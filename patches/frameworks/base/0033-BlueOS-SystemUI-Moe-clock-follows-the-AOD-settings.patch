@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 10 Nov 2026 14:21:18 +0700
-Subject: [PATCH 33/43] BlueOS: SystemUI: Moe clock follows the AOD settings
+Subject: [PATCH 33/45] BlueOS: SystemUI: Moe clock follows the AOD settings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,7 +15,7 @@ Change-Id: Ib1b4919115380932a1ec7d972042616a18b0f2b1
  1 file changed, 18 insertions(+), 7 deletions(-)
 
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt
-index 1b51a7d70bcb..4bdd35792480 100644
+index 1b51a7d70..4bdd35792 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt
 @@ -58,18 +58,29 @@ constructor(

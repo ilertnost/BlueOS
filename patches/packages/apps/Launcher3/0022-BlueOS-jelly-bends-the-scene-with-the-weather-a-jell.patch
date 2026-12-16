@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 13 Nov 2026 12:22:18 +0700
-Subject: [PATCH 22/25] BlueOS: jelly bends the scene with the weather; a jelly
+Subject: [PATCH 22/28] BlueOS: jelly bends the scene with the weather; a jelly
  drag owns the gesture
 
 The moving jelly was drawn from the plain picture over the weather: the haze vanished in its areas while they moved
@@ -17,7 +17,7 @@ Change-Id: Ie4b0c0ec188dfec06d47de6f9b0f9ed10b1724fa
  2 files changed, 47 insertions(+), 2 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
-index 9c24f4a6d7..d7734f8c50 100644
+index 9c24f4a..d7734f8 100644
 --- a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 @@ -17,6 +17,8 @@
@@ -95,7 +95,7 @@ index 9c24f4a6d7..d7734f8c50 100644
 +    }
  }
 diff --git a/src/com/android/launcher3/dragndrop/DragLayer.java b/src/com/android/launcher3/dragndrop/DragLayer.java
-index 7794f904d8..dd5ea8354a 100644
+index 7794f90..dd5ea83 100644
 --- a/src/com/android/launcher3/dragndrop/DragLayer.java
 +++ b/src/com/android/launcher3/dragndrop/DragLayer.java
 @@ -259,6 +259,15 @@ public class DragLayer extends BaseDragLayer<Launcher> implements LauncherOverla

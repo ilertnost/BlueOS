@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "character": "Blue-chan",
+  "voice": "B",
+  "model": "eleven_v4",
+  "locales": [
+    "ru",
+    "en",
+    "es",
+    "zh",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "line_count": 105,
+  "lines": [
+    {
+      "locale": "ru",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "Ой. Я задумалась.",
+      "audio": "ru/tap_01.ogg",
+      "duration_ms": 2320,
+      "sha256": "03e956cc51694aa7de8677083c64bd370bac07611a510bc8f05f1bd86312236e"
+    },
+    {
+      "locale": "ru",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "Угу. Заметила.",
+      "audio": "ru/tap_02.ogg",
+      "duration_ms": 2000,
+      "sha256": "ffc333eddc650b23f734474f589100e6458153f0617f0c49e1b0be8ec887fb62"
+    },
+    {
+      "locale": "ru",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "Почти не вздрогнула.",
+      "audio": "ru/tap_03.ogg",
+      "duration_ms": 1840,
+      "sha256": "b1ae3c2b63c71235239cf05badb01c99ff5c324435d1d6df92117083fd30f389"
+    },
+    {
+      "locale": "ru",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "А я чуть не задремала.",
+      "audio": "ru/tap_04.ogg",
+      "duration_ms": 2000,
+      "sha256": "7fbe78004f757fc95d573f3b3698e4568315a52181d95b47bbe0c755a146a4e7"
+    },
+    {
+      "locale": "ru",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "Спокойно. Это я себе.",
+      "audio": "ru/tap_05.ogg",
+      "duration_ms": 2480,
+      "sha256": "46b3b46470c6dcd5fc4fe0ca161d47a8bb89fd4cc5b25ecc87d1f62e4b51736e"
+    },
+    {
+      "locale": "ru",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "Не спеши. Я подожду.",
+      "audio": "ru/tap_06.ogg",
+      "duration_ms": 2320,
+      "sha256": "15715766a6b0515f7ac89e36d8bc87d11f0c1e78d8522921f5d96fd0456be532"
+    },
+    {
+      "locale": "ru",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "Ой, щекотно!",
+      "audio": "ru/pat_01.ogg",
+      "duration_ms": 1920,
+      "sha256": "870c631fe14ba1bd3e6d76cf2091d33a848dc118eaf0bd8cd8fe0c6029f7ab1b"
+    },
+    {
+      "locale": "ru",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "Ты так аккуратно.",
+      "audio": "ru/pat_02.ogg",
+      "duration_ms": 1760,
+      "sha256": "711d64a2a33b3a410514796ba67242d017b5fcf22cba69a6a540e1e43b3da1ac"
+    },
+    {
+      "locale": "ru",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "А… приятно.",
+      "audio": "ru/pat_03.ogg",
+      "duration_ms": 2080,
+      "sha256": "53f1245ccc809775c158c30a44605b4e339b75f8a3455254817aaa36b1996c81"
+    },
+    {
+      "locale": "ru",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "Смотри, у меня теперь чёлка торчком!",
+      "audio": "ru/pat_04.ogg",
+      "duration_ms": 3360,
+      "sha256": "e7a7889ffc55cd41b6eaa9b084fd3efb1f807bb4779a277dc62213254f08fa8b"
+    },
+    {
+      "locale": "ru",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "Ещё разок? Я никому не скажу.",
+      "audio": "ru/pat_05.ogg",
+      "duration_ms": 2880,
+      "sha256": "d929735e70e31a7be0334c50bb07148c2ef4d9376ea020b8fef67feaff854720"
+    },
+    {
+      "locale": "ru",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "Эй, полегче.",
+      "audio": "ru/shake_01.ogg",
+      "duration_ms": 1760,
+      "sha256": "a8cb530b55f284275b8e59b6e5a8a0e68d15b4d517194e2ae461d609e7bc7967"
+    },
+    {
+      "locale": "ru",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "Уф. Ну и тряхнуло.",
+      "audio": "ru/shake_02.ogg",
+      "duration_ms": 2480,
+      "sha256": "7970dab889e880e60722fb2211d9bab806bf506f035541a384f035f00acf1a42"
+    },
+    {
+      "locale": "ru",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "Ух! Ты в порядке?",
+      "audio": "ru/fall_01.ogg",
+      "duration_ms": 1760,
+      "sha256": "56dcff31c69670b0f1e3de62eace31554302519f28f23666ecb2d02634fea1fe"
+    },
+    {
+      "locale": "ru",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "Вот это посадка…",
+      "audio": "ru/fall_02.ogg",
+      "duration_ms": 2000,
+      "sha256": "400cfc1a734d060b7e0aba541eba5dd0ce6c957f285f077472b778fd0b9d5aa8"
+    },
+    {
+      "locale": "en",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "Oh. I was thinking.",
+      "audio": "en/tap_01.ogg",
+      "duration_ms": 2160,
+      "sha256": "3ab86d6792522b56a2bb04cd959cce8c3c7d26e1371191dba3717789d2378795"
+    },
+    {
+      "locale": "en",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "Mm-hm. I noticed.",
+      "audio": "en/tap_02.ogg",
+      "duration_ms": 2080,
+      "sha256": "848bef57e094e728531bf6c6dd18f67a90e2b4651f6625affb6a5ac5994753bd"
+    },
+    {
+      "locale": "en",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "I barely even flinched.",
+      "audio": "en/tap_03.ogg",
+      "duration_ms": 2000,
+      "sha256": "1da34328bdc7a24cdae7eb19c9f0eda5b5a3eb1e17ac8fbf5a94ebfde4d23bbe"
+    },
+    {
+      "locale": "en",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "I was about to doze off.",
+      "audio": "en/tap_04.ogg",
+      "duration_ms": 2080,
+      "sha256": "bd7b41af2575c50c8d3bd924a63105d0a5e4597cd74a98795d8508fbb4dfffb5"
+    },
+    {
+      "locale": "en",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "Easy. I was talking to myself.",
+      "audio": "en/tap_05.ogg",
+      "duration_ms": 3360,
+      "sha256": "a8bfe81757dd323d3edfbe335ac49420f09532ab8f4a96551d31df8e2975a89d"
+    },
+    {
+      "locale": "en",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "Take your time. I’ll wait.",
+      "audio": "en/tap_06.ogg",
+      "duration_ms": 2080,
+      "sha256": "4c94b92fbad12fb555a47cac9f7ec35d4b21d834612f13fba9932a978a67fccd"
+    },
+    {
+      "locale": "en",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "Ooh, that tickles!",
+      "audio": "en/pat_01.ogg",
+      "duration_ms": 2080,
+      "sha256": "c234a653c18c0ddb46085ac0265ae459f2c58a22fba23eb5c7f0e9ce63b57975"
+    },
+    {
+      "locale": "en",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "You’re so gentle.",
+      "audio": "en/pat_02.ogg",
+      "duration_ms": 1920,
+      "sha256": "c58167ac1de8151611369f0161f61eac49cc0ffa5ed1770db1c01e218d3fcd82"
+    },
+    {
+      "locale": "en",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "Oh… that feels nice.",
+      "audio": "en/pat_03.ogg",
+      "duration_ms": 2560,
+      "sha256": "87467ff5a2d945c8bc7e7d22f13991459e11f6b10ec3422226c50ae49374cb23"
+    },
+    {
+      "locale": "en",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "Look! My bangs are sticking up!",
+      "audio": "en/pat_04.ogg",
+      "duration_ms": 2720,
+      "sha256": "5954e0b2daab1f7ac09c3aa2cecb3cdbe660c8267693fcb1284f4e287da6cbe2"
+    },
+    {
+      "locale": "en",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "One more time? I won’t tell anyone.",
+      "audio": "en/pat_05.ogg",
+      "duration_ms": 2960,
+      "sha256": "598e83cd4b461b47a9ac4a80b348cb9169a8520f64e51a58813e86ac185ca856"
+    },
+    {
+      "locale": "en",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "Hey, easy.",
+      "audio": "en/shake_01.ogg",
+      "duration_ms": 1520,
+      "sha256": "29c70f81a7e06b733bd4743e881d10a41992c4738dd6ba2118d55d2ab16d76dc"
+    },
+    {
+      "locale": "en",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "Oof. That was a jolt.",
+      "audio": "en/shake_02.ogg",
+      "duration_ms": 2240,
+      "sha256": "42670c6c28ac6673f775383dd987be3f1823d8d578bfb275f1e0f45fbeb5c2a3"
+    },
+    {
+      "locale": "en",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "Whoa! Are you okay?",
+      "audio": "en/fall_01.ogg",
+      "duration_ms": 2080,
+      "sha256": "13ef8c4c54d2b2d9361943ec12cafefc9ffb2adeed38184c458d599d4c7a857e"
+    },
+    {
+      "locale": "en",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "Well… that was a landing.",
+      "audio": "en/fall_02.ogg",
+      "duration_ms": 2480,
+      "sha256": "e6a2b42ff3e02eda7e3b7baafc31ec59cb18283697c019bc1fca221e43de095c"
+    },
+    {
+      "locale": "es",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "Ah. Estaba pensando.",
+      "audio": "es/tap_01.ogg",
+      "duration_ms": 2400,
+      "sha256": "4d533ff7c4acc7e97475139d85f766bb7dda4d47340ca2c7a71cfd0349bda8fd"
+    },
+    {
+      "locale": "es",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "Sí. Me di cuenta.",
+      "audio": "es/tap_02.ogg",
+      "duration_ms": 2160,
+      "sha256": "a439c1d1b80f8536cb14185ad783f226fbc72a16094496fca9f4cb684f0cf215"
+    },
+    {
+      "locale": "es",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "Casi ni me asusté.",
+      "audio": "es/tap_03.ogg",
+      "duration_ms": 1760,
+      "sha256": "4ea02a185b0a35f4fb2a0fff2271a5b664ef3cf3028086777322b2979dd37a63"
+    },
+    {
+      "locale": "es",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "Estaba a punto de dormirme.",
+      "audio": "es/tap_04.ogg",
+      "duration_ms": 2240,
+      "sha256": "b54efae74d617a603c97e7c42f20dd45a449d6cd0e53c896fdea595edf55a660"
+    },
+    {
+      "locale": "es",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "Con calma. Eso iba por mí.",
+      "audio": "es/tap_05.ogg",
+      "duration_ms": 2560,
+      "sha256": "3db033345d2e1057438d98218eb82d635859d59f6450022315d881fd5866d2e8"
+    },
+    {
+      "locale": "es",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "Sin prisa. Yo espero.",
+      "audio": "es/tap_06.ogg",
+      "duration_ms": 2080,
+      "sha256": "922d07ea4a26c8f24fb242f31cae2606f898c4f172c0d273b81a4ca26c0414d9"
+    },
+    {
+      "locale": "es",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "¡Uy, qué cosquillas!",
+      "audio": "es/pat_01.ogg",
+      "duration_ms": 2080,
+      "sha256": "b62b99cdb896110c04da5f95fbe2a2d6f5c54f12aad0366ffe543e52bedc0077"
+    },
+    {
+      "locale": "es",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "Qué suave.",
+      "audio": "es/pat_02.ogg",
+      "duration_ms": 1368,
+      "sha256": "31c1c2d40da9aa01eedd53f575ea0a0d42c30aeb3b48ab048e8636e7e12e60a8"
+    },
+    {
+      "locale": "es",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "Ah… qué agradable.",
+      "audio": "es/pat_03.ogg",
+      "duration_ms": 2160,
+      "sha256": "f913cfeb50d18c5a58c3d4b883b4acdd1fe20c8d3b6fbb1926f706698f299dc7"
+    },
+    {
+      "locale": "es",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "¡Mira, tengo el flequillo de punta!",
+      "audio": "es/pat_04.ogg",
+      "duration_ms": 2720,
+      "sha256": "8884f7ac94e157cce72817ff03726f921bf66f575602167fe5514cb335457ee5"
+    },
+    {
+      "locale": "es",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "¿Otra vez? No se lo diré a nadie.",
+      "audio": "es/pat_05.ogg",
+      "duration_ms": 3120,
+      "sha256": "5a8f64d0e457d75c2286b1a754f1516df7447df924dd761014c8e3687d97a150"
+    },
+    {
+      "locale": "es",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "Ey, con calma.",
+      "audio": "es/shake_01.ogg",
+      "duration_ms": 1680,
+      "sha256": "fd44cbe70bef13a4725c6300cb24c90feaf2e507852dc90f352b69e93cf9c667"
+    },
+    {
+      "locale": "es",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "Uf. Vaya sacudida.",
+      "audio": "es/shake_02.ogg",
+      "duration_ms": 2240,
+      "sha256": "1fd63e16383aa74525288e89ecd378e3d22b634fc07565a34a21844afa5ac0c2"
+    },
+    {
+      "locale": "es",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "¡Uy! ¿Estás bien?",
+      "audio": "es/fall_01.ogg",
+      "duration_ms": 1600,
+      "sha256": "1c57052550433e2ea9135a4c7076e14472033f9581b8ad8523a68b041f40bb8a"
+    },
+    {
+      "locale": "es",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "Vaya aterrizaje…",
+      "audio": "es/fall_02.ogg",
+      "duration_ms": 2000,
+      "sha256": "da741c25039daffcd76e96691fbb4c4bf672e11c2155b868803e14e2142a4a8f"
+    },
+    {
+      "locale": "zh",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "啊，我刚在想事情。",
+      "audio": "zh/tap_01.ogg",
+      "duration_ms": 2320,
+      "sha256": "0ab40d8d700041190baa3ee0c6b4336e6044628518a3788480b563875bd9a6fc"
+    },
+    {
+      "locale": "zh",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "嗯，注意到了。",
+      "audio": "zh/tap_02.ogg",
+      "duration_ms": 1840,
+      "sha256": "a0e9fa528783edbd84df64e3778bb507ceae24286916545a661390cfc3abd610"
+    },
+    {
+      "locale": "zh",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "没怎么被吓到。",
+      "audio": "zh/tap_03.ogg",
+      "duration_ms": 1920,
+      "sha256": "9faea97ba3bc3d1b4ca2ea13b6db2a381501b48ffb57260efb52966068821cf3"
+    },
+    {
+      "locale": "zh",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "我刚才差点睡着。",
+      "audio": "zh/tap_04.ogg",
+      "duration_ms": 2160,
+      "sha256": "670bc02010c4e97936aa6b401158b5665cc84bc716f2e054b973f59865b70a6d"
+    },
+    {
+      "locale": "zh",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "别紧张。我跟自己说呢。",
+      "audio": "zh/tap_05.ogg",
+      "duration_ms": 2640,
+      "sha256": "8104e82ad4b7fc0dbf9a31bb0c83a1c17cfe352453b6a351f6e5cfd1c75d4f44"
+    },
+    {
+      "locale": "zh",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "不着急，我等你。",
+      "audio": "zh/tap_06.ogg",
+      "duration_ms": 2080,
+      "sha256": "b2c9a18d16c11ca15d461a756e604038de1325840ae701591b7388d63c001547"
+    },
+    {
+      "locale": "zh",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "哎呀，好痒！",
+      "audio": "zh/pat_01.ogg",
+      "duration_ms": 1760,
+      "sha256": "b5d4765a84c804059dc72189be3782cd5fd65f3a98593968405ee2884d4e8bda"
+    },
+    {
+      "locale": "zh",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "你好温柔。",
+      "audio": "zh/pat_02.ogg",
+      "duration_ms": 1391,
+      "sha256": "864e0da024f72a166af3a113652ffa45dfca250093b1e4ea1f2181eed2cdfd05"
+    },
+    {
+      "locale": "zh",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "啊……好舒服。",
+      "audio": "zh/pat_03.ogg",
+      "duration_ms": 2228,
+      "sha256": "ea6a273ef06ea7b688813147c12cf92f6310f5945c0ce9996b4773362bac7589"
+    },
+    {
+      "locale": "zh",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "你看，我的刘海都翘起来了！",
+      "audio": "zh/pat_04.ogg",
+      "duration_ms": 2800,
+      "sha256": "5bcb77825a7e069a8a728728efd45a8b2a6bcf152e2ff41c653ca94277cae4fc"
+    },
+    {
+      "locale": "zh",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "再来一次嘛？我不会告诉别人的。",
+      "audio": "zh/pat_05.ogg",
+      "duration_ms": 3280,
+      "sha256": "6b9aa341db339ba50850071164cf69056112cd165321d2c3101958ca2f0704d4"
+    },
+    {
+      "locale": "zh",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "喂，轻一点。",
+      "audio": "zh/shake_01.ogg",
+      "duration_ms": 1500,
+      "sha256": "40f640bd1da167c281017fa77ede89c3bb21c3e23a3c48f8dfcf1b3d5ae0badd"
+    },
+    {
+      "locale": "zh",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "呼，晃得可真厉害。",
+      "audio": "zh/shake_02.ogg",
+      "duration_ms": 2240,
+      "sha256": "1f08a6ef8220941108645ec4b300ab34a56f6a3eaf9b87e61888545baab122d9"
+    },
+    {
+      "locale": "zh",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "哇！你没事吧？",
+      "audio": "zh/fall_01.ogg",
+      "duration_ms": 1609,
+      "sha256": "fb28aca0eb320b773deadb02467343124487ca0817998e1c002f3008808bd5fe"
+    },
+    {
+      "locale": "zh",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "这一下落地可真够重的……",
+      "audio": "zh/fall_02.ogg",
+      "duration_ms": 2400,
+      "sha256": "fe4febceab1599d7a275cc8125af12e795173d642f252a683d1d10bae92ea816"
+    },
+    {
+      "locale": "ja",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "あ。考え事してた。",
+      "audio": "ja/tap_01.ogg",
+      "duration_ms": 2640,
+      "sha256": "c01be5f20decd085ac21ace8ab212cf3a814e4ba914690d14e21bbdf3e41fd95"
+    },
+    {
+      "locale": "ja",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "うん、気づいたよ。",
+      "audio": "ja/tap_02.ogg",
+      "duration_ms": 1840,
+      "sha256": "95e1537393871c3b3e80352a63d2c514aa7041c6c37bee760d987c8bd545bec8"
+    },
+    {
+      "locale": "ja",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "……そんなにびっくりしてないよ。",
+      "audio": "ja/tap_03.ogg",
+      "duration_ms": 2480,
+      "sha256": "f658a4dfcd3bdfccacad80549eea3b01faa552a07f02d18a4480253fc973f9b1"
+    },
+    {
+      "locale": "ja",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "もう少しで寝ちゃうところだった。",
+      "audio": "ja/tap_04.ogg",
+      "duration_ms": 2880,
+      "sha256": "852a83d74c7f0315b6b9e2513c67e05366b11fea17eb7bc2fda6137f055912ce"
+    },
+    {
+      "locale": "ja",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "落ち着いて。今のは自分に言ったの。",
+      "audio": "ja/tap_05.ogg",
+      "duration_ms": 3040,
+      "sha256": "437b6737a3ae37d2a971a07aa70d1f75e5fed3c9fb19b8f76043334457cb3692"
+    },
+    {
+      "locale": "ja",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "急がなくていいよ。待ってるから。",
+      "audio": "ja/tap_06.ogg",
+      "duration_ms": 3040,
+      "sha256": "c3c1616e4a21b0f4c74cf844ed6c8de2b5f900be87fd3100905ba896c0d3116b"
+    },
+    {
+      "locale": "ja",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "わっ、くすぐったい！",
+      "audio": "ja/pat_01.ogg",
+      "duration_ms": 2000,
+      "sha256": "efed18eab820918809f6a76944ecee6fc1010104a39d6d410bcaee97d714f9cb"
+    },
+    {
+      "locale": "ja",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "やさしいな。",
+      "audio": "ja/pat_02.ogg",
+      "duration_ms": 1528,
+      "sha256": "ad675ee4c8234bd2ef55a79704c92d66321149a2b34aa6680ec8b4dd15fee1f1"
+    },
+    {
+      "locale": "ja",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "あ……気持ちいい。",
+      "audio": "ja/pat_03.ogg",
+      "duration_ms": 2560,
+      "sha256": "30e738d76d3be0576f8d64cc0e2f62e42a348ea84eb17bd2b8ae143031a383b5"
+    },
+    {
+      "locale": "ja",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "見て、前髪が跳ねちゃった！",
+      "audio": "ja/pat_04.ogg",
+      "duration_ms": 2618,
+      "sha256": "9597a248f991e7c93f13c6d9606d55e02cf1054bd6f8f4b389452d4af8fafff9"
+    },
+    {
+      "locale": "ja",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "もう一回、いい？ 誰にも言わないから。",
+      "audio": "ja/pat_05.ogg",
+      "duration_ms": 3600,
+      "sha256": "ba552feff9c9d4edc67eb337f8a027cc12b0903e39266accf0addd716bad55a7"
+    },
+    {
+      "locale": "ja",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "ちょっと、揺らしすぎ。",
+      "audio": "ja/shake_01.ogg",
+      "duration_ms": 1920,
+      "sha256": "94913e68102f361db585a97295117ef0ff939d944bfce4cae9bdbb94d06fed26"
+    },
+    {
+      "locale": "ja",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "ふう、すごく揺れたね。",
+      "audio": "ja/shake_02.ogg",
+      "duration_ms": 2298,
+      "sha256": "ab7d577f1206e4c46edd756bfaf28138e4f86adc6136f00f6f81c43e9ca6dda3"
+    },
+    {
+      "locale": "ja",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "わっ！ 大丈夫？",
+      "audio": "ja/fall_01.ogg",
+      "duration_ms": 1600,
+      "sha256": "13886ecc82a2dd0a1e0b265e1a07f50c5cb61c1ef57df046cd333e32f95e4524"
+    },
+    {
+      "locale": "ja",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "すごい着地だったね……",
+      "audio": "ja/fall_02.ogg",
+      "duration_ms": 1908,
+      "sha256": "b67b5d52df94f7b850b2b3b6cedbc571ce7c72f6e6659a78bfe6d611ba9fac2d"
+    },
+    {
+      "locale": "ko",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "아. 생각 좀 하고 있었어.",
+      "audio": "ko/tap_01.ogg",
+      "duration_ms": 2320,
+      "sha256": "5817a44ebd433f82b9d5f14e923f135564435713d6da28e80216617faefac50a"
+    },
+    {
+      "locale": "ko",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "응, 알아챘어.",
+      "audio": "ko/tap_02.ogg",
+      "duration_ms": 1658,
+      "sha256": "4457353e1050370777631b3110f964eb9834dd9c81273aa316b90964f8235a15"
+    },
+    {
+      "locale": "ko",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "거의 안 놀랐어.",
+      "audio": "ko/tap_03.ogg",
+      "duration_ms": 2400,
+      "sha256": "0a648a9a132d04387c539a45aa823ae8534d7c014c77621d075046d5172c0093"
+    },
+    {
+      "locale": "ko",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "깜빡 졸 뻔했어.",
+      "audio": "ko/tap_04.ogg",
+      "duration_ms": 1668,
+      "sha256": "920a74148e28811ef72c77b9d6c86f671ef811243583108afd93fa399c0ded47"
+    },
+    {
+      "locale": "ko",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "침착하자. 나한테 하는 말이야.",
+      "audio": "ko/tap_05.ogg",
+      "duration_ms": 2728,
+      "sha256": "255d86c183fccd8970087d41c78b1ecfe4b502fb8bd09cc00faff50afc1d8ddd"
+    },
+    {
+      "locale": "ko",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "천천히 해. 기다릴게.",
+      "audio": "ko/tap_06.ogg",
+      "duration_ms": 1919,
+      "sha256": "8cfc540dc1177ec6bb081f7174f7fb17084eda5375208282c1b5ced20549edb8"
+    },
+    {
+      "locale": "ko",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "앗, 간지러워!",
+      "audio": "ko/pat_01.ogg",
+      "duration_ms": 1848,
+      "sha256": "a2f046b571600772bab626407481faa2515803446afb4596ed0702207eaa6055"
+    },
+    {
+      "locale": "ko",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "참 살살 쓰다듬네.",
+      "audio": "ko/pat_02.ogg",
+      "duration_ms": 2340,
+      "sha256": "137af989e1e515e20687e9657b875aa7597cd9aef3edd08f12b1358b00302ba5"
+    },
+    {
+      "locale": "ko",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "아… 좋다.",
+      "audio": "ko/pat_03.ogg",
+      "duration_ms": 1839,
+      "sha256": "0dfd09bd432a759d5f827cb0193648ab6e77d2c3f7d67a8719dcded17ee7929a"
+    },
+    {
+      "locale": "ko",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "이것 봐, 앞머리가 다 뻗쳤어!",
+      "audio": "ko/pat_04.ogg",
+      "duration_ms": 2888,
+      "sha256": "f446bbc84cfb719b2599b635b9b5ba5865a667da3c293297b6c9115f5af914e3"
+    },
+    {
+      "locale": "ko",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "한 번만 더 해 줄래? 아무한테도 말 안 할게.",
+      "audio": "ko/pat_05.ogg",
+      "duration_ms": 3600,
+      "sha256": "e9941f571bb3f21c9ab2fc3a2107854ea8777d12ddf8abd151d2c671be54e706"
+    },
+    {
+      "locale": "ko",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "야, 살살 좀.",
+      "audio": "ko/shake_01.ogg",
+      "duration_ms": 1918,
+      "sha256": "6be5e977b6555ef26193390bbf8612029c14932ed67e31e8b6c64ac87de61d12"
+    },
+    {
+      "locale": "ko",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "휴, 엄청 흔들렸네.",
+      "audio": "ko/shake_02.ogg",
+      "duration_ms": 3200,
+      "sha256": "c32cbf642c6f14cfa1f024e8107a1621bc1b3e5cbc433706d8fa37293f61bd1d"
+    },
+    {
+      "locale": "ko",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "앗! 괜찮아?",
+      "audio": "ko/fall_01.ogg",
+      "duration_ms": 1600,
+      "sha256": "fec25a36e544309bd78a48609548bb6a2fde760ec7b6a8d862668c241b223299"
+    },
+    {
+      "locale": "ko",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "착지 한번 요란했네…",
+      "audio": "ko/fall_02.ogg",
+      "duration_ms": 2320,
+      "sha256": "a15e39ad61035ad05e3f928bd2fb388581285b133fd0ad000f4761ec498dae1e"
+    },
+    {
+      "locale": "hi",
+      "event": "tap",
+      "key": "tap_01",
+      "text": "अरे! मैं कुछ सोच रही थी।",
+      "audio": "hi/tap_01.ogg",
+      "duration_ms": 2568,
+      "sha256": "9be6c27b1e7fba94046a8dad425e28526b9b29874974fc4104475966651acfc8"
+    },
+    {
+      "locale": "hi",
+      "event": "tap",
+      "key": "tap_02",
+      "text": "हूँ, मैंने देखा।",
+      "audio": "hi/tap_02.ogg",
+      "duration_ms": 2000,
+      "sha256": "b849bfc4997dbab57eb5fb4637f4abba8a9eb9ac63100e005343bd12968cf2af"
+    },
+    {
+      "locale": "hi",
+      "event": "tap",
+      "key": "tap_03",
+      "text": "मैं तो बस ज़रा-सी चौंकी।",
+      "audio": "hi/tap_03.ogg",
+      "duration_ms": 2720,
+      "sha256": "c4286c34bab999c5c4189d216b2ea6b953f9131764419649dbaa2b25377cd8fc"
+    },
+    {
+      "locale": "hi",
+      "event": "tap",
+      "key": "tap_04",
+      "text": "मुझे तो झपकी आने ही वाली थी।",
+      "audio": "hi/tap_04.ogg",
+      "duration_ms": 2560,
+      "sha256": "76f7cc4369b7b68d7009a1abd491241a427c090b7cba8a63d5689c6eac1b899f"
+    },
+    {
+      "locale": "hi",
+      "event": "tap",
+      "key": "tap_05",
+      "text": "आराम से। ख़ुद से कह रही थी।",
+      "audio": "hi/tap_05.ogg",
+      "duration_ms": 3040,
+      "sha256": "2b494d1f81cdd7f83d92475994ca66ac1e56cdba126576ffcc09ea441e3fd92a"
+    },
+    {
+      "locale": "hi",
+      "event": "tap",
+      "key": "tap_06",
+      "text": "कोई जल्दी नहीं। मैं इंतज़ार कर लूँगी।",
+      "audio": "hi/tap_06.ogg",
+      "duration_ms": 2809,
+      "sha256": "ca72e0d1a1b8502e48cd602da060ca7e7cfbe25bdca918848b7d58a18a757e5e"
+    },
+    {
+      "locale": "hi",
+      "event": "pat",
+      "key": "pat_01",
+      "text": "अरे, गुदगुदी हो रही है!",
+      "audio": "hi/pat_01.ogg",
+      "duration_ms": 2480,
+      "sha256": "9765e7bfc71ca32f417b38add143e9f1aaf946c924a732372d8f144915b86e2f"
+    },
+    {
+      "locale": "hi",
+      "event": "pat",
+      "key": "pat_02",
+      "text": "कितने प्यार से सहलाया।",
+      "audio": "hi/pat_02.ogg",
+      "duration_ms": 2320,
+      "sha256": "0a5454dcb75a4768b6f31183eb284fb8a1595217780688c81699483840f9d557"
+    },
+    {
+      "locale": "hi",
+      "event": "pat",
+      "key": "pat_03",
+      "text": "आह… अच्छा लगा।",
+      "audio": "hi/pat_03.ogg",
+      "duration_ms": 2320,
+      "sha256": "657b36d3b99c3dd4e86cd3f4d52b1113e48e1387aefc3d96dba88f8e3b2b2df3"
+    },
+    {
+      "locale": "hi",
+      "event": "pat",
+      "key": "pat_04",
+      "text": "देखो, मेरे आगे के बाल तो खड़े हो गए!",
+      "audio": "hi/pat_04.ogg",
+      "duration_ms": 3600,
+      "sha256": "8e36b290820434b56d79eaa119b0e3ebe3135f352bfb210225e63e78354734e1"
+    },
+    {
+      "locale": "hi",
+      "event": "pat",
+      "key": "pat_05",
+      "text": "एक बार और? मैं किसी को नहीं बताऊँगी।",
+      "audio": "hi/pat_05.ogg",
+      "duration_ms": 3280,
+      "sha256": "9604294411700541a344f9446e994228429c7ccdd413353137200c5cd6ea2e3f"
+    },
+    {
+      "locale": "hi",
+      "event": "shake",
+      "key": "shake_01",
+      "text": "अरे, ज़रा धीरे!",
+      "audio": "hi/shake_01.ogg",
+      "duration_ms": 1840,
+      "sha256": "e3fa51a12c2c3418ea8d60f678ff6437b4e8e9f8c42083f69d1da1fc755736a6"
+    },
+    {
+      "locale": "hi",
+      "event": "shake",
+      "key": "shake_02",
+      "text": "उफ़! कैसा झटका था।",
+      "audio": "hi/shake_02.ogg",
+      "duration_ms": 2480,
+      "sha256": "c1efd5fd161d807d5c5d98642b64df03307bad340b23eea7cabc7a197e0bb83d"
+    },
+    {
+      "locale": "hi",
+      "event": "fall",
+      "key": "fall_01",
+      "text": "ओह! तुम ठीक हो?",
+      "audio": "hi/fall_01.ogg",
+      "duration_ms": 1920,
+      "sha256": "0bedf492db4b1444c44be096c81604315b095db863508b6363d1c5676dfa6495"
+    },
+    {
+      "locale": "hi",
+      "event": "fall",
+      "key": "fall_02",
+      "text": "उफ़… कैसी लैंडिंग थी।",
+      "audio": "hi/fall_02.ogg",
+      "duration_ms": 2480,
+      "sha256": "69ea6670cd9468acd4f5c9b21ab463991ef04324a94a8d5a2f85c453d2850713"
+    }
+  ]
+}

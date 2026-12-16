@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 04:49:34 +0100
-Subject: [PATCH 16/43] BlueOS: Live music visualizer view for widgets
+Subject: [PATCH 16/45] BlueOS: Live music visualizer view for widgets
 
 BlueOSVisualizerView is allowed in RemoteViews (@RemoteView, hidden), so
 home screen widgets can use it: it draws itself every frame inside the
@@ -25,7 +25,7 @@ Change-Id: Id69a09db7b774060b8654525966f8132ebf3c66b
 
 diff --git a/core/java/android/widget/BlueOSVisualizerView.java b/core/java/android/widget/BlueOSVisualizerView.java
 new file mode 100644
-index 000000000000..f2a6d9d53c93
+index 000000000..f2a6d9d53
 --- /dev/null
 +++ b/core/java/android/widget/BlueOSVisualizerView.java
 @@ -0,0 +1,469 @@
@@ -500,7 +500,7 @@ index 000000000000..f2a6d9d53c93
 +}
 diff --git a/packages/SystemUI/res/color/blueos_widget_card_bg.xml b/packages/SystemUI/res/color/blueos_widget_card_bg.xml
 deleted file mode 100644
-index 7252c4139133..000000000000
+index 7252c4139..000000000
 --- a/packages/SystemUI/res/color/blueos_widget_card_bg.xml
 +++ /dev/null
 @@ -1,5 +0,0 @@
@@ -511,7 +511,7 @@ index 7252c4139133..000000000000
 -</selector>
 diff --git a/packages/SystemUI/res/layout/blueos_battery_widget.xml b/packages/SystemUI/res/layout/blueos_battery_widget.xml
 deleted file mode 100644
-index 48c06949d300..000000000000
+index 48c06949d..000000000
 --- a/packages/SystemUI/res/layout/blueos_battery_widget.xml
 +++ /dev/null
 @@ -1,78 +0,0 @@
@@ -595,7 +595,7 @@ index 48c06949d300..000000000000
 -</LinearLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget.xml b/packages/SystemUI/res/layout/blueos_media_widget.xml
 deleted file mode 100644
-index c3eadd692136..000000000000
+index c3eadd692..000000000
 --- a/packages/SystemUI/res/layout/blueos_media_widget.xml
 +++ /dev/null
 @@ -1,100 +0,0 @@

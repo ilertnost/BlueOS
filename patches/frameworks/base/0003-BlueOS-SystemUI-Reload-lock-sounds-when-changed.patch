@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: BlueOS <blueos@localhost>
 Date: Sat, 24 Oct 2026 03:52:56 +0200
-Subject: [PATCH 03/43] BlueOS: SystemUI: Reload lock sounds when changed
+Subject: [PATCH 03/45] BlueOS: SystemUI: Reload lock sounds when changed
 
 Lock/unlock sounds are selectable in Settings, apply them without a reboot.
 
@@ -11,7 +11,7 @@ Change-Id: Id10ed841b01b9bfe2f1a80ad2384c224f886be20
  1 file changed, 27 insertions(+)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java
-index cf7475590e9f..d82431f11388 100644
+index cf7475590..d82431f11 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardViewMediator.java
 @@ -64,6 +64,7 @@ import android.content.Intent;

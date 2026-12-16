@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 22:08:22 +0100
-Subject: [PATCH 4/4] BlueOS: Charging sounds: LineageOS defaults
+Subject: [PATCH 4/5] BlueOS: Charging sounds: LineageOS defaults
 
 Plug-in, wireless, unplug and low battery default to LineageOS' own sounds
 (unplug = the plug-in sound, as in LineageOS), a full battery to silent.

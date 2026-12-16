@@ -9,7 +9,7 @@ Change-Id: Ic864b48f618a055167d49760f70c55f6b6760d76
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/config/telephony.mk b/config/telephony.mk
-index 68818467..7284fa6d 100644
+index 6881846..7284fa6 100644
 --- a/config/telephony.mk
 +++ b/config/telephony.mk
 @@ -18,7 +18,7 @@ PRODUCT_PACKAGES += \

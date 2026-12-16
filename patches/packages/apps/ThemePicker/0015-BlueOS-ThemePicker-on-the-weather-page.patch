@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 22:56:27 +0100
-Subject: [PATCH 15/24] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=93?=
+Subject: [PATCH 15/26] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=93?=
  =?UTF-8?q?=D0=BE=D1=80=D0=BE=D0=B4=C2=BB=20on=20the=20weather=20page?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Change-Id: Ieead4d37e5cfa1029cad9fd0c60b7564628647fe
  3 files changed, 99 insertions(+)
 
 diff --git a/res/values-ru/blueos_08_strings.xml b/res/values-ru/blueos_08_strings.xml
-index a7afde7a..8b475f6d 100644
+index a7afde7..8b475f6 100644
 --- a/res/values-ru/blueos_08_strings.xml
 +++ b/res/values-ru/blueos_08_strings.xml
 @@ -104,4 +104,12 @@
@@ -33,7 +33,7 @@ index a7afde7a..8b475f6d 100644
 +    <string name="blueos_s_wx_city_err">Не получилось найти: проверьте интернет.</string>
  </resources>
 diff --git a/res/values/blueos_08_strings.xml b/res/values/blueos_08_strings.xml
-index 244536ae..0684d5bf 100644
+index 244536a..0684d5b 100644
 --- a/res/values/blueos_08_strings.xml
 +++ b/res/values/blueos_08_strings.xml
 @@ -104,4 +104,12 @@
@@ -50,7 +50,7 @@ index 244536ae..0684d5bf 100644
 +    <string name="blueos_s_wx_city_err">Couldn\'t search: check your internet connection.</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 7a672361..b8faf512 100644
+index 7a67236..b8faf51 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -87,6 +87,8 @@ class BlueOSSettingsActivity : Activity() {

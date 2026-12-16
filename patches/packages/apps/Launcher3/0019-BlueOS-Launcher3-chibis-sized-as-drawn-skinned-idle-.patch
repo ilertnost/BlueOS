@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 14:09:28 +0700
-Subject: [PATCH 19/25] BlueOS: Launcher3: chibis sized as drawn (skinned idle
+Subject: [PATCH 19/28] BlueOS: Launcher3: chibis sized as drawn (skinned idle
  pose), no crash on models without clips
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -11,7 +11,7 @@ Change-Id: I177fefb6e69faa02ee2b6c1e6dd38312597296b6
  1 file changed, 214 insertions(+), 13 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
-index 2de07a7c17..c5ef43451a 100644
+index 2de07a7..c5ef434 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 @@ -50,6 +50,7 @@ import kotlin.math.max

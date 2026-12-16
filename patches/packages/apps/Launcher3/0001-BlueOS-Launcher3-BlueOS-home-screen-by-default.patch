@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 12:33:40 +0100
-Subject: [PATCH 01/25] BlueOS: Launcher3: BlueOS home screen by default
+Subject: [PATCH 01/28] BlueOS: Launcher3: BlueOS home screen by default
 
 - The 4x5 grid until the user picks one: near-square cells where
   two-column widgets fill a row symmetrically.
@@ -19,7 +19,7 @@ Change-Id: Id9b0f6a3dc18a4dfd8f13d8f1e529b1a595df274
  3 files changed, 96 insertions(+), 96 deletions(-)
 
 diff --git a/res/xml/default_workspace_4x5.xml b/res/xml/default_workspace_4x5.xml
-index 40c0344009..26d9ccb636 100644
+index 40c0344..26d9ccb 100644
 --- a/res/xml/default_workspace_4x5.xml
 +++ b/res/xml/default_workspace_4x5.xml
 @@ -14,150 +14,143 @@
@@ -262,7 +262,7 @@ index 40c0344009..26d9ccb636 100644
  
  </favorites>
 diff --git a/src/com/android/launcher3/InvariantDeviceProfile.java b/src/com/android/launcher3/InvariantDeviceProfile.java
-index 92528c022f..837eafe6c0 100644
+index 92528c0..837eafe 100644
 --- a/src/com/android/launcher3/InvariantDeviceProfile.java
 +++ b/src/com/android/launcher3/InvariantDeviceProfile.java
 @@ -100,6 +100,7 @@ public class InvariantDeviceProfile {
@@ -286,7 +286,7 @@ index 92528c022f..837eafe6c0 100644
                  displayInfo,
                  gridName,
 diff --git a/src/com/android/launcher3/graphics/theme/ThemePreference.kt b/src/com/android/launcher3/graphics/theme/ThemePreference.kt
-index 3f8f102fda..688aeb4919 100644
+index 3f8f102..688aeb4 100644
 --- a/src/com/android/launcher3/graphics/theme/ThemePreference.kt
 +++ b/src/com/android/launcher3/graphics/theme/ThemePreference.kt
 @@ -99,7 +99,8 @@ private constructor(

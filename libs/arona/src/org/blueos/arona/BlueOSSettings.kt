@@ -240,7 +240,10 @@ object BlueOSSettings {
     const val ISLAND_MUSIC_ART_COLOR = "blueos_island_music_art_color" // 1: tint island background & accent from album art when playing music
     const val FP_ICON_STYLE = "blueos_fp_icon_style"             // 0 system, 1 halo, 2 tongue
     const val BOOT_FINALE = "blueos_boot_finale"                 // 0 system, 1 Arona, 2 Plana
-    const val APP_TRANSITION_STYLE = "blueos_app_transition_style" // 0 system, 1 smooth
+    const val APP_TRANSITION_STYLE = "blueos_app_transition_style" // 0 system, 5 One UI, 6 iOS
+    const val APP_OPEN_STYLE = "blueos_app_open_style" // Legacy test7 input only; never read for new launches.
+    const val APP_TRANSITION_SPEED = "blueos_app_transition_speed" // 0 normal, 1 fast, 2 very fast
+    const val APP_TRANSITION_BLUR = "blueos_app_transition_blur"   // 1 on, 0 off
     const val SIDEBAR_ON = "blueos_sidebar_on"
     const val SIDEBAR_SIDE = "blueos_sidebar_side"               // 0 right, 1 left
     const val SIDEBAR_APPS = "blueos_sidebar_apps"               // comma-separated ComponentName/userId
@@ -260,10 +263,12 @@ object BlueOSSettings {
     const val ASSISTANT_TEMPLATE = "blueos_assistant_template"     // "canon", "operator", "companion", "tutor", "coder", "custom"
     const val ASSISTANT_PROMPT_ARONA = "blueos_assistant_prompt_arona"
     const val ASSISTANT_PROMPT_PLANA = "blueos_assistant_prompt_plana"
+    const val ASSISTANT_PROMPT_BLUECHAN = "blueos_assistant_prompt_bluechan"
     const val ASSISTANT_USE_TOOLS = "blueos_assistant_use_tools"   // 1: include device tool instructions, 0: chat only
     const val ASSISTANT_WAKE_EXTRA = "blueos_assistant_wake_extra" // 1: accept extra multilingual wake phrases
     const val ASSISTANT_WAKE_CUSTOM_ARONA = "blueos_assistant_wake_custom_arona"
     const val ASSISTANT_WAKE_CUSTOM_PLANA = "blueos_assistant_wake_custom_plana"
+    const val ASSISTANT_WAKE_CUSTOM_BLUECHAN = "blueos_assistant_wake_custom_bluechan"
     const val ASSISTANT_TTS_MODE = "blueos_assistant_tts_mode"     // 0 auto (EL->Android), 1 ElevenLabs, 2 Android TTS, 3 text only
     const val ASSISTANT_TTS_AUTO = 0
     const val ASSISTANT_TTS_ELEVENLABS = 1
@@ -319,6 +324,48 @@ object BlueOSSettings {
     const val LOCK_CLOCK_SIZE = "blueos_lock_clock_size"     // 0.8.1: 70…140 %, the digits of the lock screen's clock
     const val LOCK_CLOCK_SIZE_MIN = 70
     const val LOCK_CLOCK_SIZE_MAX = 140
+    // 1.1: Fastfetch 2.0 lock/AOD clock customization
+    const val FASTFETCH_LAYOUT = "blueos_fastfetch_layout"          // 0 classic 2-col, 1 banner top-logo, 2 unified TUI, 3 bento split, 4 minimal fetch
+    const val FASTFETCH_STYLE = "blueos_fastfetch_style"            // 0 terminal window, 1 transparent, 2 outline, 3 accent bar, 4 ASCII box, 5 frosted glass
+    const val FASTFETCH_LOGO = "blueos_fastfetch_logo"              // 0 vector BlueOS, 1 ASCII BlueOS, 2 pixel BlueOS, 3 emblem O+halo, 4 hidden
+    const val FASTFETCH_DIGITS = "blueos_fastfetch_digits"          // 0 Outfit SemiBold, 1 Mono, 2 Moe sprites, 3 Outfit Light, 4 Outfit Heavy, 5 Retro 7-seg
+    const val FASTFETCH_MOE_THEME = "blueos_fastfetch_moe_theme"    // 0..7 index into BlueOSMoeTheme.THEMES
+    const val FASTFETCH_TIME_ACCENT = "blueos_fastfetch_time_accent" // 0 accent colon, 1 accent minutes, 2 uniform
+    const val FASTFETCH_GREETING = "blueos_fastfetch_greeting"      // 0 integrated MOTD, 1 hidden, 2 system slice (small only)
+    const val FASTFETCH_FIELDS = "blueos_fastfetch_fields"          // 0 standard, 1 compact, 2 geek full, 3 resource bars
+    const val FASTFETCH_BARS = "blueos_fastfetch_bars"              // 1 mini resource bars, 0 off
+    const val FASTFETCH_PROMPT = "blueos_fastfetch_prompt"          // 1 show $ fastfetch + cursor, 0 hide
+    const val FASTFETCH_AOD = "blueos_fastfetch_aod"                // 0 full terminal, 1 minimal summary, 2 clock only
+    const val FASTFETCH_COLORS = "blueos_fastfetch_colors"          // 0 hide, 1 ANSI blocks, 2 dots, 3 gradient pills
+    const val FASTFETCH_WEATHER = "blueos_fastfetch_weather"        // 1 show weather row, 0 hide
+    const val FASTFETCH_BG_ALPHA = "blueos_fastfetch_bg_alpha"      // 10..95 % backdrop opacity
+    const val FASTFETCH_BG_ALPHA_MIN = 10
+    const val FASTFETCH_BG_ALPHA_MAX = 95
+    const val FASTFETCH_RADIUS = "blueos_fastfetch_radius"          // 0..28 dp corner radius
+    const val FASTFETCH_RADIUS_MIN = 0
+    const val FASTFETCH_RADIUS_MAX = 28
+    const val FASTFETCH_THEME = "blueos_fastfetch_theme"            // 0 Monet, 1 Catppuccin, 2 Tokyo Night, 3 Gruvbox, 4 Nord, 5 Dracula, 6 Rose Pine, 7 Matrix CRT, 8 Amber CRT, 9 Kivotos
+    const val FASTFETCH_SEP = "blueos_fastfetch_sep"                // 0 ':', 1 '→', 2 '│', 3 '~'
+    const val FASTFETCH_ICONS = "blueos_fastfetch_icons"            // 1 geometric Nerd-style icons before keys, 0 off
+    const val FASTFETCH_CHAR_FRAME = "blueos_fastfetch_char_frame"  // 0 flush on card edge/divider (default), 1 framed portrait window, 2 soft bottom fade
+    @JvmField val FASTFETCH_KEYS = listOf(
+        FASTFETCH_LAYOUT, FASTFETCH_STYLE, FASTFETCH_LOGO, FASTFETCH_CHAR_FRAME, FASTFETCH_DIGITS, FASTFETCH_MOE_THEME,
+        FASTFETCH_TIME_ACCENT, FASTFETCH_GREETING, FASTFETCH_FIELDS, FASTFETCH_BARS, FASTFETCH_PROMPT,
+        FASTFETCH_AOD, FASTFETCH_COLORS, FASTFETCH_WEATHER, FASTFETCH_BG_ALPHA, FASTFETCH_RADIUS,
+        FASTFETCH_THEME, FASTFETCH_SEP, FASTFETCH_ICONS,
+    )
+    // 1.1: BlueOS original lock/AOD clock styles (Schale HUD, Chrono, Editorial, Dot Matrix)
+    const val SCHALE_LAYOUT = "blueos_schale_layout"                // 0 horizontal HUD, 1 stacked monumental
+    const val SCHALE_CHROME = "blueos_schale_chrome"                // 0 tactical corner frame + telemetry, 1 minimal
+    const val SCHALE_GREETING = "blueos_schale_greeting"            // 1 integrated greeting, 0 hidden
+    const val MATRIX_SHAPE = "blueos_matrix_shape"                  // 0 round LEDs, 1 rounded squares, 2 diamonds
+    const val MATRIX_GRID = "blueos_matrix_grid"                    // 1 unlit ghost matrix, 0 lit only
+    const val MATRIX_LAYOUT = "blueos_matrix_layout"                // 0 wide row, 1 stacked
+    const val MATRIX_INFO = "blueos_matrix_info"                    // 1 date + battery + weather, 0 clock only
+    @JvmField val CUSTOM_CLOCK_KEYS = listOf(
+        SCHALE_LAYOUT, SCHALE_CHROME, SCHALE_GREETING,
+        MATRIX_SHAPE, MATRIX_GRID, MATRIX_LAYOUT, MATRIX_INFO,
+    )
     private val LOCK_ROLE_KEYS = listOf(COLOR_LOCK_DIGITS, COLOR_LOCK_MINUTES, COLOR_LOCK_HALO, COLOR_GLOW, COLOR_LOCK_SENSEI, COLOR_LOCK_TEXT, COLOR_LOCK_WEATHER)
     @JvmField val WIDGET_COLOR_KEYS = listOf(
         COLOR_HOME_ACCENT, COLOR_WIDGET_BG,
@@ -360,7 +407,15 @@ object BlueOSSettings {
         WALL_WX_COLOR_CLOUDS to -1, WALL_WX_COLOR_SUN to -1, WALL_WX_COLOR_RAIN to -1, WALL_WX_COLOR_SNOW to -1,
         WALL_EQ to 3 /* 0 */, WALL_EQ_STYLE to 2 /* 0 */, WALL_EQ_LOCK_POS to 0, WALL_EQ_STR to 60, HALO_BEAT to 1 /* 0 */, WALL_SCROLL to 0 /* 1 */,
         EQ_PLAYER_SKIP to 1 /* 0 */, EQ_PLAYER_STYLE to 0, HOME_WALL_BLUR to 28 /* 0 */,
-        LOCK_CLOCK_SIZE to 100, COLOR_PROTECT to 0, COLOR_PROTECT_STR to 100, COLOR_LOCK_DIGITS to 3 /* 1 */, COLOR_LOCK_MINUTES to 2, COLOR_LOCK_HALO to 2, COLOR_LOCK_SENSEI to 2, COLOR_LOCK_TEXT to 0,
+        LOCK_CLOCK_SIZE to 100,
+        FASTFETCH_LAYOUT to 0, FASTFETCH_STYLE to 0, FASTFETCH_LOGO to 0,
+        FASTFETCH_DIGITS to 0, FASTFETCH_MOE_THEME to 0, FASTFETCH_TIME_ACCENT to 0,
+        FASTFETCH_GREETING to 0, FASTFETCH_FIELDS to 0, FASTFETCH_BARS to 1, FASTFETCH_PROMPT to 1,
+        FASTFETCH_AOD to 0, FASTFETCH_COLORS to 1, FASTFETCH_WEATHER to 1,
+        FASTFETCH_BG_ALPHA to 62, FASTFETCH_RADIUS to 18,
+        FASTFETCH_THEME to 0, FASTFETCH_SEP to 0, FASTFETCH_ICONS to 1, FASTFETCH_CHAR_FRAME to 0,
+        SCHALE_LAYOUT to 0, SCHALE_CHROME to 0, SCHALE_GREETING to 1,
+        MATRIX_SHAPE to 0, MATRIX_GRID to 1, MATRIX_LAYOUT to 0, MATRIX_INFO to 1, COLOR_PROTECT to 0, COLOR_PROTECT_STR to 100, COLOR_LOCK_DIGITS to 3 /* 1 */, COLOR_LOCK_MINUTES to 2, COLOR_LOCK_HALO to 2, COLOR_LOCK_SENSEI to 2, COLOR_LOCK_TEXT to 0,
         COLOR_LOCK_WEATHER to 2 /* 0 */, COLOR_GLOW to 2, COLOR_AOD to 0, COLOR_AOD_BRIGHT to 80, COLOR_AOD_ARONA to 1 /* 0 */,
         COLOR_HOME_ACCENT to 2, COLOR_WIDGET_BG to 0,
         COLOR_WIDGET_CLOCK_HOURS to -1, COLOR_WIDGET_CLOCK_MINUTES to -1, COLOR_WIDGET_CLOCK_HALO to -1,
@@ -382,7 +437,8 @@ object BlueOSSettings {
         ISLAND_DISMISS to ISLAND_DISMISS_BUTTON_AND_HOLD,
         ISLAND_LANDSCAPE to 0, ISLAND_LANDSCAPE_AUTOHIDE to 0, ISLAND_HIDE_LOBBY to 0, ISLAND_DYNAMIC_HOME_WIDGET to 0,
         ISLAND_MUSIC_ART_COLOR to 0,
-        FP_ICON_STYLE to 0, BOOT_FINALE to 0, APP_TRANSITION_STYLE to 1,
+        FP_ICON_STYLE to 0, BOOT_FINALE to 0, APP_TRANSITION_STYLE to 0,
+        APP_TRANSITION_SPEED to 0, APP_TRANSITION_BLUR to 1,
         SIDEBAR_ON to 1, SIDEBAR_SIDE to 0, SIDEBAR_Y to 420, SIDEBAR_STYLE to 0, SIDEBAR_DYNAMIC_HOME_WIDGET to 0,
         FLOATING_WINDOWS to 1,
         BACK_FAN_ON to 1, BACK_FAN_STYLE to 0, BACK_FAN_DYNAMIC_HOME_WIDGET to 0,
@@ -402,12 +458,32 @@ object BlueOSSettings {
     fun lockClockScale(cr: ContentResolver): Float =
         int(cr, LOCK_CLOCK_SIZE).coerceIn(LOCK_CLOCK_SIZE_MIN, LOCK_CLOCK_SIZE_MAX) / 100f
 
+    // Called at upgrade only, never from animation code. A retried migration
+    // must not replace a later 5/6 or a fresh UI choice.
+    fun migrateTest7AppStyle(cr: ContentResolver): Boolean {
+        val legacy = Settings.Secure.getString(cr, APP_OPEN_STYLE) ?: return true
+        val overrideId = legacy.toIntOrNull()
+        val raw = Settings.Secure.getString(cr, APP_TRANSITION_STYLE)
+        val base = if (raw == null) default(APP_TRANSITION_STYLE) else raw.toIntOrNull()
+        if (overrideId != null && overrideId in 5..6 && (base == null || base !in 5..6)) {
+            if (Settings.Secure.getString(cr, APP_OPEN_STYLE) != legacy ||
+                Settings.Secure.getString(cr, APP_TRANSITION_STYLE) != raw) return false
+            if (!Settings.Secure.putInt(cr, APP_TRANSITION_STYLE, overrideId)) return false
+        }
+        // Only consume the old row after the canonical value has been saved.
+        return Settings.Secure.putString(cr, APP_OPEN_STYLE, null)
+    }
+
     /** From Java: BlueOSSettings.getInt(cr, key) (`int` is a Java keyword). */
     @JvmStatic @JvmName("getInt")
     fun int(cr: ContentResolver, key: String): Int {
-        // 0.8: a build without the game's files (public sources, vendor/blueos/ASSETS.md) has no character: she is
-        // off everywhere — no lobby on the lock screen, nothing waiting for a model that never loads
-        if (key == ARONA_SHOW && !Character.anyAvailable) return 0
+        // The bundled mascot is opt-in. If the selected model and the legacy fallback are
+        // missing, hold the lock-screen character off without changing the saved preference.
+        if (key == ARONA_SHOW && !Character.current(cr).available) return 0
+        if (key == APP_TRANSITION_STYLE) {
+            val raw = Settings.Secure.getInt(cr, key, default(key))
+            return if (raw == 5 || raw == 6) raw else 0
+        }
         // 0.7.1: the 0.7 switches «пониже чувствительность» / «мягче» became presets of the sliders
         val def = when (key) {
             FALL_SENS -> if (Settings.Secure.getInt(cr, FALL_LOW, 0) != 0) 20 else default(key)

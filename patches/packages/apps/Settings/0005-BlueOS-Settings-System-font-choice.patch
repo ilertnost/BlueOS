@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 18:08:48 +0200
-Subject: [PATCH 05/19] BlueOS: Settings: System font choice
+Subject: [PATCH 05/21] BlueOS: Settings: System font choice
 
 Display > Font: M PLUS Rounded 1c (BlueOS default), Google Sans Flex, Nunito, Comfortaa, Manrope, Rubik, each shown in itself. Stored in persist.sys.blueos.font; offers a reboot.
 
@@ -18,7 +18,7 @@ Change-Id: Idc883d0f71b0a45c27a4d852bbd68b43fb650dd1
  create mode 100644 src/com/android/settings/display/BlueOSFontPreferenceController.java
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 8d9d76b7e93..d3ab5d3f150 100644
+index 8d9d76b..d3ab5d3 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -10,6 +10,20 @@
@@ -43,7 +43,7 @@ index 8d9d76b7e93..d3ab5d3f150 100644
      <string name="blueos_about_header_version">Версия <xliff:g id="blueos_version" example="0.3">%1$s</xliff:g> · Android <xliff:g id="android_version" example="17">%2$s</xliff:g></string>
  
 diff --git a/res/values/blueos_arrays.xml b/res/values/blueos_arrays.xml
-index 39bd40eccc8..a3b51baec2c 100644
+index 39bd40e..a3b51ba 100644
 --- a/res/values/blueos_arrays.xml
 +++ b/res/values/blueos_arrays.xml
 @@ -10,6 +10,16 @@
@@ -64,7 +64,7 @@ index 39bd40eccc8..a3b51baec2c 100644
      <string-array name="blueos_lock_sound_values" translatable="false">
          <item>Fade</item>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index a3524770471..4d679cb1410 100644
+index a352477..4d679cb 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -11,6 +11,21 @@
@@ -90,7 +90,7 @@ index a3524770471..4d679cb1410 100644
      <string name="blueos_about_header_logo">BlueOS</string>
      <string name="blueos_about_header_version">Version <xliff:g id="blueos_version" example="0.3">%1$s</xliff:g> · Android <xliff:g id="android_version" example="17">%2$s</xliff:g></string>
 diff --git a/res/xml/display_settings.xml b/res/xml/display_settings.xml
-index cea1fe202a1..6cc394735c0 100644
+index cea1fe2..6cc3947 100644
 --- a/res/xml/display_settings.xml
 +++ b/res/xml/display_settings.xml
 @@ -120,6 +120,16 @@
@@ -112,7 +112,7 @@ index cea1fe202a1..6cc394735c0 100644
              android:key="text_reading_options"
 diff --git a/src/com/android/settings/display/BlueOSFontPreference.java b/src/com/android/settings/display/BlueOSFontPreference.java
 new file mode 100644
-index 00000000000..3247cbbccd0
+index 0000000..3247cbb
 --- /dev/null
 +++ b/src/com/android/settings/display/BlueOSFontPreference.java
 @@ -0,0 +1,50 @@
@@ -168,7 +168,7 @@ index 00000000000..3247cbbccd0
 +}
 diff --git a/src/com/android/settings/display/BlueOSFontPreferenceController.java b/src/com/android/settings/display/BlueOSFontPreferenceController.java
 new file mode 100644
-index 00000000000..56f20b20ff8
+index 0000000..56f20b2
 --- /dev/null
 +++ b/src/com/android/settings/display/BlueOSFontPreferenceController.java
 @@ -0,0 +1,80 @@

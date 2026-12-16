@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 12:56:07 +0200
-Subject: [PATCH 06/43] BlueOS: SystemUI: Follow the chosen low battery sound
+Subject: [PATCH 06/45] BlueOS: SystemUI: Follow the chosen low battery sound
 
 The battery notification channel baked Settings.Global.LOW_BATTERY_SOUND in once. Its id now follows the sound and the channel is recreated when the setting changes.
 
@@ -11,7 +11,7 @@ Change-Id: I54ec2a80b7a914f1f13292110ad5eeda3afa7600
  1 file changed, 36 insertions(+), 4 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/util/NotificationChannels.java b/packages/SystemUI/src/com/android/systemui/util/NotificationChannels.java
-index 1976a084647e..51851397da27 100644
+index 1976a0846..51851397d 100644
 --- a/packages/SystemUI/src/com/android/systemui/util/NotificationChannels.java
 +++ b/packages/SystemUI/src/com/android/systemui/util/NotificationChannels.java
 @@ -18,9 +18,13 @@ import android.app.NotificationChannel;

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 12:31:22 +0100
-Subject: [PATCH 04/25] =?UTF-8?q?BlueOS:=20Launcher3:=200.7.2=20=E2=80=94?=
+Subject: [PATCH 04/28] =?UTF-8?q?BlueOS:=20Launcher3:=200.7.2=20=E2=80=94?=
  =?UTF-8?q?=20transparency=20for=20every=20material,=20icon=20plate=20tran?=
  =?UTF-8?q?sparency,=20Plana,=20Arona=20at=20her=20desk?=
 MIME-Version: 1.0
@@ -23,7 +23,7 @@ Change-Id: Ib6faafd0852fe35f7b6184b6b76de0be50a42ff0
  5 files changed, 204 insertions(+), 32 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index ae73216b2f..37e362ade3 100644
+index ae73216..37e362a 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -41,4 +41,33 @@
@@ -61,7 +61,7 @@ index ae73216b2f..37e362ade3 100644
 +    </string-array>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 0dba839c5c..afde364abc 100644
+index 0dba839..afde364 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -45,4 +45,33 @@
@@ -99,7 +99,7 @@ index 0dba839c5c..afde364abc 100644
 +    </string-array>
  </resources>
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index b1bd5df856..cc9d7b157e 100644
+index b1bd5df..cc9d7b1 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -24,13 +24,16 @@ import com.android.launcher3.views.ActivityContext
@@ -349,7 +349,7 @@ index b1bd5df856..cc9d7b157e 100644
 +    }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSIcons.kt b/src/com/android/launcher3/blueos/BlueOSIcons.kt
-index 895f423c96..f9d558789a 100644
+index 895f423..f9d5587 100644
 --- a/src/com/android/launcher3/blueos/BlueOSIcons.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 @@ -25,12 +25,15 @@ object BlueOSIcons {
@@ -373,7 +373,7 @@ index 895f423c96..f9d558789a 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
-index 4a91b82965..64bd5cd039 100644
+index 4a91b82..64bd5cd 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -53,11 +53,11 @@ object BlueOSColors {

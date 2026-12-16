@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 02:29:38 +0700
-Subject: [PATCH 13/19] =?UTF-8?q?BlueOS:=20Settings:=20character=20files?=
+Subject: [PATCH 13/21] =?UTF-8?q?BlueOS:=20Settings:=20character=20files?=
  =?UTF-8?q?=20=E2=80=94=20pick=20what=20to=20install=20or=20delete,=20lobb?=
  =?UTF-8?q?ies=20with=20their=20voices=20and=20music,=20add=20more=20from?=
  =?UTF-8?q?=20the=20same=20source?=
@@ -20,7 +20,7 @@ Change-Id: I1c72681c0819914b87e475338fa82f00ce44a016
  create mode 100755 src/com/android/settings/blueos/BlueOSLobbyNames.kt
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 930123d6cbe..2d5993889a2 100644
+index 930123d..2d59938 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -49,7 +49,7 @@
@@ -69,7 +69,7 @@ index 930123d6cbe..2d5993889a2 100644
 +    <string name="blueos_assets_again_gone">Эту папку или архив больше не прочитать: их перенесли или удалили. Выберите заново.</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 51a3bd78105..d4864c4c8e3 100644
+index 51a3bd7..d4864c4 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -55,7 +55,7 @@
@@ -119,7 +119,7 @@ index 51a3bd78105..d4864c4c8e3 100644
 +    <string name="blueos_assets_again_gone">That folder or archive cannot be read any more (moved or deleted). Pick it again.</string>
  </resources>
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index e45bf646d91..d627f5cba46 100644
+index e45bf64..d627f5c 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -6,6 +6,7 @@
@@ -839,7 +839,7 @@ index e45bf646d91..d627f5cba46 100644
          /** Words in a file's name or folders that tell whose voice it is. */
 diff --git a/src/com/android/settings/blueos/BlueOSLobbyNames.kt b/src/com/android/settings/blueos/BlueOSLobbyNames.kt
 new file mode 100755
-index 00000000000..a83a9b31cd7
+index 0000000..a83a9b3
 --- /dev/null
 +++ b/src/com/android/settings/blueos/BlueOSLobbyNames.kt
 @@ -0,0 +1,522 @@

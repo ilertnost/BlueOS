@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 00:14:05 +0200
-Subject: [PATCH 13/43] BlueOS: SystemUI: Battery and music widgets
+Subject: [PATCH 13/45] BlueOS: SystemUI: Battery and music widgets
 
 Two home screen widgets in the system palette colors (accent, dark theme):
 - Battery (2x2): phone charge ring, charging bolt, connected Bluetooth
@@ -65,7 +65,7 @@ Change-Id: I3c60fd19639734d7e22fe0b3b8a6e706d8440d2e
  create mode 100644 packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 
 diff --git a/packages/SystemUI/AndroidManifest.xml b/packages/SystemUI/AndroidManifest.xml
-index a83e306e053c..5fd3d1e20ce5 100644
+index a83e306e0..5fd3d1e20 100644
 --- a/packages/SystemUI/AndroidManifest.xml
 +++ b/packages/SystemUI/AndroidManifest.xml
 @@ -886,6 +886,29 @@
@@ -100,7 +100,7 @@ index a83e306e053c..5fd3d1e20ce5 100644
              android:name="com.android.systemui.people.PeopleProvider"
 diff --git a/packages/SystemUI/res/color/blueos_widget_card_bg.xml b/packages/SystemUI/res/color/blueos_widget_card_bg.xml
 new file mode 100644
-index 000000000000..7252c4139133
+index 000000000..7252c4139
 --- /dev/null
 +++ b/packages/SystemUI/res/color/blueos_widget_card_bg.xml
 @@ -0,0 +1,5 @@
@@ -111,7 +111,7 @@ index 000000000000..7252c4139133
 +</selector>
 diff --git a/packages/SystemUI/res/drawable/blueos_battery_ring.xml b/packages/SystemUI/res/drawable/blueos_battery_ring.xml
 new file mode 100644
-index 000000000000..c6ef6cd2cbf8
+index 000000000..c6ef6cd2c
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_battery_ring.xml
 @@ -0,0 +1,28 @@
@@ -145,7 +145,7 @@ index 000000000000..c6ef6cd2cbf8
 +</layer-list>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_bolt.xml b/packages/SystemUI/res/drawable/blueos_ic_bolt.xml
 new file mode 100644
-index 000000000000..27b8400122ac
+index 000000000..27b840012
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_bolt.xml
 @@ -0,0 +1,11 @@
@@ -162,7 +162,7 @@ index 000000000000..27b8400122ac
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_headphones.xml b/packages/SystemUI/res/drawable/blueos_ic_headphones.xml
 new file mode 100644
-index 000000000000..88962c4d469d
+index 000000000..88962c4d4
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_headphones.xml
 @@ -0,0 +1,11 @@
@@ -179,7 +179,7 @@ index 000000000000..88962c4d469d
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_music_note.xml b/packages/SystemUI/res/drawable/blueos_ic_music_note.xml
 new file mode 100644
-index 000000000000..f81574febdcc
+index 000000000..f81574feb
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_music_note.xml
 @@ -0,0 +1,14 @@
@@ -199,7 +199,7 @@ index 000000000000..f81574febdcc
 +</inset>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_pause.xml b/packages/SystemUI/res/drawable/blueos_ic_pause.xml
 new file mode 100644
-index 000000000000..ead57ab0c827
+index 000000000..ead57ab0c
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_pause.xml
 @@ -0,0 +1,11 @@
@@ -216,7 +216,7 @@ index 000000000000..ead57ab0c827
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_play.xml b/packages/SystemUI/res/drawable/blueos_ic_play.xml
 new file mode 100644
-index 000000000000..cdecd57fde6c
+index 000000000..cdecd57fd
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_play.xml
 @@ -0,0 +1,11 @@
@@ -233,7 +233,7 @@ index 000000000000..cdecd57fde6c
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_skip_next.xml b/packages/SystemUI/res/drawable/blueos_ic_skip_next.xml
 new file mode 100644
-index 000000000000..159e9e84c77f
+index 000000000..159e9e84c
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_skip_next.xml
 @@ -0,0 +1,11 @@
@@ -250,7 +250,7 @@ index 000000000000..159e9e84c77f
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_skip_previous.xml b/packages/SystemUI/res/drawable/blueos_ic_skip_previous.xml
 new file mode 100644
-index 000000000000..44fa860c284e
+index 000000000..44fa860c2
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_ic_skip_previous.xml
 @@ -0,0 +1,11 @@
@@ -267,7 +267,7 @@ index 000000000000..44fa860c284e
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_media_art_bg.xml b/packages/SystemUI/res/drawable/blueos_media_art_bg.xml
 new file mode 100644
-index 000000000000..200eb6b31108
+index 000000000..200eb6b31
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_media_art_bg.xml
 @@ -0,0 +1,7 @@
@@ -280,7 +280,7 @@ index 000000000000..200eb6b31108
 +</shape>
 diff --git a/packages/SystemUI/res/drawable/blueos_media_play_bg.xml b/packages/SystemUI/res/drawable/blueos_media_play_bg.xml
 new file mode 100644
-index 000000000000..0ae4d98b55ff
+index 000000000..0ae4d98b5
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_media_play_bg.xml
 @@ -0,0 +1,6 @@
@@ -292,7 +292,7 @@ index 000000000000..0ae4d98b55ff
 +</shape>
 diff --git a/packages/SystemUI/res/drawable/blueos_media_progress.xml b/packages/SystemUI/res/drawable/blueos_media_progress.xml
 new file mode 100644
-index 000000000000..50d100a49523
+index 000000000..50d100a49
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_media_progress.xml
 @@ -0,0 +1,18 @@
@@ -316,7 +316,7 @@ index 000000000000..50d100a49523
 +</layer-list>
 diff --git a/packages/SystemUI/res/drawable/blueos_widget_card.xml b/packages/SystemUI/res/drawable/blueos_widget_card.xml
 new file mode 100644
-index 000000000000..74c57898564b
+index 000000000..74c578985
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_widget_card.xml
 @@ -0,0 +1,7 @@
@@ -329,7 +329,7 @@ index 000000000000..74c57898564b
 +</shape>
 diff --git a/packages/SystemUI/res/layout/blueos_battery_widget.xml b/packages/SystemUI/res/layout/blueos_battery_widget.xml
 new file mode 100644
-index 000000000000..48c06949d300
+index 000000000..48c06949d
 --- /dev/null
 +++ b/packages/SystemUI/res/layout/blueos_battery_widget.xml
 @@ -0,0 +1,78 @@
@@ -413,7 +413,7 @@ index 000000000000..48c06949d300
 +</LinearLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget.xml b/packages/SystemUI/res/layout/blueos_media_widget.xml
 new file mode 100644
-index 000000000000..c3eadd692136
+index 000000000..c3eadd692
 --- /dev/null
 +++ b/packages/SystemUI/res/layout/blueos_media_widget.xml
 @@ -0,0 +1,100 @@
@@ -519,7 +519,7 @@ index 000000000000..c3eadd692136
 +</LinearLayout>
 diff --git a/packages/SystemUI/res/values-night/blueos_widget_colors.xml b/packages/SystemUI/res/values-night/blueos_widget_colors.xml
 new file mode 100644
-index 000000000000..410d02b54265
+index 000000000..410d02b54
 --- /dev/null
 +++ b/packages/SystemUI/res/values-night/blueos_widget_colors.xml
 @@ -0,0 +1,10 @@
@@ -535,7 +535,7 @@ index 000000000000..410d02b54265
 +</resources>
 diff --git a/packages/SystemUI/res/values-ru/blueos_widget_strings.xml b/packages/SystemUI/res/values-ru/blueos_widget_strings.xml
 new file mode 100644
-index 000000000000..17866afcc4a1
+index 000000000..17866afcc
 --- /dev/null
 +++ b/packages/SystemUI/res/values-ru/blueos_widget_strings.xml
 @@ -0,0 +1,14 @@
@@ -555,7 +555,7 @@ index 000000000000..17866afcc4a1
 +</resources>
 diff --git a/packages/SystemUI/res/values/blueos_widget_colors.xml b/packages/SystemUI/res/values/blueos_widget_colors.xml
 new file mode 100644
-index 000000000000..a9ce9ddd2fae
+index 000000000..a9ce9ddd2
 --- /dev/null
 +++ b/packages/SystemUI/res/values/blueos_widget_colors.xml
 @@ -0,0 +1,10 @@
@@ -571,7 +571,7 @@ index 000000000000..a9ce9ddd2fae
 +</resources>
 diff --git a/packages/SystemUI/res/values/blueos_widget_strings.xml b/packages/SystemUI/res/values/blueos_widget_strings.xml
 new file mode 100644
-index 000000000000..e5641c2acde9
+index 000000000..e5641c2ac
 --- /dev/null
 +++ b/packages/SystemUI/res/values/blueos_widget_strings.xml
 @@ -0,0 +1,15 @@
@@ -592,7 +592,7 @@ index 000000000000..e5641c2acde9
 +</resources>
 diff --git a/packages/SystemUI/res/xml/blueos_battery_widget_info.xml b/packages/SystemUI/res/xml/blueos_battery_widget_info.xml
 new file mode 100644
-index 000000000000..2267c19bae5c
+index 000000000..2267c19ba
 --- /dev/null
 +++ b/packages/SystemUI/res/xml/blueos_battery_widget_info.xml
 @@ -0,0 +1,13 @@
@@ -611,7 +611,7 @@ index 000000000000..2267c19bae5c
 +    android:widgetCategory="home_screen" />
 diff --git a/packages/SystemUI/res/xml/blueos_media_widget_info.xml b/packages/SystemUI/res/xml/blueos_media_widget_info.xml
 new file mode 100644
-index 000000000000..3267aa4bc51e
+index 000000000..3267aa4bc
 --- /dev/null
 +++ b/packages/SystemUI/res/xml/blueos_media_widget_info.xml
 @@ -0,0 +1,15 @@
@@ -632,7 +632,7 @@ index 000000000000..3267aa4bc51e
 +    android:widgetCategory="home_screen" />
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 new file mode 100644
-index 000000000000..d4a7ecd92cc8
+index 000000000..d4a7ecd92
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 @@ -0,0 +1,134 @@
@@ -772,7 +772,7 @@ index 000000000000..d4a7ecd92cc8
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 new file mode 100644
-index 000000000000..a0225a35389c
+index 000000000..a0225a353
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 @@ -0,0 +1,243 @@

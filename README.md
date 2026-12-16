@@ -18,12 +18,12 @@ A fan-made Android 17 ROM inspired by **Blue Archive**, built on **LineageOS 24.
 
 | Device | Release | Guide |
 | --- | --- | --- |
-| **Google Pixel 6a** (`bluejay`) | [BlueOS 1.0.1](https://github.com/m89wppy/BlueOS/releases/tag/v1.0.1-bluejay) | [Install](docs/install/INSTALL.md) |
+| **Google Pixel 6a** (`bluejay`) | [BlueOS 1.1](https://github.com/m89wppy/BlueOS/releases/tag/v1.1-bluejay) | [Install](docs/install/INSTALL.md) |
 | **Google Pixel 6** (`oriole`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-oriole) | [Install](docs/install/INSTALL-Pixel6.md) |
 | **Samsung Galaxy S20 FE Snapdragon** (`r8q`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-r8q) | [Install](docs/install/INSTALL-S20FE.md) |
 | **Xiaomi Redmi Note 8 / 8T** (`ginkgo`, `willow`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-ginkgo) | [Install](docs/install/INSTALL-RedmiNote8.md) |
 | **Xiaomi 12 Pro** (`zeus`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-zeus) | [Install](docs/install/INSTALL-Xiaomi12Pro.md) |
-| **TrebleDroid GSI** (`arm64_bvN4`) | [BlueOS 1.0](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-gsi-treble) | [DSU guide](docs/install/GSI.md) |
+| **TrebleDroid GSI** (`arm64_bvN4`) | [BlueOS 1.1](https://github.com/m89wppy/BlueOS/releases/tag/v1.1-gsi-treble) | [DSU guide](docs/install/GSI.md) |
 | **POCO X3 Pro** (`vayu`, `bhima`) | [BlueOS 0.9.0](https://github.com/m89wppy/BlueOS/releases/tag/v0.9.0-vayu) | [Install](docs/install/INSTALL-POCOX3Pro.md) |
 | **Xiaomi Mi 9 Transparent Edition** (`cepheus`) | [BlueOS 0.9.0](https://github.com/m89wppy/BlueOS/releases/tag/v0.9.0-cepheus) | [Install](docs/install/INSTALL-Mi9.md) |
 | **OnePlus 9 Pro** (`lemonadep`) | [BlueOS 0.9.0](https://github.com/m89wppy/BlueOS/releases/tag/v0.9.0-lemonadep) | [Install](docs/install/INSTALL-OnePlus9Pro.md) |
@@ -31,7 +31,18 @@ A fan-made Android 17 ROM inspired by **Blue Archive**, built on **LineageOS 24.
 
 Back up your data before flashing — unlocking the bootloader and formatting wipe the phone. GSI compatibility varies by device.
 
-## What's new in 1.0.1
+## What's new in 1.1
+
+BlueOS 1.1 introduces **Blue-chan** (BlueOS's own original mascot with 7-language voices and full voice assistant support), **Fastfetch 2.0** and new custom lock-screen clocks, a redesigned **Dynamic Island 1.1**, original **iOS & One UI** app transition animations, a full **HSV color picker**, and a searchable/sortable **Character Assets** picker.
+
+- **Blue-chan (original BlueOS mascot):** bundled Spine model and 7-language voices (`ru`, `en`, `es`, `zh`, `ja`, `ko`, `hi`), dedicated widget, full voice assistant support (wake phrases, dedicated voice/prompt settings, live lip-sync), and smart character widget text layout.
+- **Fastfetch 2.0 & new lock-screen clocks:** unified Fastfetch clock (11 layouts, 10 themes, 9 frames, 9 digit styles, firm BlueOS vector/ASCII/pixel logos & Arona/Plana/Blue-chan ASCII art with Edge/Window/Fade framing), plus **Schale HUD** and **7×9 Dot Matrix** clocks and fixed lock-screen preview.
+- **Dynamic Island 1.1:** redesigned Timer, Stopwatch, Call, and Screen Record cards matching Music, liquid source switching, app-to-island close animation with absorb bounce, widget-grade 32-band equalizers, seamless marquee, and DeskClock foreground timer/stopwatch stability.
+- **Original app animations (iOS & One UI):** clean ground-up BlueOS One UI and Apple-spring iOS app open/close animations with seamless 2-layer Gaussian blur, swipe momentum inheritance, continuous squircle corners, and zero third-party ROM animation code (stock Android remains untouched as an option).
+- **Customization & polish:** full 2D HSV custom color picker with live before/after preview, live Light/Dark & palette refresh for home folders, searchable/filterable/sortable Character Assets import/delete picker (7 categories, 6 sort modes), and fixed Wallpaper & Style opening animation.
+
+<details>
+<summary>What's new in 1.0.1</summary>
 
 BlueOS 1.0.1 expands the voice assistant, brings 5 new languages, adds custom nicknames and separate Arona/Plana widgets, speeds up Dynamic Island adaptive colors, and fixes System Update local/OTA installs and 1.0 visual bugs.
 
@@ -41,6 +52,8 @@ BlueOS 1.0.1 expands the voice assistant, brings 5 new languages, adds custom ni
 - **Independent Arona & Plana widgets:** dedicated **Arona** and **Plana** widgets usable side by side on the home screen, plus per-widget Material 3 Expressive controls on the Character widget.
 - **Faster Dynamic Island colors & cleaner Settings:** quicker dynamic color adaptation in Dynamic Island, BlueOS Settings reorganized into 4 categories with a direct Voice Assistant entry.
 - **Fixes:** fixed Local Update & OTA downloads in System Update (`init.lineage-updater.rc`) and removed Updater SELinux log spam; fixed black wallpaper preview on first install, wallpaper equalizer landscape-exit artifacts, and equalizer freezing after audio stops.
+
+</details>
 
 <details>
 <summary>Full 1.0 feature overview</summary>
@@ -102,7 +115,7 @@ BlueOS is an unofficial fan project and is not affiliated with Nexon, Yostar, or
 
 - [Build guide](docs/BUILDING.md) and [porting guide](docs/PORTING.md)
 - [Guide for AI coding agents](AGENTS.md)
-- [1.0.1 release tree](https://github.com/m89wppy/BlueOS/tree/v1.0.1-bluejay) · [Acknowledgements](docs/THANKS.md)
+- [1.1 release tree](https://github.com/m89wppy/BlueOS/tree/v1.1-bluejay) · [Acknowledgements](docs/THANKS.md)
 
 **Repository layout**
 - `config/blueos.mk` — hooks BlueOS into a LineageOS build (one line in `vendor/extra/product.mk`).

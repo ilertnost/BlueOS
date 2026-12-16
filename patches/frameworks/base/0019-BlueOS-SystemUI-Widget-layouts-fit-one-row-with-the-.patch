@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 10:26:41 +0100
-Subject: [PATCH 19/43] BlueOS: SystemUI: Widget layouts fit one row with the
+Subject: [PATCH 19/45] BlueOS: SystemUI: Widget layouts fit one row with the
  margin
 
 Size thresholds include the 8 dp margin (one row is 122.7 dp on the 5x6
@@ -23,7 +23,7 @@ Change-Id: I1f354d77337ba9ce068162bc3ef8f132533f206e
  8 files changed, 60 insertions(+), 15 deletions(-)
 
 diff --git a/packages/SystemUI/res/layout/blueos_battery_widget_small.xml b/packages/SystemUI/res/layout/blueos_battery_widget_small.xml
-index f32bc9aa7d5a..b31444d570d9 100644
+index f32bc9aa7..b31444d57 100644
 --- a/packages/SystemUI/res/layout/blueos_battery_widget_small.xml
 +++ b/packages/SystemUI/res/layout/blueos_battery_widget_small.xml
 @@ -25,8 +25,8 @@
@@ -38,7 +38,7 @@ index f32bc9aa7d5a..b31444d570d9 100644
              android:indeterminate="false"
              android:max="100"
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget_wide.xml b/packages/SystemUI/res/layout/blueos_media_widget_wide.xml
-index 86ff82933071..fb5635bc317b 100644
+index 86ff82933..fb5635bc3 100644
 --- a/packages/SystemUI/res/layout/blueos_media_widget_wide.xml
 +++ b/packages/SystemUI/res/layout/blueos_media_widget_wide.xml
 @@ -27,11 +27,11 @@
@@ -84,7 +84,7 @@ index 86ff82933071..fb5635bc317b 100644
  
              <ImageView
 diff --git a/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml b/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml
-index e4cdcff76859..d951c90b86f3 100644
+index e4cdcff76..d951c90b8 100644
 --- a/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml
 +++ b/packages/SystemUI/res/layout/blueos_summary_widget_dark_text.xml
 @@ -25,6 +25,7 @@
@@ -117,7 +117,7 @@ index e4cdcff76859..d951c90b86f3 100644
          android:layout_width="wrap_content"
          android:layout_height="wrap_content"
 diff --git a/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml b/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml
-index a66d7454799e..df6f35b602ee 100644
+index a66d74547..df6f35b60 100644
 --- a/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml
 +++ b/packages/SystemUI/res/layout/blueos_summary_widget_light_text.xml
 @@ -25,6 +25,7 @@
@@ -150,7 +150,7 @@ index a66d7454799e..df6f35b602ee 100644
          android:layout_width="wrap_content"
          android:layout_height="wrap_content"
 diff --git a/packages/SystemUI/res/xml/blueos_eq_full_info.xml b/packages/SystemUI/res/xml/blueos_eq_full_info.xml
-index 62b76ccf8008..7db576bc0232 100644
+index 62b76ccf8..7db576bc0 100644
 --- a/packages/SystemUI/res/xml/blueos_eq_full_info.xml
 +++ b/packages/SystemUI/res/xml/blueos_eq_full_info.xml
 @@ -10,6 +10,6 @@
@@ -162,7 +162,7 @@ index 62b76ccf8008..7db576bc0232 100644
      android:updatePeriodMillis="0"
      android:widgetCategory="home_screen" />
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
-index 626d525c003f..42d2f974d5c3 100644
+index 626d525c0..42d2f974d 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSBatteryWidgetProvider.kt
 @@ -55,7 +55,8 @@ internal object BlueOSBatteryWidget {
@@ -176,7 +176,7 @@ index 626d525c003f..42d2f974d5c3 100644
  
      private var started = false
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
-index f1b01af9d9e8..21bbf8ce93c7 100644
+index f1b01af9d..21bbf8ce9 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 @@ -93,10 +93,12 @@ internal object BlueOSMediaWidget {
@@ -195,7 +195,7 @@ index f1b01af9d9e8..21bbf8ce93c7 100644
              ),
              Kind(
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
-index 17cdb1662a8c..bf2cd1f5f6bf 100644
+index 17cdb1662..bf2cd1f5f 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 @@ -35,6 +35,7 @@ import android.provider.CalendarContract

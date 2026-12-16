@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 14 Nov 2026 09:54:14 +0700
-Subject: [PATCH 9/9] BlueOS: credit header in every BlueOS source file
+Subject: [PATCH 09/10] BlueOS: credit header in every BlueOS source file
 
 So that anyone reusing BlueOS code (or their tools) sees where it
 comes from and what the licence asks: keep NOTICE and credit BlueOS by GDmio.
@@ -15,7 +15,7 @@ Change-Id: I04b2d4aba6e91ac8b23f9bba4ecfd9b750dd3c4b
  4 files changed, 20 insertions(+), 48 deletions(-)
 
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java
-index ea24ba9e..870bdc11 100644
+index ea24ba9..870bdc1 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java
 @@ -1,17 +1,10 @@
@@ -42,7 +42,7 @@ index ea24ba9e..870bdc11 100644
  
  package com.android.calendar.widget;
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java
-index 2120964c..4d43e33f 100644
+index 2120964..4d43e33 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownConfigActivity.java
 @@ -1,17 +1,10 @@
@@ -69,7 +69,7 @@ index 2120964c..4d43e33f 100644
  
  package com.android.calendar.widget;
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
-index ba5c24f8..5d5dcf82 100644
+index ba5c24f..5d5dcf8 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCountdownWidgetProvider.java
 @@ -1,17 +1,10 @@
@@ -96,7 +96,7 @@ index ba5c24f8..5d5dcf82 100644
  
  package com.android.calendar.widget;
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index 4309b1d8..b9e3289c 100644
+index 4309b1d..b9e3289 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -1,17 +1,10 @@

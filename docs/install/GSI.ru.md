@@ -3,7 +3,7 @@
 [English](GSI.md) | **Русский**
 
 GSI — это один образ системы, который можно запустить на многих телефонах с Android: он заменяет только саму систему,
-а всё, что относится к железу, остаётся от прошивки телефона. Образ BlueOS 1.0 GSI лежит в [релизе BlueOS 1.0 GSI](https://github.com/m89wppy/BlueOS/releases/tag/v1.0-gsi-treble).
+а всё, что относится к железу, остаётся от прошивки телефона. Образ BlueOS 1.0 GSI лежит в [релизе BlueOS 1.0 GSI](https://github.com/m89wppy/BlueOS/releases/tag/v1.1-gsi-treble).
 
 Образ собран на **TrebleDroid**: это набор исправлений для GSI, с которыми система лучше загружается и работает на
 телефонах разных марок. Прошлый образ (`v0.8.1-gsi`) был без них, и у тестеров он зависал на загрузке, не работали камера
@@ -51,10 +51,10 @@ Google Play внутри (MindTheGapps). Персонажей и звуков и
 ## Что скачать
 | Файл | Зачем |
 |---|---|
-| `BlueOS-1.0-gsi_arm64_bvN4-20261204.img.gz` | сам образ: 1,8 ГБ, распакованный 3,6 ГБ |
+| `BlueOS-1.1-gsi_arm64_bvN4-20261216.img.gz` | сам образ: 1,9 ГБ, распакованный 3,6 ГБ |
 | `SHA256SUMS` | контрольная сумма, чтобы проверить, что файл скачался целиком |
 
-Проверка: Windows (PowerShell) — `Get-FileHash .\BlueOS-1.0-gsi_arm64_bvN4-20261204.img.gz`, Linux/macOS —
+Проверка: Windows (PowerShell) — `Get-FileHash .\BlueOS-1.1-gsi_arm64_bvN4-20261216.img.gz`, Linux/macOS —
 `sha256sum -c SHA256SUMS`. Суммы должны совпасть.
 
 Понадобятся компьютер, кабель и [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
@@ -64,7 +64,7 @@ Google Play внутри (MindTheGapps). Персонажей и звуков и
 GSI запускается рядом с вашей системой, данные остаются. Следующая перезагрузка вернёт телефон в обычную систему.
 Распаковывать файл **не нужно**.
 
-Нужны разблокированный загрузчик и **около 25 ГБ свободного места** в памяти телефона: 1,8 ГБ на сам файл, 3,6 ГБ на
+Нужны разблокированный загрузчик и **около 25 ГБ свободного места** в памяти телефона: 1,9 ГБ на сам файл, 3,6 ГБ на
 систему, 8 ГБ на данные GSI, а на большинстве новых телефонов Android ещё требует оставить запас размером с системный
 раздел телефона (обычно 8–14 ГБ). Если места меньше, установка закончится ошибкой. Можно обойтись меньшим: в последней
 команде замените `8589934592` (8 ГБ под данные GSI) на `4294967296` (4 ГБ).
@@ -72,9 +72,9 @@ GSI запускается рядом с вашей системой, данны
 Команды выполняйте в папке, где лежит скачанный файл (или укажите полный путь к нему).
 
 ```
-adb push BlueOS-1.0-gsi_arm64_bvN4-20261204.img.gz /sdcard/Download/blueos_gsi.img.gz
+adb push BlueOS-1.1-gsi_arm64_bvN4-20261216.img.gz /sdcard/Download/blueos_gsi.img.gz
 adb shell setprop persist.sys.fflag.override.settings_dynamic_system true
-adb shell am start-activity -n com.android.dynsystem/com.android.dynsystem.VerificationActivity -a android.os.image.action.START_INSTALL -d file:///storage/emulated/0/Download/blueos_gsi.img.gz --el KEY_SYSTEM_SIZE 3627110400 --el KEY_USERDATA_SIZE 8589934592
+adb shell am start-activity -n com.android.dynsystem/com.android.dynsystem.VerificationActivity -a android.os.image.action.START_INSTALL -d file:///storage/emulated/0/Download/blueos_gsi.img.gz --el KEY_SYSTEM_SIZE 3640905728 --el KEY_USERDATA_SIZE 8589934592
 ```
 Число после `KEY_SYSTEM_SIZE` — точный размер распакованного образа в байтах, он свой у каждого образа. С другим числом установка закончится ошибкой, поэтому копируйте команду из этой инструкции для того образа, который скачали.
 
@@ -116,7 +116,7 @@ adb bugreport bugreport.zip
 **Этот способ на реальном телефоне не проверялся.** Это обычная установка GSI для Android, но отдельные телефоны требуют
 своих шагов. Сначала попробуйте способ 1.
 
-1. Распакуйте `.img.gz` (Windows — 7-Zip, Linux/macOS — `gunzip`), получится `BlueOS-1.0-gsi_arm64_bvN4-20261204.img`.
+1. Распакуйте `.img.gz` (Windows — 7-Zip, Linux/macOS — `gunzip`), получится `BlueOS-1.1-gsi_arm64_bvN4-20261216.img`.
 2. Возьмите файл `vbmeta.img` из заводской прошивки своего телефона и выключите проверку системы:
 ```
 adb reboot bootloader
@@ -125,7 +125,7 @@ fastboot flash --disable-verity --disable-verification vbmeta vbmeta.img
 3. Поставьте образ и сотрите данные:
 ```
 fastboot reboot fastboot
-fastboot flash system BlueOS-1.0-gsi_arm64_bvN4-20261204.img
+fastboot flash system BlueOS-1.1-gsi_arm64_bvN4-20261216.img
 fastboot -w
 fastboot reboot
 ```

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 23:18:51 +0700
-Subject: [PATCH] BlueOS: packages/apps/Launcher3 changes for 1.0.1
+Subject: [PATCH 27/28] BlueOS: packages/apps/Launcher3 changes for 1.0.1
 
 Change-Id: Ifa7e68a0a19433ea00bb4f8bad8273c9fcf1eb7c
 ---
@@ -45,7 +45,7 @@ Change-Id: Ifa7e68a0a19433ea00bb4f8bad8273c9fcf1eb7c
  create mode 100644 src/com/android/launcher3/blueos/conversation/AssistantConfig.kt
 
 diff --git a/AndroidManifest-common.xml b/AndroidManifest-common.xml
-index 592e8c0751..9c21db179e 100644
+index 592e8c0..9c21db1 100644
 --- a/AndroidManifest-common.xml
 +++ b/AndroidManifest-common.xml
 @@ -248,6 +248,17 @@
@@ -68,7 +68,7 @@ index 592e8c0751..9c21db179e 100644
              android:label="@string/blueos_dialog_assistant_name"
 diff --git a/res/values-es/blueos_conversation_strings.xml b/res/values-es/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..e88cd2e782
+index 0000000..e88cd2e
 --- /dev/null
 +++ b/res/values-es/blueos_conversation_strings.xml
 @@ -0,0 +1,234 @@
@@ -308,7 +308,7 @@ index 0000000000..e88cd2e782
 +</resources>
 diff --git a/res/values-es/blueos_strings.xml b/res/values-es/blueos_strings.xml
 new file mode 100644
-index 0000000000..76d7026fce
+index 0000000..76d7026
 --- /dev/null
 +++ b/res/values-es/blueos_strings.xml
 @@ -0,0 +1,117 @@
@@ -431,7 +431,7 @@ index 0000000000..76d7026fce
 +</resources>
 diff --git a/res/values-hi/blueos_conversation_strings.xml b/res/values-hi/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..f82476d46a
+index 0000000..f82476d
 --- /dev/null
 +++ b/res/values-hi/blueos_conversation_strings.xml
 @@ -0,0 +1,234 @@
@@ -671,7 +671,7 @@ index 0000000000..f82476d46a
 +</resources>
 diff --git a/res/values-hi/blueos_strings.xml b/res/values-hi/blueos_strings.xml
 new file mode 100644
-index 0000000000..bd67e7106e
+index 0000000..bd67e71
 --- /dev/null
 +++ b/res/values-hi/blueos_strings.xml
 @@ -0,0 +1,117 @@
@@ -794,7 +794,7 @@ index 0000000000..bd67e7106e
 +</resources>
 diff --git a/res/values-ja/blueos_conversation_strings.xml b/res/values-ja/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..fd0a7cdfad
+index 0000000..fd0a7cd
 --- /dev/null
 +++ b/res/values-ja/blueos_conversation_strings.xml
 @@ -0,0 +1,234 @@
@@ -1034,7 +1034,7 @@ index 0000000000..fd0a7cdfad
 +</resources>
 diff --git a/res/values-ja/blueos_strings.xml b/res/values-ja/blueos_strings.xml
 new file mode 100644
-index 0000000000..0d578a0c95
+index 0000000..0d578a0
 --- /dev/null
 +++ b/res/values-ja/blueos_strings.xml
 @@ -0,0 +1,117 @@
@@ -1157,7 +1157,7 @@ index 0000000000..0d578a0c95
 +</resources>
 diff --git a/res/values-ko/blueos_conversation_strings.xml b/res/values-ko/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..c64a7e1036
+index 0000000..c64a7e1
 --- /dev/null
 +++ b/res/values-ko/blueos_conversation_strings.xml
 @@ -0,0 +1,234 @@
@@ -1397,7 +1397,7 @@ index 0000000000..c64a7e1036
 +</resources>
 diff --git a/res/values-ko/blueos_strings.xml b/res/values-ko/blueos_strings.xml
 new file mode 100644
-index 0000000000..c6cb176aac
+index 0000000..c6cb176
 --- /dev/null
 +++ b/res/values-ko/blueos_strings.xml
 @@ -0,0 +1,117 @@
@@ -1519,7 +1519,7 @@ index 0000000000..c6cb176aac
 +    <string name="blueos_widget_ctrl_all_settings">캐릭터 설정</string>
 +</resources>
 diff --git a/res/values-ru/blueos_conversation_strings.xml b/res/values-ru/blueos_conversation_strings.xml
-index 1946b90f43..71ca5683c7 100644
+index 1946b90..71ca568 100644
 --- a/res/values-ru/blueos_conversation_strings.xml
 +++ b/res/values-ru/blueos_conversation_strings.xml
 @@ -155,4 +155,80 @@
@@ -1604,7 +1604,7 @@ index 1946b90f43..71ca5683c7 100644
 +    <string name="blueos_dialog_delete">Удалить</string>
  </resources>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index f7418ca07c..8dd5624ecc 100644
+index f7418ca..8dd5624 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -98,4 +98,20 @@
@@ -1630,7 +1630,7 @@ index f7418ca07c..8dd5624ecc 100644
  </resources>
 diff --git a/res/values-zh-rCN/blueos_conversation_strings.xml b/res/values-zh-rCN/blueos_conversation_strings.xml
 new file mode 100644
-index 0000000000..6f248d5ad2
+index 0000000..6f248d5
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_conversation_strings.xml
 @@ -0,0 +1,234 @@
@@ -1870,7 +1870,7 @@ index 0000000000..6f248d5ad2
 +</resources>
 diff --git a/res/values-zh-rCN/blueos_strings.xml b/res/values-zh-rCN/blueos_strings.xml
 new file mode 100644
-index 0000000000..07dea8d0e7
+index 0000000..07dea8d
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_strings.xml
 @@ -0,0 +1,117 @@
@@ -1992,7 +1992,7 @@ index 0000000000..07dea8d0e7
 +    <string name="blueos_widget_ctrl_all_settings">角色设置</string>
 +</resources>
 diff --git a/res/values/blueos_conversation_strings.xml b/res/values/blueos_conversation_strings.xml
-index 0e17f70e24..08e4188ac7 100644
+index 0e17f70..08e4188 100644
 --- a/res/values/blueos_conversation_strings.xml
 +++ b/res/values/blueos_conversation_strings.xml
 @@ -155,4 +155,80 @@
@@ -2077,7 +2077,7 @@ index 0e17f70e24..08e4188ac7 100644
 +    <string name="blueos_dialog_delete">Delete</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 9ecfb4e0ac..83e042e377 100644
+index 9ecfb4e..83e042e 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -102,4 +102,20 @@
@@ -2102,7 +2102,7 @@ index 9ecfb4e0ac..83e042e377 100644
 +    <string name="blueos_widget_ctrl_all_settings">Character settings</string>
  </resources>
 diff --git a/res/xml/widget_sections.xml b/res/xml/widget_sections.xml
-index 331ecb42c9..1ea774001b 100644
+index 331ecb4..1ea7740 100644
 --- a/res/xml/widget_sections.xml
 +++ b/res/xml/widget_sections.xml
 @@ -34,6 +34,8 @@
@@ -2115,7 +2115,7 @@ index 331ecb42c9..1ea774001b 100644
          <!-- SystemUI BlueOS widgets -->
          <widget launcher:provider="com.android.systemui/.blueos.widgets.BlueOSBatteryWidgetProvider" />
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index 7879f36647..0fbd420f12 100644
+index 7879f36..0fbd420 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -9,15 +9,21 @@
@@ -2909,7 +2909,7 @@ index 7879f36647..0fbd420f12 100644
  }
 diff --git a/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt b/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt
 new file mode 100644
-index 0000000000..e74e9e5e56
+index 0000000..e74e9e5
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/conversation/AssistantConfig.kt
 @@ -0,0 +1,579 @@
@@ -3493,7 +3493,7 @@ index 0000000000..e74e9e5e56
 +    }
 +}
 diff --git a/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt b/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt
-index a9093b0715..a87f345f38 100644
+index a9093b0..a87f345 100644
 --- a/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt
 +++ b/src/com/android/launcher3/blueos/conversation/BlueOSConversationActivity.kt
 @@ -20,8 +20,10 @@ import android.provider.Settings
@@ -5119,7 +5119,7 @@ index a9093b0715..a87f345f38 100644
          @JvmStatic
          fun open(context: Context, character: Character) {
 diff --git a/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt b/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt
-index adc88de92b..d147753da2 100644
+index adc88de..d147753 100644
 --- a/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt
 +++ b/src/com/android/launcher3/blueos/conversation/BlueOSWakeService.kt
 @@ -46,7 +46,9 @@ import java.util.Locale
@@ -5468,7 +5468,7 @@ index adc88de92b..d147753da2 100644
  
      private fun end() {
 diff --git a/src/com/android/launcher3/blueos/conversation/ConversationActions.kt b/src/com/android/launcher3/blueos/conversation/ConversationActions.kt
-index a9404292d8..847af0aa51 100644
+index a940429..847af0a 100644
 --- a/src/com/android/launcher3/blueos/conversation/ConversationActions.kt
 +++ b/src/com/android/launcher3/blueos/conversation/ConversationActions.kt
 @@ -138,15 +138,38 @@ internal data class DateParts(val key: String, val day: LocalDate, val time: Loc
@@ -5533,7 +5533,7 @@ index a9404292d8..847af0aa51 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/conversation/ConversationApi.kt b/src/com/android/launcher3/blueos/conversation/ConversationApi.kt
-index b5c2799521..a3b56626f7 100644
+index b5c2799..a3b5662 100644
 --- a/src/com/android/launcher3/blueos/conversation/ConversationApi.kt
 +++ b/src/com/android/launcher3/blueos/conversation/ConversationApi.kt
 @@ -4,12 +4,12 @@ import android.content.Context
@@ -7003,7 +7003,7 @@ index b5c2799521..a3b56626f7 100644
      val candidates = aliases[clean] ?: listOf(clean)
      val pm = context.packageManager
 diff --git a/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt b/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt
-index ea38db2a48..6ed8e11647 100644
+index ea38db2..6ed8e11 100644
 --- a/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt
 +++ b/src/com/android/launcher3/blueos/conversation/ConversationVoice.kt
 @@ -7,15 +7,22 @@ import android.media.AudioFocusRequest
@@ -7143,7 +7143,7 @@ index ea38db2a48..6ed8e11647 100644
  }
  
 diff --git a/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt b/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt
-index bfc68e9138..a48f48e3ec 100644
+index bfc68e9..a48f48e 100644
 --- a/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt
 +++ b/src/com/android/launcher3/blueos/conversation/OfflineSpeech.kt
 @@ -24,10 +24,10 @@ import kotlin.math.sqrt
@@ -7227,7 +7227,7 @@ index bfc68e9138..a48f48e3ec 100644
      }
  }
 diff --git a/src/com/android/launcher3/blueos/conversation/WakePhrase.kt b/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
-index 83b6ab97ac..78073998f9 100644
+index 83b6ab9..7807399 100644
 --- a/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
 +++ b/src/com/android/launcher3/blueos/conversation/WakePhrase.kt
 @@ -1,41 +1,170 @@
@@ -7419,7 +7419,7 @@ index 83b6ab97ac..78073998f9 100644
 +    fun isDecline(text: String): Boolean = declinePattern.matches(text.trim())
 +}
 diff --git a/src/com/android/launcher3/dagger/LauncherModelModule.kt b/src/com/android/launcher3/dagger/LauncherModelModule.kt
-index 26f5e4ea88..ee053598f1 100644
+index 26f5e4e..ee05359 100644
 --- a/src/com/android/launcher3/dagger/LauncherModelModule.kt
 +++ b/src/com/android/launcher3/dagger/LauncherModelModule.kt
 @@ -89,13 +89,25 @@ abstract class LauncherModelModule {

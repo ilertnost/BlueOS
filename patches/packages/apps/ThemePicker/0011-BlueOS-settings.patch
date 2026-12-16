@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 11:33:45 +0100
-Subject: [PATCH 11/24] =?UTF-8?q?BlueOS:=20=C2=AB=D0=AD=D0=BA=D0=B2=D0=B0?=
+Subject: [PATCH 11/26] =?UTF-8?q?BlueOS:=20=C2=AB=D0=AD=D0=BA=D0=B2=D0=B0?=
  =?UTF-8?q?=D0=BB=D0=B0=D0=B9=D0=B7=D0=B5=D1=80=20=D0=BD=D0=B0=20=D0=BE?=
  =?UTF-8?q?=D0=B1=D0=BE=D1=8F=D1=85=C2=BB=20settings?=
 MIME-Version: 1.0
@@ -17,7 +17,7 @@ Change-Id: Iba7fa1012abd748918e248cd3cb0c50bbc5e9797
  3 files changed, 99 insertions(+)
 
 diff --git a/res/values-ru/blueos_08_strings.xml b/res/values-ru/blueos_08_strings.xml
-index 549084ce..2cb424e8 100644
+index 549084c..2cb424e 100644
 --- a/res/values-ru/blueos_08_strings.xml
 +++ b/res/values-ru/blueos_08_strings.xml
 @@ -64,5 +64,36 @@
@@ -58,7 +58,7 @@ index 549084ce..2cb424e8 100644
 +    <string name="blueos_s_halo_beat_d">Пока играет музыка, нимб над часами на экране блокировки чуть увеличивается и вспыхивает на каждом ударе</string>
  </resources>
 diff --git a/res/values/blueos_08_strings.xml b/res/values/blueos_08_strings.xml
-index b982e649..90f238a9 100644
+index b982e64..90f238a 100644
 --- a/res/values/blueos_08_strings.xml
 +++ b/res/values/blueos_08_strings.xml
 @@ -64,5 +64,36 @@
@@ -99,7 +99,7 @@ index b982e649..90f238a9 100644
 +    <string name="blueos_s_halo_beat_d">While music plays, the halo over the lock screen clock grows a little and glows on every beat</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 2b9d0ab2..9f2ee7e3 100644
+index 2b9d0ab..9f2ee7e 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -187,6 +187,21 @@ class BlueOSSettingsActivity : Activity() {

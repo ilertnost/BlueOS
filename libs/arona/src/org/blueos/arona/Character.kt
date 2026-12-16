@@ -12,9 +12,8 @@ package org.blueos.arona
 import android.content.ContentResolver
 
 /**
- * 0.7.2: who lives on the lock screen and in the widget («Персонаж»). Plana (NP0035_spr) is the only other model
- * from the game with Arona's live rig (Touch_Eye_Key / Touch_Point_Key, Pat, blink, expressions); the students'
- * story sprites have no touch at all. Everything that differs between the two models is here.
+ * Who lives on the lock screen and in the widget. The IDs are persisted, so Arona and Plana keep their
+ * original IDs. Blue-chan uses an original, offline Spine rig with the same interaction contract.
  */
 enum class Character(
     val id: Int,
@@ -42,7 +41,14 @@ enum class Character(
     PLANA(1, "spine/plana", "NP0035_spr", "plana/voice", "Head_set",
         "Mouth_", listOf("Mouth_04", "Mouth_05", "Mouth_08"),
         // measured in spine-models (setup pose bounds; the eye bone at −24, 910 vs Arona's 3, 874)
-        AronaView.Viewport(-620f, -848f, 1154f, 2216f), AronaView.Viewport(-357f, 186f, 660f, 1187f), "13", "10", false);
+        AronaView.Viewport(-620f, -848f, 1154f, 2216f), AronaView.Viewport(-357f, 186f, 660f, 1187f), "13", "10", false),
+    BLUECHAN(2, "spine/bluechan", "bluechan", "bluechan/voice", "Head",
+        "Mouse_", listOf("Mouse_04", "Mouse_13", "Mouse_03"),
+        // Spine 4.2.12 sweep of all 47 clips gave x=[-163.2, 166.8], y=[-4.1, 980.7].
+        AronaView.Viewport(-176f, -9f, 356f, 1005f), AronaView.Viewport(-169f, 465f, 338f, 530f), "30", "28", false);
+
+    /** Blue-chan works in a roughly half-sized coordinate system; do not shrink the gesture key limits. */
+    internal val viewUnitScale: Float get() = if (this == BLUECHAN) fullBody.h / AronaView.FULL_BODY.h else 1f
 
     val dir: String get() = BlueOSMedia.dir(spine, "$model.skel")
     val voiceDir: String get() = BlueOSMedia.dir(voice)
@@ -58,11 +64,17 @@ enum class Character(
     val deskAvailable: Boolean get() = hasDesk && BlueOSMedia.has("spine/arona_desk", "arona_desk.skel")
 
     companion object {
-        /** The chosen one, or the other one if only she is there. */
+        /** Preserve the legacy Arona/Plana fallback. The bundled mascot is always opt-in (ID 2). */
         @JvmStatic
         fun current(cr: ContentResolver): Character {
-            val chosen = if (BlueOSSettings.int(cr, BlueOSSettings.CHARACTER) == 1) PLANA else ARONA
-            return if (chosen.available || !anyAvailable) chosen else entries.first { it.available }
+            val id = BlueOSSettings.int(cr, BlueOSSettings.CHARACTER)
+            val chosen = entries.firstOrNull { it.id == id } ?: ARONA
+            if (chosen.available) return chosen
+            return when {
+                ARONA.available -> ARONA
+                PLANA.available -> PLANA
+                else -> chosen
+            }
         }
 
         /** Any character's files are on this phone. */

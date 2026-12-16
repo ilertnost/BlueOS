@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 12:55:20 +0200
-Subject: [PATCH 05/43] BlueOS: power: Sounds for unplugging and a full battery
+Subject: [PATCH 05/45] BlueOS: power: Sounds for unplugging and a full battery
 
 Unplugging played the charging started sound again. It now plays Settings.Global blueos_charging_stopped_sound (default Emoticon_Sweat), and blueos_battery_full_sound (default Emoticon_Steam) plays when the battery reaches 100% while charging. Both obey the charging sounds switch.
 
@@ -12,7 +12,7 @@ Change-Id: I89f9d260ad0705540cc5b4ba85c67a87ce27532e
  2 files changed, 61 insertions(+), 7 deletions(-)
 
 diff --git a/services/core/java/com/android/server/power/Notifier.java b/services/core/java/com/android/server/power/Notifier.java
-index e334af48138b..bfb55934a153 100644
+index e334af481..bfb55934a 100644
 --- a/services/core/java/com/android/server/power/Notifier.java
 +++ b/services/core/java/com/android/server/power/Notifier.java
 @@ -59,6 +59,7 @@ import android.os.WorkSource;
@@ -134,7 +134,7 @@ index e334af48138b..bfb55934a153 100644
                      screenPolicyChanging(msg.arg1, msg.arg2);
                      break;
 diff --git a/services/core/java/com/android/server/power/PowerManagerService.java b/services/core/java/com/android/server/power/PowerManagerService.java
-index cac2b761fb9a..b620b8895b8d 100644
+index 02ad3cd66..e4cc5776a 100644
 --- a/services/core/java/com/android/server/power/PowerManagerService.java
 +++ b/services/core/java/com/android/server/power/PowerManagerService.java
 @@ -3074,6 +3074,12 @@ public final class PowerManagerService extends SystemService

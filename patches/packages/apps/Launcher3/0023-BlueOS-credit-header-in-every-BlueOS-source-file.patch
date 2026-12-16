@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 14 Nov 2026 09:54:14 +0700
-Subject: [PATCH 23/25] BlueOS: credit header in every BlueOS source file
+Subject: [PATCH 23/28] BlueOS: credit header in every BlueOS source file
 
 So that anyone reusing BlueOS code (or their tools) sees where it
 comes from and what the licence asks: keep NOTICE and credit BlueOS by GDmio.
@@ -19,7 +19,7 @@ Change-Id: I2fe56fecdeec96c7a031a01f21b4450283b973b1
  8 files changed, 68 insertions(+), 12 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index 57b18041e5..e3ef59f72f 100644
+index 57b1804..e3ef59f 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -1,3 +1,12 @@
@@ -36,7 +36,7 @@ index 57b18041e5..e3ef59f72f 100644
  
  import android.appwidget.AppWidgetHostView
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
-index 9cb1cb11a8..cef1ff7a19 100644
+index 9cb1cb1..cef1ff7 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 @@ -1,3 +1,12 @@
@@ -53,7 +53,7 @@ index 9cb1cb11a8..cef1ff7a19 100644
  
  import android.content.Context
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
-index c5ef43451a..d404bc924c 100644
+index c5ef434..d404bc9 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 @@ -1,3 +1,12 @@
@@ -70,7 +70,7 @@ index c5ef43451a..d404bc924c 100644
  
  import android.content.Context
 diff --git a/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt b/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
-index 6c3390c2bb..2d741f98d6 100644
+index 6c3390c..2d741f9 100644
 --- a/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 @@ -1,3 +1,12 @@
@@ -87,7 +87,7 @@ index 6c3390c2bb..2d741f98d6 100644
  
  import android.appwidget.AppWidgetHostView
 diff --git a/src/com/android/launcher3/blueos/BlueOSIcons.kt b/src/com/android/launcher3/blueos/BlueOSIcons.kt
-index 8f46820b2d..e15be044c1 100644
+index 8f46820..e15be04 100644
 --- a/src/com/android/launcher3/blueos/BlueOSIcons.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 @@ -1,3 +1,12 @@
@@ -104,7 +104,7 @@ index 8f46820b2d..e15be044c1 100644
  
  import android.content.Context
 diff --git a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
-index d7734f8c50..8b2e65de42 100644
+index d7734f8..8b2e65d 100644
 --- a/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSJellyTouch.kt
 @@ -1,17 +1,10 @@
@@ -131,7 +131,7 @@ index d7734f8c50..8b2e65de42 100644
  
  package com.android.launcher3.blueos
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index 760ed0a3c1..52b922abf9 100644
+index 760ed0a..52b922a 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -1,3 +1,12 @@
@@ -148,7 +148,7 @@ index 760ed0a3c1..52b922abf9 100644
  
  import android.appwidget.AppWidgetHostView
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
-index 210a350f72..140ad9f5e8 100644
+index 210a350..140ad9f 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -1,3 +1,12 @@

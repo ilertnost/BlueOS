@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 14 Nov 2026 09:54:14 +0700
-Subject: [PATCH 4/4] BlueOS: credit header in every BlueOS source file
+Subject: [PATCH 4/5] BlueOS: credit header in every BlueOS source file
 
 So that anyone reusing BlueOS code (or their tools) sees where it
 comes from and what the licence asks: keep NOTICE and credit BlueOS by GDmio.

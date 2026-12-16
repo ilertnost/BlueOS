@@ -402,3 +402,426 @@ object BlueOSOnScreen {
     /** Below a quarter of a pixel a move can't be seen. */
     const val MIN_PX = 0.25f
 }
+
+
+// === BlueOS 1.1: App Animation Profiles (System, One UI, iOS) ===
+
+/**
+ * Unified animation profile registry for BlueOS 1.1.
+ * Shared across Launcher3QuickStep and ThemePicker via BlueOSAronaLib.
+ *
+ * Styles:
+ *   0 — System (stock AOSP / LineageOS 24.0 untouched)
+ *   5 — One UI (BlueOS original imitation: 450ms launch, restrained workspace recession, 480ms return)
+ *   6 — iOS (BlueOS original Apple-spring imitation: 460ms zoom, 520ms velocity-inheriting return)
+ */
+class BlueOSAnimProfile private constructor(
+    @JvmField val id: Int,
+    @JvmField val isCustom: Boolean,
+    @JvmField val openDurationMs: Long,
+    @JvmField val openInterpolator: android.view.animation.Interpolator,
+    @JvmField val openXInterpolator: android.view.animation.Interpolator,
+    @JvmField val openCornerInterpolator: android.view.animation.Interpolator,
+    @JvmField val openIconFadeMode: Int,
+    @JvmField val homeScale: Float,
+    @JvmField val homePushDurationMs: Long,
+    @JvmField val homePushInterpolator: android.view.animation.Interpolator,
+    @JvmField val closeStiffnessX: Float,
+    @JvmField val closeDampingX: Float,
+    @JvmField val closeStiffnessY: Float,
+    @JvmField val closeDampingY: Float,
+    @JvmField val closeScaleStiffness: Float,
+    @JvmField val closeScaleDamping: Float,
+    @JvmField val closeWindowAlphaEnd: Float,
+    @JvmField val revealDurationMs: Long,
+    @JvmField val revealInterpolator: android.view.animation.Interpolator,
+    @JvmField val revealFadeDurationMs: Long,
+    @JvmField val wallpaperOpenDurationMs: Long,
+    @JvmField val wallpaperOpenInterpolator: android.view.animation.Interpolator,
+    @JvmField val wallpaperCloseDurationMs: Long,
+    @JvmField val wallpaperCloseInterpolator: android.view.animation.Interpolator,
+    @JvmField val fallbackCloseDurationMs: Int,
+) {
+    fun scaledOpenDuration(context: Context): Long =
+        kotlin.math.max(120L, kotlin.math.round(openDurationMs * launchSpeedScale(context)).toLong())
+
+    fun scaledHomePushDuration(context: Context): Long =
+        kotlin.math.max(120L, kotlin.math.round(homePushDurationMs * launchSpeedScale(context)).toLong())
+
+    fun scaledRevealDuration(context: Context): Long =
+        kotlin.math.max(180L, kotlin.math.round(revealDurationMs * closeSpeedScale(context)).toLong())
+
+    fun scaledRevealFadeDuration(context: Context): Long =
+        kotlin.math.max(60L, kotlin.math.round(revealFadeDurationMs * closeSpeedScale(context)).toLong())
+
+    fun scaledWallpaperOpenDuration(context: Context): Long =
+        kotlin.math.max(150L, kotlin.math.round(wallpaperOpenDurationMs * launchSpeedScale(context)).toLong())
+
+    fun scaledWallpaperCloseDuration(context: Context): Long =
+        kotlin.math.max(220L, kotlin.math.round(wallpaperCloseDurationMs * closeSpeedScale(context)).toLong())
+
+    fun scaledFallbackCloseDuration(context: Context): Int =
+        kotlin.math.max(120, kotlin.math.round(fallbackCloseDurationMs * closeSpeedScale(context)).toInt())
+
+    /**
+     * Returns an interpolator mapping overall open progress [0..1] to icon fade-out progress [0..1]
+     * (1 = icon fully faded out, app fully opaque).
+     */
+    fun openIconAlphaInterpolator(launchDurationMs: Long): android.view.animation.Interpolator = when (openIconFadeMode) {
+        ICON_FADE_ONE_UI -> ONE_UI_ALPHA
+        ICON_FADE_IOS -> IOS_ALPHA
+        else -> android.view.animation.Interpolator { p ->
+            val start = 25f / kotlin.math.max(1L, launchDurationMs)
+            val span = 50f / kotlin.math.max(1L, launchDurationMs)
+            ((p - start) / span).coerceIn(0f, 1f)
+        }
+    }
+
+    /**
+     * Smooth window alpha during gesture/button close into icon (fallback paths).
+     */
+    fun closeWindowAlpha(progress: Float): Float {
+        val start = when (id) {
+            STYLE_ONE_UI -> 0.49f
+            STYLE_IOS -> 0.55f
+            else -> 0.14f
+        }
+        val end = closeWindowAlphaEnd
+        if (progress <= start) return 1f
+        if (progress >= end) return 0f
+        val t = (progress - start) / (end - start)
+        return 1f - t * t * (3f - 2f * t)
+    }
+
+    companion object {
+        const val STYLE_SYSTEM = 0
+        const val STYLE_ONE_UI = 5
+        const val STYLE_IOS = 6
+
+        const val ICON_FADE_STOCK = 0
+        private const val ICON_FADE_ONE_UI = 5
+        private const val ICON_FADE_IOS = 6
+
+        private val LINEAR_INTERP = android.view.animation.LinearInterpolator()
+
+        private fun iconDissolve(start: Float, span: Float) =
+            android.view.animation.Interpolator { progress ->
+                val t = ((progress - start) / span).coerceIn(0f, 1f)
+                t * t * (3f - 2f * t)
+            }
+
+        @JvmField
+        val SYSTEM = BlueOSAnimProfile(
+            id = STYLE_SYSTEM,
+            isCustom = false,
+            openDurationMs = 500L,
+            openInterpolator = LINEAR_INTERP,
+            openXInterpolator = LINEAR_INTERP,
+            openCornerInterpolator = LINEAR_INTERP,
+            openIconFadeMode = ICON_FADE_STOCK,
+            homeScale = 0.85f,
+            homePushDurationMs = 350L,
+            homePushInterpolator = LINEAR_INTERP,
+            closeStiffnessX = 450f,
+            closeDampingX = 0.965f,
+            closeStiffnessY = 400f,
+            closeDampingY = 0.95f,
+            closeScaleStiffness = 500f,
+            closeScaleDamping = 0.99f,
+            closeWindowAlphaEnd = 0.85f,
+            revealDurationMs = 1000L,
+            revealInterpolator = LINEAR_INTERP,
+            revealFadeDurationMs = 200L,
+            wallpaperOpenDurationMs = 500L,
+            wallpaperOpenInterpolator = LINEAR_INTERP,
+            wallpaperCloseDurationMs = 1000L,
+            wallpaperCloseInterpolator = LINEAR_INTERP,
+            fallbackCloseDurationMs = 250,
+        )
+
+        // The launcher owns the direct icon morph (BlueOSOneUiMotion / BlueOSIosMotion).
+        // These standard Bezier curves support widget, interrupted, predictive back
+        // and non-icon launch/return paths.
+        private val ONE_UI_OPEN = android.view.animation.PathInterpolator(0.22f, 0.25f, 0f, 1f)
+        private val ONE_UI_ALPHA = iconDissolve(0.025f, 0.19f)
+        private val ONE_UI_REVEAL = android.view.animation.PathInterpolator(0.32f, 0.54f, 0.02f, 1f)
+
+        @JvmField
+        val ONE_UI = BlueOSAnimProfile(
+            id = STYLE_ONE_UI,
+            isCustom = true,
+            openDurationMs = 450L,
+            openInterpolator = ONE_UI_OPEN,
+            openXInterpolator = ONE_UI_OPEN,
+            openCornerInterpolator = android.view.animation.PathInterpolator(0.28f, 0.32f, 0.14f, 1f),
+            openIconFadeMode = ICON_FADE_ONE_UI,
+            homeScale = 0.964f,
+            homePushDurationMs = 450L,
+            homePushInterpolator = ONE_UI_OPEN,
+            closeStiffnessX = 340f,
+            closeDampingX = 0.87f,
+            closeStiffnessY = 320f,
+            closeDampingY = 0.88f,
+            closeScaleStiffness = 390f,
+            closeScaleDamping = 0.94f,
+            closeWindowAlphaEnd = 0.88f,
+            revealDurationMs = 480L,
+            revealInterpolator = ONE_UI_REVEAL,
+            revealFadeDurationMs = 145L,
+            wallpaperOpenDurationMs = 450L,
+            wallpaperOpenInterpolator = ONE_UI_OPEN,
+            wallpaperCloseDurationMs = 480L,
+            wallpaperCloseInterpolator = ONE_UI_REVEAL,
+            fallbackCloseDurationMs = 480,
+        )
+
+        private val IOS_OPEN = android.view.animation.PathInterpolator(0.14f, 0.84f, 0.18f, 1f)
+        private val IOS_ALPHA = iconDissolve(0.02f, 0.15f)
+        private val IOS_REVEAL = android.view.animation.PathInterpolator(0.18f, 0.88f, 0.20f, 1f)
+
+        @JvmField
+        val IOS = BlueOSAnimProfile(
+            id = STYLE_IOS,
+            isCustom = true,
+            openDurationMs = 460L,
+            openInterpolator = IOS_OPEN,
+            openXInterpolator = android.view.animation.PathInterpolator(0.12f, 0.86f, 0.16f, 1f),
+            openCornerInterpolator = android.view.animation.PathInterpolator(0.20f, 0.82f, 0.18f, 1f),
+            openIconFadeMode = ICON_FADE_IOS,
+            homeScale = 0.875f,
+            homePushDurationMs = 460L,
+            homePushInterpolator = IOS_OPEN,
+            closeStiffnessX = 340f,
+            closeDampingX = 0.89f,
+            closeStiffnessY = 305f,
+            closeDampingY = 0.88f,
+            closeScaleStiffness = 460f,
+            closeScaleDamping = 0.87f,
+            closeWindowAlphaEnd = 0.86f,
+            revealDurationMs = 520L,
+            revealInterpolator = IOS_REVEAL,
+            revealFadeDurationMs = 150L,
+            wallpaperOpenDurationMs = 460L,
+            wallpaperOpenInterpolator = IOS_OPEN,
+            wallpaperCloseDurationMs = 520L,
+            wallpaperCloseInterpolator = IOS_REVEAL,
+            fallbackCloseDurationMs = 520,
+        )
+
+        @JvmStatic
+        fun currentForOpening(context: Context): BlueOSAnimProfile = current(context)
+
+        @JvmStatic
+        fun byId(id: Int): BlueOSAnimProfile = when (id) {
+            STYLE_ONE_UI -> ONE_UI
+            STYLE_IOS -> IOS
+            else -> SYSTEM
+        }
+
+        @JvmStatic
+        fun current(context: Context): BlueOSAnimProfile {
+            val id = BlueOSSettings.int(context.contentResolver, BlueOSSettings.APP_TRANSITION_STYLE)
+            return byId(id)
+        }
+
+        @JvmStatic
+        fun launchSpeedScale(context: Context): Float = when (
+            BlueOSSettings.int(context.contentResolver, BlueOSSettings.APP_TRANSITION_SPEED)
+        ) {
+            1 -> 0.80f
+            2 -> 0.60f
+            else -> 1.0f
+        }
+
+        @JvmStatic
+        fun closeSpeedScale(context: Context): Float = launchSpeedScale(context)
+
+        @JvmStatic
+        fun stiffnessScale(context: Context): Float {
+            val s = closeSpeedScale(context)
+            return 1f / (s * s)
+        }
+
+        @JvmStatic
+        fun isBlurEnabled(context: Context): Boolean =
+            BlueOSSettings.on(context.contentResolver, BlueOSSettings.APP_TRANSITION_BLUR)
+    }
+}
+
+
+/**
+ * Lightweight state & event bridge between SystemUI's [BlueOSDynamicIsland] and Launcher3.
+ * Lets closing apps associated with an active Dynamic Island source (music player, timer/clock,
+ * active call) spring smoothly straight into the island pill (or secondary bubble) and trigger
+ * a tactile absorb bounce on arrival.
+ */
+object BlueOSIslandBridge {
+    const val KEY_STATE = "blueos_island_live_state"
+    const val ACTION_ABSORB = "org.blueos.intent.action.ISLAND_ABSORB"
+    const val EXTRA_TARGET = "target"
+    const val EXTRA_PKG = "pkg"
+    const val TARGET_PRIMARY = "primary"
+    const val TARGET_SECONDARY = "secondary"
+
+    data class IslandCloseTarget(
+        @JvmField val rect: android.graphics.RectF,
+        @JvmField val cornerRadius: Float,
+        @JvmField val isSecondary: Boolean,
+        @JvmField val pkg: String,
+    )
+
+    private data class Snapshot(
+        val rotation: Int,
+        val visible: Boolean,
+        val primaryRect: android.graphics.RectF,
+        val primaryPkgs: Set<String>,
+        val secondaryRect: android.graphics.RectF?,
+        val secondaryPkgs: Set<String>,
+    )
+
+    @Volatile private var lastPublished: String? = null
+    @Volatile private var cachedRaw: String? = null
+    @Volatile private var cachedSnap: Snapshot? = null
+    @Volatile private var observerRegistered = false
+
+    @JvmStatic
+    fun publish(
+        context: Context,
+        rotation: Int,
+        visible: Boolean,
+        primaryRect: android.graphics.RectF?,
+        primaryPkgs: Collection<String>,
+        secondaryRect: android.graphics.RectF?,
+        secondaryPkgs: Collection<String>,
+    ) {
+        val encoded = if (!visible || primaryRect == null || primaryRect.width() < 4f || primaryRect.height() < 4f) {
+            ""
+        } else {
+            val pRectStr = "${primaryRect.left.roundToInt()},${primaryRect.top.roundToInt()},${primaryRect.right.roundToInt()},${primaryRect.bottom.roundToInt()}"
+            val pPkgStr = primaryPkgs.asSequence().map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString(",")
+            val sRectStr = if (secondaryRect != null && secondaryRect.width() >= 4f && secondaryRect.height() >= 4f) {
+                "${secondaryRect.left.roundToInt()},${secondaryRect.top.roundToInt()},${secondaryRect.right.roundToInt()},${secondaryRect.bottom.roundToInt()}"
+            } else ""
+            val sPkgStr = secondaryPkgs.asSequence().map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString(",")
+            if (pPkgStr.isEmpty() && sPkgStr.isEmpty()) "" else "$rotation|1|$pRectStr|$pPkgStr|$sRectStr|$sPkgStr"
+        }
+        if (encoded == lastPublished) return
+        lastPublished = encoded
+        try {
+            android.provider.Settings.Secure.putString(context.contentResolver, KEY_STATE, encoded)
+        } catch (_: Throwable) {}
+    }
+
+    @JvmStatic
+    fun clear(context: Context) {
+        if (lastPublished == "") return
+        lastPublished = ""
+        try {
+            android.provider.Settings.Secure.putString(context.contentResolver, KEY_STATE, "")
+        } catch (_: Throwable) {}
+    }
+
+    private fun ensureObserver(context: Context) {
+        if (observerRegistered) return
+        synchronized(this) {
+            if (observerRegistered) return
+            val app = context.applicationContext ?: context
+            try {
+                val cr = app.contentResolver
+                val obs = object : android.database.ContentObserver(
+                    android.os.Handler(android.os.Looper.getMainLooper())
+                ) {
+                    override fun onChange(selfChange: Boolean) {
+                        val raw = try {
+                            android.provider.Settings.Secure.getString(cr, KEY_STATE) ?: ""
+                        } catch (_: Throwable) { "" }
+                        cachedRaw = raw
+                        cachedSnap = parse(raw)
+                    }
+                }
+                cr.registerContentObserver(
+                    android.provider.Settings.Secure.getUriFor(KEY_STATE), false, obs
+                )
+                val initial = try {
+                    android.provider.Settings.Secure.getString(cr, KEY_STATE) ?: ""
+                } catch (_: Throwable) { "" }
+                cachedRaw = initial
+                cachedSnap = parse(initial)
+                observerRegistered = true
+            } catch (_: Throwable) {}
+        }
+    }
+
+    private fun parseRect(s: String): android.graphics.RectF? {
+        if (s.isEmpty()) return null
+        val p = s.split(',')
+        if (p.size != 4) return null
+        val l = p[0].toFloatOrNull() ?: return null
+        val t = p[1].toFloatOrNull() ?: return null
+        val r = p[2].toFloatOrNull() ?: return null
+        val b = p[3].toFloatOrNull() ?: return null
+        if (r - l < 4f || b - t < 4f) return null
+        return android.graphics.RectF(l, t, r, b)
+    }
+
+    private fun parse(raw: String): Snapshot? {
+        if (raw.isEmpty()) return null
+        val parts = raw.split('|')
+        if (parts.size < 6) return null
+        val rot = parts[0].toIntOrNull() ?: return null
+        if (parts[1] != "1") return null
+        val pRect = parseRect(parts[2]) ?: return null
+        val pPkgs = if (parts[3].isEmpty()) emptySet() else parts[3].split(',').filter { it.isNotEmpty() }.toSet()
+        val sRect = parseRect(parts[4])
+        val sPkgs = if (parts[5].isEmpty()) emptySet() else parts[5].split(',').filter { it.isNotEmpty() }.toSet()
+        if (pPkgs.isEmpty() && sPkgs.isEmpty()) return null
+        return Snapshot(rot, true, pRect, pPkgs, sRect, sPkgs)
+    }
+
+    @JvmStatic
+    fun resolveTarget(context: Context, packageName: String?, currentRotation: Int): IslandCloseTarget? {
+        if (packageName.isNullOrEmpty()) return null
+        val cr = context.contentResolver
+        if (!BlueOSSettings.on(cr, BlueOSSettings.ISLAND_ON)) return null
+        ensureObserver(context)
+        val snap = if (observerRegistered) {
+            cachedSnap
+        } else {
+            val raw = try {
+                android.provider.Settings.Secure.getString(cr, KEY_STATE) ?: ""
+            } catch (_: Throwable) { "" }
+            if (raw != cachedRaw) {
+                cachedRaw = raw
+                cachedSnap = parse(raw)
+            }
+            cachedSnap
+        } ?: return null
+
+        if (!snap.visible || snap.rotation != currentRotation) return null
+        if (packageName in snap.primaryPkgs) {
+            val r = android.graphics.RectF(snap.primaryRect)
+            return IslandCloseTarget(r, kotlin.math.min(r.width(), r.height()) * 0.5f, false, packageName)
+        }
+        if (packageName in snap.secondaryPkgs) {
+            val sr = snap.secondaryRect
+            if (sr != null) {
+                val r = android.graphics.RectF(sr)
+                return IslandCloseTarget(r, kotlin.math.min(r.width(), r.height()) * 0.5f, true, packageName)
+            }
+            val r = android.graphics.RectF(snap.primaryRect)
+            return IslandCloseTarget(r, kotlin.math.min(r.width(), r.height()) * 0.5f, false, packageName)
+        }
+        return null
+    }
+
+    @JvmStatic
+    fun notifyAbsorb(context: Context, isSecondary: Boolean, packageName: String) {
+        try {
+            val i = android.content.Intent(ACTION_ABSORB)
+                .setPackage("com.android.systemui")
+                .putExtra(EXTRA_TARGET, if (isSecondary) TARGET_SECONDARY else TARGET_PRIMARY)
+                .putExtra(EXTRA_PKG, packageName)
+            context.sendBroadcast(i)
+        } catch (_: Throwable) {}
+    }
+}

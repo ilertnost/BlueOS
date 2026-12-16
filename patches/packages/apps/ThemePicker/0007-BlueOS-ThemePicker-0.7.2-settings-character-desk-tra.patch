@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 12:31:22 +0100
-Subject: [PATCH 07/24] =?UTF-8?q?BlueOS:=20ThemePicker:=200.7.2=20settings?=
+Subject: [PATCH 07/26] =?UTF-8?q?BlueOS:=20ThemePicker:=200.7.2=20settings?=
  =?UTF-8?q?=20=E2=80=94=20character,=20desk,=20transparency=20sliders,=20l?=
  =?UTF-8?q?ines=20under=20the=20clock?=
 MIME-Version: 1.0
@@ -20,7 +20,7 @@ Change-Id: If96eb8c128b8119fec42eda6324387dbec129f33
  3 files changed, 48 insertions(+)
 
 diff --git a/res/values-ru/blueos_07_strings.xml b/res/values-ru/blueos_07_strings.xml
-index e578c683..4fe82bf0 100644
+index e578c68..4fe82bf 100644
 --- a/res/values-ru/blueos_07_strings.xml
 +++ b/res/values-ru/blueos_07_strings.xml
 @@ -225,4 +225,19 @@
@@ -44,7 +44,7 @@ index e578c683..4fe82bf0 100644
 +    <string name="blueos_s_style_summary">Как в «Сводке»</string>
  </resources>
 diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
-index 13ae7664..97796501 100644
+index 13ae766..9779650 100644
 --- a/res/values/blueos_07_strings.xml
 +++ b/res/values/blueos_07_strings.xml
 @@ -225,4 +225,19 @@
@@ -68,7 +68,7 @@ index 13ae7664..97796501 100644
 +    <string name="blueos_s_style_summary">Like the Summary widget</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index d6b64175..e9aefedd 100644
+index d6b6417..e9aefed 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -96,6 +96,9 @@ class BlueOSSettingsActivity : Activity() {

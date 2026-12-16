@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 29 Oct 2026 18:11:22 +0100
-Subject: [PATCH 27/43] =?UTF-8?q?BlueOS:=20SystemUI:=200.8=20colours=20?=
+Subject: [PATCH 27/45] =?UTF-8?q?BlueOS:=20SystemUI:=200.8=20colours=20?=
  =?UTF-8?q?=E2=80=94=20every=20colour=20from=20BlueOSColorRoles,=20lock=20?=
  =?UTF-8?q?protection,=20=C2=AB=D0=A3=D0=B2=D0=B5=D0=B4=D0=BE=D0=BC=D0=BB?=
  =?UTF-8?q?=D0=B5=D0=BD=D0=B8=D1=8F=20=D0=B2=20=D0=BB=D0=BE=D0=B1=D0=B1?=
@@ -50,7 +50,7 @@ Change-Id: I9ac6a63248aeffb1abd1f418ceebdcc08a4a334e
  create mode 100644 packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 
 diff --git a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
-index b4a57bf0159b..7e8f34fb18df 100644
+index b4a57bf01..7e8f34fb1 100644
 --- a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 +++ b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 @@ -223,13 +223,29 @@ abstract class DigitalClockTextView(private val clockCtx: ClockContext) :
@@ -101,7 +101,7 @@ index b4a57bf0159b..7e8f34fb18df 100644
              isDozing,
              TextAnimator.Style(
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
-index 392b8476e2fd..c1beb613a8ee 100644
+index 392b8476e..c1beb613a 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 @@ -43,6 +43,8 @@ import com.android.systemui.plugins.keyguard.ui.clocks.ThemeConfig
@@ -131,7 +131,7 @@ index 392b8476e2fd..c1beb613a8ee 100644
                  refreshTime()
              }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
-index b2e847ca6b62..683c72e65d5b 100644
+index b2e847ca6..683c72e65 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 @@ -42,6 +42,8 @@ import com.android.systemui.shared.Flags.enableAiClocks
@@ -161,7 +161,7 @@ index b2e847ca6b62..683c72e65d5b 100644
              }
  
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
-index 70d0e5d9c5ba..5f8b2a577226 100644
+index 70d0e5d9c..5f8b2a577 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 @@ -87,14 +87,28 @@ internal fun withVisibility(color: Int, visibility: Float): Int =
@@ -225,7 +225,7 @@ index 70d0e5d9c5ba..5f8b2a577226 100644
 +    else -> context.getColor(android.R.color.system_accent1_700)
 +}
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
-index 84f9530c92c2..94753904a339 100644
+index 84f9530c9..94753904a 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 @@ -104,7 +104,7 @@ class FlexClockTextView(clockCtx: FlexClockContext, private val isLargeClock: Bo
@@ -238,7 +238,7 @@ index 84f9530c92c2..94753904a339 100644
              haloPaint, haloOval, withVisibility(color, visibility))
      }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
-index 302a6d6b930a..ccdf944a07c0 100644
+index 302a6d6b9..ccdf944a0 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 @@ -157,11 +157,6 @@ class FlexClockViewGroup(clockCtx: FlexClockContext) :
@@ -280,7 +280,7 @@ index 302a6d6b930a..ccdf944a07c0 100644
              return
          }
 diff --git a/packages/SystemUI/res/drawable/blueos_ic_music_note.xml b/packages/SystemUI/res/drawable/blueos_ic_music_note.xml
-index f81574febdcc..d58a61a167af 100644
+index f81574feb..d58a61a16 100644
 --- a/packages/SystemUI/res/drawable/blueos_ic_music_note.xml
 +++ b/packages/SystemUI/res/drawable/blueos_ic_music_note.xml
 @@ -8,7 +8,7 @@
@@ -293,7 +293,7 @@ index f81574febdcc..d58a61a167af 100644
      </vector>
  </inset>
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml b/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml
-index 68895fc828dc..01862a558312 100644
+index 68895fc82..01862a558 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_bars.xml
 @@ -27,5 +27,36 @@
@@ -334,7 +334,7 @@ index 68895fc828dc..01862a558312 100644
      </FrameLayout>
  </FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_full.xml b/packages/SystemUI/res/layout/blueos_eq_widget_full.xml
-index bc3cfd5a7556..3b2319abbea2 100644
+index bc3cfd5a7..3b2319abb 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_full.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_full.xml
 @@ -87,6 +87,19 @@
@@ -378,7 +378,7 @@ index bc3cfd5a7556..3b2319abbea2 100644
              <android.widget.BlueOSVisualizerView
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml b/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml
 new file mode 100644
-index 000000000000..926cd4747ab8
+index 000000000..926cd4747
 --- /dev/null
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml
 @@ -0,0 +1,129 @@
@@ -512,7 +512,7 @@ index 000000000000..926cd4747ab8
 +    </FrameLayout>
 +</FrameLayout>
 diff --git a/packages/SystemUI/res/layout/blueos_media_widget_square.xml b/packages/SystemUI/res/layout/blueos_media_widget_square.xml
-index fe90b1727407..bbfee6689c30 100644
+index fe90b1727..bbfee6689 100644
 --- a/packages/SystemUI/res/layout/blueos_media_widget_square.xml
 +++ b/packages/SystemUI/res/layout/blueos_media_widget_square.xml
 @@ -29,7 +29,8 @@
@@ -527,7 +527,7 @@ index fe90b1727407..bbfee6689c30 100644
              android:id="@+id/blueos_media_art"
 diff --git a/packages/SystemUI/res/layout/blueos_toggles_widget_labels.xml b/packages/SystemUI/res/layout/blueos_toggles_widget_labels.xml
 new file mode 100644
-index 000000000000..0aa33c10ed39
+index 000000000..0aa33c10e
 --- /dev/null
 +++ b/packages/SystemUI/res/layout/blueos_toggles_widget_labels.xml
 @@ -0,0 +1,177 @@
@@ -710,7 +710,7 @@ index 000000000000..0aa33c10ed39
 +</FrameLayout>
 \ No newline at end of file
 diff --git a/packages/SystemUI/res/values-night/blueos_widget_colors.xml b/packages/SystemUI/res/values-night/blueos_widget_colors.xml
-index 3f5751b17844..07088c3aa6de 100644
+index 3f5751b17..07088c3aa 100644
 --- a/packages/SystemUI/res/values-night/blueos_widget_colors.xml
 +++ b/packages/SystemUI/res/values-night/blueos_widget_colors.xml
 @@ -10,4 +10,5 @@
@@ -721,7 +721,7 @@ index 3f5751b17844..07088c3aa6de 100644
  </resources>
 diff --git a/packages/SystemUI/res/values-ru/blueos_08_strings.xml b/packages/SystemUI/res/values-ru/blueos_08_strings.xml
 new file mode 100644
-index 000000000000..09a6888e07b5
+index 000000000..09a6888e0
 --- /dev/null
 +++ b/packages/SystemUI/res/values-ru/blueos_08_strings.xml
 @@ -0,0 +1,11 @@
@@ -738,7 +738,7 @@ index 000000000000..09a6888e07b5
 +</resources>
 diff --git a/packages/SystemUI/res/values/blueos_08_strings.xml b/packages/SystemUI/res/values/blueos_08_strings.xml
 new file mode 100644
-index 000000000000..36e719df20d7
+index 000000000..36e719df2
 --- /dev/null
 +++ b/packages/SystemUI/res/values/blueos_08_strings.xml
 @@ -0,0 +1,13 @@
@@ -756,7 +756,7 @@ index 000000000000..36e719df20d7
 +    <string name="blueos_toggles_label_saver">Saver</string>
 +</resources>
 diff --git a/packages/SystemUI/res/values/blueos_widget_colors.xml b/packages/SystemUI/res/values/blueos_widget_colors.xml
-index e7ba1ffc6686..b26e41cf8201 100644
+index e7ba1ffc6..b26e41cf8 100644
 --- a/packages/SystemUI/res/values/blueos_widget_colors.xml
 +++ b/packages/SystemUI/res/values/blueos_widget_colors.xml
 @@ -10,4 +10,6 @@
@@ -767,7 +767,7 @@ index e7ba1ffc6686..b26e41cf8201 100644
 +    <color name="blueos_widget_tertiary">@android:color/system_tertiary_light</color>
  </resources>
 diff --git a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
-index 6a56222ffd10..6abcae9a8aba 100644
+index 6a56222ff..6abcae9a8 100644
 --- a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 +++ b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 @@ -515,9 +515,16 @@ constructor(
@@ -791,7 +791,7 @@ index 6a56222ffd10..6abcae9a8aba 100644
          keyguardUpdateMonitor.registerCallback(keyguardUpdateMonitorCallback)
          zenModeController.addCallback(zenModeCallback)
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
-index 41cf603b50a7..a7273986743b 100644
+index 41cf603b5..a72739867 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 @@ -131,12 +131,43 @@ public class KeyguardSliceView extends LinearLayout {
@@ -883,7 +883,7 @@ index 41cf603b50a7..a7273986743b 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
-index 37fb00b5c578..64cedfb8ab97 100644
+index 37fb00b5c..64cedfb8a 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 @@ -117,9 +117,13 @@ public class KeyguardSliceViewController extends ViewController<KeyguardSliceVie
@@ -942,7 +942,7 @@ index 37fb00b5c578..64cedfb8ab97 100644
                  TAG + "@" + Integer.toHexString(
                          KeyguardSliceViewController.this.hashCode()));
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index 2105bc7fe456..6ca2105fd80f 100644
+index 2105bc7fe..6ca2105fd 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -12,6 +12,7 @@ import android.view.Choreographer
@@ -1220,7 +1220,7 @@ index 2105bc7fe456..6ca2105fd80f 100644
          motion = null
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 new file mode 100644
-index 000000000000..98bd08fb5fb8
+index 000000000..98bd08fb5
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSLockProtection.kt
 @@ -0,0 +1,193 @@
@@ -1418,7 +1418,7 @@ index 000000000000..98bd08fb5fb8
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
-index 21bbf8ce93c7..5aa40f48c21f 100644
+index 21bbf8ce9..5aa40f48c 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSMediaWidgetProvider.kt
 @@ -118,7 +118,9 @@ internal object BlueOSMediaWidget {
@@ -1477,7 +1477,7 @@ index 21bbf8ce93c7..5aa40f48c21f 100644
                  rv.setBitmap(R.id.blueos_eq_view, "setArtwork", art)
              }
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
-index 545f43770220..d1636889a799 100644
+index 545f43770..d1636889a 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSSummaryWidgetProvider.kt
 @@ -108,9 +108,9 @@ internal object BlueOSSummaryWidget {
@@ -1517,7 +1517,7 @@ index 545f43770220..d1636889a799 100644
          val weather =
              if (org.blueos.arona.BlueOSSettings.on(cr, org.blueos.arona.BlueOSSettings.WEATHER_SUMMARY))
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
-index bc5db221869d..dcb832a42d72 100644
+index bc5db2218..dcb832a42 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSTogglesWidgetProvider.kt
 @@ -189,7 +189,16 @@ internal object BlueOSTogglesWidget {
@@ -1547,7 +1547,7 @@ index bc5db221869d..dcb832a42d72 100644
      }
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
-index 4ef682dfc157..0f1864c7a207 100644
+index 4ef682dfc..0f1864c7a 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 @@ -53,22 +53,23 @@ object BlueOSWidgetStyle {

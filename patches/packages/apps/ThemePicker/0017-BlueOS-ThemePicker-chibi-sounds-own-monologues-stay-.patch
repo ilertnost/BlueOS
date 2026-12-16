@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Mon, 9 Nov 2026 01:17:56 +0700
-Subject: [PATCH 17/24] BlueOS: ThemePicker: chibi sounds, own monologues, stay
+Subject: [PATCH 17/26] BlueOS: ThemePicker: chibi sounds, own monologues, stay
  on their page
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -13,7 +13,7 @@ Change-Id: Ie89d0d9f272e1d7c6191772ecf23f01013e37cba
  3 files changed, 36 insertions(+), 6 deletions(-)
 
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
-index b7eb2ce5..9bb1d20c 100644
+index b7eb2ce..9bb1d20 100644
 --- a/res/values-ru/blueos_09_strings.xml
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -13,16 +13,27 @@
@@ -48,7 +48,7 @@ index b7eb2ce5..9bb1d20c 100644
      <string name="blueos_s_chibi_size">Размер</string>
      <string name="blueos_s_chibi_size_s">Маленькие</string>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
-index 77450cd4..55a26200 100644
+index 77450cd..55a2620 100644
 --- a/res/values/blueos_09_strings.xml
 +++ b/res/values/blueos_09_strings.xml
 @@ -14,16 +14,27 @@
@@ -83,7 +83,7 @@ index 77450cd4..55a26200 100644
      <string name="blueos_s_chibi_size">Size</string>
      <string name="blueos_s_chibi_size_s">Small</string>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 848392f0..b7a25fb1 100644
+index 848392f..b7a25fb 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -333,6 +333,7 @@ class BlueOSSettingsActivity : Activity() {

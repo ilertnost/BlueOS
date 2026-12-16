@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Wed, 11 Nov 2026 08:59:03 +0700
-Subject: [PATCH 17/25] =?UTF-8?q?BlueOS:=20Launcher3:=20chibis=20=E2=80=94?=
+Subject: [PATCH 17/28] =?UTF-8?q?BlueOS:=20Launcher3:=20chibis=20=E2=80=94?=
  =?UTF-8?q?=20large=20heap,=20one=20copy=20while=20preparing=20a=20model?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Change-Id: Id8eef0f25841754fed28f8066f75b9f931ac20ab
  2 files changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/res/values/config.xml b/res/values/config.xml
-index dfc2de6869..951c67d6b6 100644
+index dfc2de6..951c67d 100644
 --- a/res/values/config.xml
 +++ b/res/values/config.xml
 @@ -15,7 +15,9 @@
@@ -32,7 +32,7 @@ index dfc2de6869..951c67d6b6 100644
      <!-- A string pointer to the original app name string. This allows derived projects to
       easily override the app name without providing all translations -->
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
-index 2e91d42832..3e27fbbfee 100644
+index 2e91d42..3e27fbb 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 @@ -1555,6 +1555,18 @@ class BlueOSChibiLayer(private val launcher: Launcher, private val dragLayer: Dr

@@ -27,11 +27,11 @@ This guide and this zip are **only for the Pixel 6a** (codename `bluejay`); the 
 ## What to download
 | File | What for |
 |---|---|
-| `BlueOS-1.0.1-bluejay-20261207.zip` | the ROM itself |
+| `BlueOS-1.1-bluejay-20261215.zip` | the ROM itself |
 | `boot.img`, `dtbo.img`, `vendor_boot.img` | for the first install: the boot partition and the BlueOS recovery |
 | `SHA256SUMS` | checksums, to check that the files downloaded completely |
 
-Check: Windows (PowerShell) `Get-FileHash .\BlueOS-1.0.1-bluejay-20261207.zip`, Linux/macOS `sha256sum -c SHA256SUMS`.
+Check: Windows (PowerShell) `Get-FileHash .\BlueOS-1.1-bluejay-20261215.zip`, Linux/macOS `sha256sum -c SHA256SUMS`.
 The sums must match. If they don't, download again and don't flash.
 
 ## Before you start
@@ -67,7 +67,7 @@ Then pick **Recovery mode** with the volume buttons and press power: the BlueOS 
 2. Back → **Apply update → Apply from ADB**.
 3. On the computer:
 ```
-adb sideload BlueOS-1.0.1-bluejay-20261207.zip
+adb sideload BlueOS-1.1-bluejay-20261215.zip
 ```
    It stops at 47 % or 100 % and prints «Total xfer»: that's normal. The phone should say «Install completed».
 4. **Reboot system now.** The first boot takes a few minutes.

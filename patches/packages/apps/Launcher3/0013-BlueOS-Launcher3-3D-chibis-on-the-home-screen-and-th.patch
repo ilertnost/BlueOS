@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 8 Nov 2026 16:37:08 +0700
-Subject: [PATCH 13/25] =?UTF-8?q?BlueOS:=20Launcher3:=203D=20chibis=20on?=
+Subject: [PATCH 13/28] =?UTF-8?q?BlueOS:=20Launcher3:=203D=20chibis=20on?=
  =?UTF-8?q?=20the=20home=20screen=20and=20the=20=C2=AB=D0=9F=D0=BE=D0=B4?=
  =?UTF-8?q?=D0=B0=D1=80=D0=BA=D0=B8=C2=BB=20widget?=
 MIME-Version: 1.0
@@ -27,7 +27,7 @@ Change-Id: I741adde8c9683d5c3e4d3ac7ff55bc7d986771fc
  create mode 100644 src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 
 diff --git a/Android.bp b/Android.bp
-index e0e08d8b7e..e643c0c662 100644
+index e0e08d8..e643c0c 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -363,6 +363,8 @@ prebuilt_etc {
@@ -97,7 +97,7 @@ index e0e08d8b7e..e643c0c662 100644
      resource_dirs: [],
  
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 962ccb31dd..a385c317c2 100644
+index 962ccb3..a385c31 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -4,6 +4,9 @@
@@ -111,7 +111,7 @@ index 962ccb31dd..a385c317c2 100644
      <string name="blueos_arona_listening">Слушает ♪</string>
      <string name="blueos_arona_sleeping">Спит</string>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 1ae90bf582..d7612de8fa 100644
+index 1ae90bf..d7612de 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -22,6 +22,10 @@
@@ -127,7 +127,7 @@ index 1ae90bf582..d7612de8fa 100644
      <item type="id" name="blueos_applied_material" />
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 new file mode 100644
-index 0000000000..4a61c49a90
+index 0000000..4a61c49
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 @@ -0,0 +1,163 @@
@@ -296,7 +296,7 @@ index 0000000000..4a61c49a90
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 new file mode 100644
-index 0000000000..baf7dbf400
+index 0000000..baf7dbf
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 @@ -0,0 +1,715 @@
@@ -1017,7 +1017,7 @@ index 0000000000..baf7dbf400
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt b/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 new file mode 100644
-index 0000000000..63eb539adb
+index 0000000..63eb539
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSGiftWidget.kt
 @@ -0,0 +1,124 @@
@@ -1146,7 +1146,7 @@ index 0000000000..63eb539adb
 +    }
 +}
 diff --git a/src/com/android/launcher3/dagger/LauncherModelModule.kt b/src/com/android/launcher3/dagger/LauncherModelModule.kt
-index 26f5e4ea88..a75513584a 100644
+index 26f5e4e..a755135 100644
 --- a/src/com/android/launcher3/dagger/LauncherModelModule.kt
 +++ b/src/com/android/launcher3/dagger/LauncherModelModule.kt
 @@ -102,6 +102,13 @@ abstract class LauncherModelModule {
@@ -1164,7 +1164,7 @@ index 26f5e4ea88..a75513584a 100644
          @JvmStatic
          @ElementsIntoSet
 diff --git a/src/com/android/launcher3/dragndrop/DragLayer.java b/src/com/android/launcher3/dragndrop/DragLayer.java
-index d32bbe3626..1e688c3d2e 100644
+index d32bbe3..1e688c3 100644
 --- a/src/com/android/launcher3/dragndrop/DragLayer.java
 +++ b/src/com/android/launcher3/dragndrop/DragLayer.java
 @@ -120,6 +120,28 @@ public class DragLayer extends BaseDragLayer<Launcher> implements LauncherOverla

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 23:18:46 +0700
-Subject: [PATCH] BlueOS: packages/apps/DeskClock changes for 1.0.1
+Subject: [PATCH 7/8] BlueOS: packages/apps/DeskClock changes for 1.0.1
 
 Change-Id: Ib0e7c6964402ce649a02b78d5ebb40414cea6ba0
 ---
@@ -19,7 +19,7 @@ Change-Id: Ib0e7c6964402ce649a02b78d5ebb40414cea6ba0
 
 diff --git a/res/values-es/blueos_strings.xml b/res/values-es/blueos_strings.xml
 new file mode 100644
-index 000000000..8a2a59787
+index 0000000..8a2a597
 --- /dev/null
 +++ b/res/values-es/blueos_strings.xml
 @@ -0,0 +1,13 @@
@@ -38,7 +38,7 @@ index 000000000..8a2a59787
 +</resources>
 diff --git a/res/values-hi/blueos_strings.xml b/res/values-hi/blueos_strings.xml
 new file mode 100644
-index 000000000..9ca86591d
+index 0000000..9ca8659
 --- /dev/null
 +++ b/res/values-hi/blueos_strings.xml
 @@ -0,0 +1,13 @@
@@ -57,7 +57,7 @@ index 000000000..9ca86591d
 +</resources>
 diff --git a/res/values-ja/blueos_strings.xml b/res/values-ja/blueos_strings.xml
 new file mode 100644
-index 000000000..ad1e111e8
+index 0000000..ad1e111
 --- /dev/null
 +++ b/res/values-ja/blueos_strings.xml
 @@ -0,0 +1,13 @@
@@ -76,7 +76,7 @@ index 000000000..ad1e111e8
 +</resources>
 diff --git a/res/values-ko/blueos_strings.xml b/res/values-ko/blueos_strings.xml
 new file mode 100644
-index 000000000..49a82e726
+index 0000000..49a82e7
 --- /dev/null
 +++ b/res/values-ko/blueos_strings.xml
 @@ -0,0 +1,13 @@
@@ -95,7 +95,7 @@ index 000000000..49a82e726
 +</resources>
 diff --git a/res/values-zh-rCN/blueos_strings.xml b/res/values-zh-rCN/blueos_strings.xml
 new file mode 100644
-index 000000000..8880f4800
+index 0000000..8880f48
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_strings.xml
 @@ -0,0 +1,13 @@

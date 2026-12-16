@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 03:49:42 +0100
-Subject: [PATCH 5/9] BlueOS: Etar: Weather in the corner of the date widget
+Subject: [PATCH 05/10] BlueOS: Etar: Weather in the corner of the date widget
 
 From Settings.Secure blueos_weather (SystemUI BlueOSWeather), switch blueos_weather_date.
 
@@ -12,7 +12,7 @@ Change-Id: I552860e728e4c0ff9f00e8e4292d1b8423202f18
  2 files changed, 64 insertions(+)
 
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index 520f4b4f..67fe05f2 100644
+index 520f4b4..67fe05f 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -165,6 +165,7 @@ public class BlueOSDateWidgetProvider extends AppWidgetProvider {
@@ -64,7 +64,7 @@ index 520f4b4f..67fe05f2 100644
          rv.setCharSequence(viewId, "setFormat12Hour", format);
          rv.setCharSequence(viewId, "setFormat24Hour", format);
 diff --git a/app/src/main/res/layout/blueos_date_widget.xml b/app/src/main/res/layout/blueos_date_widget.xml
-index 589256e2..db7f8b23 100644
+index 589256e..db7f8b2 100644
 --- a/app/src/main/res/layout/blueos_date_widget.xml
 +++ b/app/src/main/res/layout/blueos_date_widget.xml
 @@ -173,5 +173,35 @@

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 11:33:45 +0100
-Subject: [PATCH 28/43] BlueOS: wallpaper look, live weather and equalizer on
+Subject: [PATCH 28/45] BlueOS: wallpaper look, live weather and equalizer on
  the wallpaper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,7 +39,7 @@ Change-Id: I5e98a5bbaee53eb6b3c9a2c78956b75a430bec5d
  create mode 100644 packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 
 diff --git a/packages/SystemUI/Android.bp b/packages/SystemUI/Android.bp
-index 79da8da3d3f9..75ec7d604331 100644
+index 79da8da3d..75ec7d604 100644
 --- a/packages/SystemUI/Android.bp
 +++ b/packages/SystemUI/Android.bp
 @@ -491,6 +491,8 @@ android_library {
@@ -52,7 +52,7 @@ index 79da8da3d3f9..75ec7d604331 100644
          "WindowManager-Shell",
          "PlatformAnimationLib",
 diff --git a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
-index 7e8f34fb18df..a4497b6c3c04 100644
+index 7e8f34fb1..a4497b6c3 100644
 --- a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 +++ b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 @@ -365,8 +365,41 @@ abstract class DigitalClockTextView(private val clockCtx: ClockContext) :
@@ -108,7 +108,7 @@ index 7e8f34fb18df..a4497b6c3c04 100644
          val FIDGET_HAPTICS: VibrationEffect =
              VibrationEffect.startComposition()
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
-index c1beb613a8ee..39e86d707623 100644
+index c1beb613a..39e86d707 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 @@ -208,6 +208,10 @@ class FlexClockTextViewController(
@@ -123,7 +123,7 @@ index c1beb613a8ee..39e86d707623 100644
              }
  
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
-index 5f8b2a577226..5729caae14dc 100644
+index 5f8b2a577..5729caae1 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 @@ -142,6 +142,8 @@ internal fun drawHaloShape(
@@ -214,7 +214,7 @@ index 5f8b2a577226..5729caae14dc 100644
          glowPaint.style = Paint.Style.STROKE
          glowPaint.strokeWidth = base.strokeWidth * (1.6f + g)
 diff --git a/packages/SystemUI/multivalentTests/src/com/android/systemui/wallpapers/ImageWallpaperTest.java b/packages/SystemUI/multivalentTests/src/com/android/systemui/wallpapers/ImageWallpaperTest.java
-index 046b5d701ddf..73e8491b01e2 100644
+index 046b5d701..73e8491b0 100644
 --- a/packages/SystemUI/multivalentTests/src/com/android/systemui/wallpapers/ImageWallpaperTest.java
 +++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/wallpapers/ImageWallpaperTest.java
 @@ -185,7 +185,9 @@ public class ImageWallpaperTest extends SysuiTestCase {
@@ -229,7 +229,7 @@ index 046b5d701ddf..73e8491b01e2 100644
              public Engine onCreateEngine() {
                  return new CanvasEngine() {
 diff --git a/packages/SystemUI/res/values-ru/blueos_08_strings.xml b/packages/SystemUI/res/values-ru/blueos_08_strings.xml
-index 09a6888e07b5..7dc617c001c6 100644
+index 09a6888e0..7dc617c00 100644
 --- a/packages/SystemUI/res/values-ru/blueos_08_strings.xml
 +++ b/packages/SystemUI/res/values-ru/blueos_08_strings.xml
 @@ -2,7 +2,7 @@
@@ -242,7 +242,7 @@ index 09a6888e07b5..7dc617c001c6 100644
      <string name="blueos_toggles_label_dnd">Не беспок.</string>
      <string name="blueos_toggles_label_rotate">Поворот</string>
 diff --git a/packages/SystemUI/res/values/blueos_08_strings.xml b/packages/SystemUI/res/values/blueos_08_strings.xml
-index 36e719df20d7..8052dc90c157 100644
+index 36e719df2..8052dc90c 100644
 --- a/packages/SystemUI/res/values/blueos_08_strings.xml
 +++ b/packages/SystemUI/res/values/blueos_08_strings.xml
 @@ -3,7 +3,7 @@
@@ -255,7 +255,7 @@ index 36e719df20d7..8052dc90c157 100644
      <string name="blueos_toggles_label_flashlight">Flashlight</string>
      <string name="blueos_toggles_label_dnd">Silent</string>
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
-index 7c4774fee34a..f4566e68abfc 100644
+index 7c4774fee..f4566e68a 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/BlueOSDefaults.kt
 @@ -25,8 +25,8 @@ import org.json.JSONObject
@@ -287,7 +287,7 @@ index 7c4774fee34a..f4566e68abfc 100644
                      .getSystemService(UiModeManager::class.java)
                      ?.setNightMode(UiModeManager.MODE_NIGHT_NO)
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index 6ca2105fd80f..a652063bdfdd 100644
+index 6ca2105fd..a652063bd 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -191,7 +191,32 @@ private class AronaHost(context: Context) : FrameLayout(context), BlueOSMotion.L
@@ -326,7 +326,7 @@ index 6ca2105fd80f..a652063bdfdd 100644
          clipChildren = false
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 new file mode 100644
-index 000000000000..9a745f43300c
+index 000000000..9a745f433
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -0,0 +1,701 @@
@@ -1032,7 +1032,7 @@ index 000000000000..9a745f43300c
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
-index 4f4f53c4dd9a..7ee4061980cd 100644
+index 4f4f53c4d..7ee406198 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSVisualizerService.kt
 @@ -273,3 +273,194 @@ class BlueOSVisualizerService : Service() {
@@ -1231,7 +1231,7 @@ index 4f4f53c4dd9a..7ee4061980cd 100644
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
-index a3e80c814b15..2520e0fdf6cc 100644
+index a3e80c814..2520e0fdf 100644
 --- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 +++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayController.java
 @@ -513,6 +513,8 @@ public class ThemeOverlayController implements CoreStartable, Dumpable {
@@ -1244,7 +1244,7 @@ index a3e80c814b15..2520e0fdf6cc 100644
          filter.addAction(Intent.ACTION_PROFILE_ADDED);
          filter.addAction(Intent.ACTION_WALLPAPER_CHANGED);
 diff --git a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
-index 95f086694658..b213849d8471 100644
+index 95f086694..b213849d8 100644
 --- a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 +++ b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 @@ -80,13 +80,18 @@ public class ImageWallpaper extends WallpaperService {

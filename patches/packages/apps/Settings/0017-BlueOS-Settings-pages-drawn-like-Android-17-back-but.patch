@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 13 Nov 2026 10:49:48 +0700
-Subject: [PATCH 17/19] BlueOS: Settings pages drawn like Android 17 (back
+Subject: [PATCH 17/21] BlueOS: Settings pages drawn like Android 17 (back
  button + title row, dark bar icons in the light theme)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Change-Id: Iec5e91b7efa9d4251367b9b6d6308e5a8d4c64e7
  4 files changed, 85 insertions(+), 33 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index a3b2de0b465..ef3d851d5ff 100644
+index a3b2de0..ef3d851 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -116,6 +116,7 @@
@@ -32,7 +32,7 @@ index a3b2de0b465..ef3d851d5ff 100644
 +    <string name="blueos_page_back">Назад</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index a8870027f22..57e43ce9921 100644
+index a887002..57e43ce 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -124,6 +124,7 @@
@@ -45,7 +45,7 @@ index a8870027f22..57e43ce9921 100644
 +    <string name="blueos_page_back">Back</string>
  </resources>
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index 39a70f49185..81343152e20 100644
+index 39a70f4..8134315 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -24,7 +24,6 @@ import android.util.Log
@@ -79,7 +79,7 @@ index 39a70f49185..81343152e20 100644
          showAgain()
      }
 diff --git a/src/com/android/settings/blueos/BlueOSThanksActivity.kt b/src/com/android/settings/blueos/BlueOSThanksActivity.kt
-index f10777b9b57..e92ecfeddb7 100755
+index f10777b..e92ecfe 100755
 --- a/src/com/android/settings/blueos/BlueOSThanksActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSThanksActivity.kt
 @@ -7,6 +7,7 @@ package com.android.settings.blueos

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 16:19:42 +0100
-Subject: [PATCH 05/25] =?UTF-8?q?BlueOS:=20Launcher3:=200.7.2=20fixes=20?=
+Subject: [PATCH 05/28] =?UTF-8?q?BlueOS:=20Launcher3:=200.7.2=20fixes=20?=
  =?UTF-8?q?=E2=80=94=20no=20crash=20when=20the=20launcher=20is=20recreated?=
  =?UTF-8?q?,=20Arona=20hums=20at=20her=20desk?=
 MIME-Version: 1.0
@@ -18,7 +18,7 @@ Change-Id: Ib8d95dd3ff50a7bed61b79c76e0bee10aca3aea2
  1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
-index cc9d7b157e..a1e77bdb11 100644
+index cc9d7b1..a1e77bd 100644
 --- a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -162,8 +162,11 @@ class BlueOSAronaWidgetView(context: Context) : LauncherAppWidgetHostView(contex

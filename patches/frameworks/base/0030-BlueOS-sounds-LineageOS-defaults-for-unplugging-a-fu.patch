@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 30 Oct 2026 22:08:24 +0100
-Subject: [PATCH 30/43] BlueOS: sounds: LineageOS defaults for unplugging, a
+Subject: [PATCH 30/45] BlueOS: sounds: LineageOS defaults for unplugging, a
  full battery and touch
 
 Unset unplug sound plays the plug-in sound as LineageOS does, a full battery
@@ -15,7 +15,7 @@ Change-Id: Idceeadccb2195f482a6a78bf1c24144f2ff97d17
  2 files changed, 14 insertions(+), 13 deletions(-)
 
 diff --git a/services/core/java/com/android/server/audio/SoundEffectsHelper.java b/services/core/java/com/android/server/audio/SoundEffectsHelper.java
-index a98d913d68f8..32853b182497 100644
+index a98d913d6..32853b182 100644
 --- a/services/core/java/com/android/server/audio/SoundEffectsHelper.java
 +++ b/services/core/java/com/android/server/audio/SoundEffectsHelper.java
 @@ -68,11 +68,10 @@ class SoundEffectsHelper {
@@ -33,7 +33,7 @@ index a98d913d68f8..32853b182497 100644
  
      private static final int EFFECT_NOT_IN_SOUND_POOL = 0; // SoundPool sample IDs > 0
 diff --git a/services/core/java/com/android/server/power/Notifier.java b/services/core/java/com/android/server/power/Notifier.java
-index bfb55934a153..a4e4b494ca18 100644
+index bfb55934a..a4e4b494c 100644
 --- a/services/core/java/com/android/server/power/Notifier.java
 +++ b/services/core/java/com/android/server/power/Notifier.java
 @@ -131,13 +131,10 @@ public class Notifier {

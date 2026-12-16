@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: BlueOS <blueos@localhost>
 Date: Thu, 12 Nov 2026 14:51:39 +0700
-Subject: [PATCH 7/9] =?UTF-8?q?BlueOS:=20Etar:=20big=20=C2=ABDate=20and=20?=
- =?UTF-8?q?calendar=C2=BB=20=E2=80=94=20the=20month=20from=202=20rows,=20d?=
- =?UTF-8?q?ate=20and=20events=20beside=20it=20when=20wide?=
+Subject: [PATCH 07/10] =?UTF-8?q?BlueOS:=20Etar:=20big=20=C2=ABDate=20and?=
+ =?UTF-8?q?=20calendar=C2=BB=20=E2=80=94=20the=20month=20from=202=20rows,?=
+ =?UTF-8?q?=20date=20and=20events=20beside=20it=20when=20wide?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -43,7 +43,7 @@ Change-Id: Ibe3ce271c713e9c23035ea328354c9b6a9ccff34
  create mode 100644 app/src/main/res/layout/blueos_month_widget_small.xml
 
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index a9f5ebb0..d488916b 100644
+index a9f5ebb..d488916 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -37,19 +37,25 @@ import android.view.View;
@@ -368,7 +368,7 @@ index a9f5ebb0..d488916b 100644
      private static int julianDayUtc(long millis) {
 diff --git a/app/src/main/res/color/blueos_widget_faint.xml b/app/src/main/res/color/blueos_widget_faint.xml
 new file mode 100644
-index 00000000..629e1ea7
+index 0000000..629e1ea
 --- /dev/null
 +++ b/app/src/main/res/color/blueos_widget_faint.xml
 @@ -0,0 +1,5 @@
@@ -379,7 +379,7 @@ index 00000000..629e1ea7
 +</selector>
 diff --git a/app/src/main/res/drawable/blueos_cal_dot.xml b/app/src/main/res/drawable/blueos_cal_dot.xml
 new file mode 100644
-index 00000000..3ef8a96f
+index 0000000..3ef8a96
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_cal_dot.xml
 @@ -0,0 +1,5 @@
@@ -390,7 +390,7 @@ index 00000000..3ef8a96f
 +</shape>
 diff --git a/app/src/main/res/drawable/blueos_cal_next.xml b/app/src/main/res/drawable/blueos_cal_next.xml
 new file mode 100644
-index 00000000..8fc13395
+index 0000000..8fc1339
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_cal_next.xml
 @@ -0,0 +1,7 @@
@@ -403,7 +403,7 @@ index 00000000..8fc13395
 +</vector>
 diff --git a/app/src/main/res/drawable/blueos_cal_prev.xml b/app/src/main/res/drawable/blueos_cal_prev.xml
 new file mode 100644
-index 00000000..183299f3
+index 0000000..183299f
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_cal_prev.xml
 @@ -0,0 +1,7 @@
@@ -416,7 +416,7 @@ index 00000000..183299f3
 +</vector>
 diff --git a/app/src/main/res/drawable/blueos_cal_today.xml b/app/src/main/res/drawable/blueos_cal_today.xml
 new file mode 100644
-index 00000000..d44454ae
+index 0000000..d44454a
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_cal_today.xml
 @@ -0,0 +1,5 @@
@@ -427,7 +427,7 @@ index 00000000..d44454ae
 +</shape>
 diff --git a/app/src/main/res/layout/blueos_cal_events.xml b/app/src/main/res/layout/blueos_cal_events.xml
 new file mode 100644
-index 00000000..77cd695d
+index 0000000..77cd695
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_cal_events.xml
 @@ -0,0 +1,214 @@
@@ -647,7 +647,7 @@ index 00000000..77cd695d
 +</LinearLayout>
 diff --git a/app/src/main/res/layout/blueos_cal_grid.xml b/app/src/main/res/layout/blueos_cal_grid.xml
 new file mode 100644
-index 00000000..a8ca9630
+index 0000000..a8ca963
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_cal_grid.xml
 @@ -0,0 +1,1314 @@
@@ -1967,7 +1967,7 @@ index 00000000..a8ca9630
 +</LinearLayout>
 diff --git a/app/src/main/res/layout/blueos_cal_grid_small.xml b/app/src/main/res/layout/blueos_cal_grid_small.xml
 new file mode 100644
-index 00000000..b41198ee
+index 0000000..b41198e
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_cal_grid_small.xml
 @@ -0,0 +1,1314 @@
@@ -3287,7 +3287,7 @@ index 00000000..b41198ee
 +</LinearLayout>
 diff --git a/app/src/main/res/layout/blueos_month_wide_widget.xml b/app/src/main/res/layout/blueos_month_wide_widget.xml
 new file mode 100644
-index 00000000..d7d76aa2
+index 0000000..d7d76aa
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_month_wide_widget.xml
 @@ -0,0 +1,117 @@
@@ -3410,7 +3410,7 @@ index 00000000..d7d76aa2
 +</FrameLayout>
 diff --git a/app/src/main/res/layout/blueos_month_wide_widget_small.xml b/app/src/main/res/layout/blueos_month_wide_widget_small.xml
 new file mode 100644
-index 00000000..5c3220c3
+index 0000000..5c3220c
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_month_wide_widget_small.xml
 @@ -0,0 +1,117 @@
@@ -3533,7 +3533,7 @@ index 00000000..5c3220c3
 +</FrameLayout>
 diff --git a/app/src/main/res/layout/blueos_month_widget.xml b/app/src/main/res/layout/blueos_month_widget.xml
 new file mode 100644
-index 00000000..96d4e083
+index 0000000..96d4e08
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_month_widget.xml
 @@ -0,0 +1,46 @@
@@ -3585,7 +3585,7 @@ index 00000000..96d4e083
 +</FrameLayout>
 diff --git a/app/src/main/res/layout/blueos_month_widget_small.xml b/app/src/main/res/layout/blueos_month_widget_small.xml
 new file mode 100644
-index 00000000..c2639183
+index 0000000..c263918
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_month_widget_small.xml
 @@ -0,0 +1,46 @@
@@ -3636,7 +3636,7 @@ index 00000000..c2639183
 +    </FrameLayout>
 +</FrameLayout>
 diff --git a/app/src/main/res/values-night/blueos_widget_colors.xml b/app/src/main/res/values-night/blueos_widget_colors.xml
-index 72d408c9..3ad2dba7 100644
+index 72d408c..3ad2dba 100644
 --- a/app/src/main/res/values-night/blueos_widget_colors.xml
 +++ b/app/src/main/res/values-night/blueos_widget_colors.xml
 @@ -7,4 +7,5 @@
@@ -3646,7 +3646,7 @@ index 72d408c9..3ad2dba7 100644
 +    <color name="blueos_widget_on_primary">@android:color/system_on_primary_dark</color>
  </resources>
 diff --git a/app/src/main/res/values-ru/blueos_strings.xml b/app/src/main/res/values-ru/blueos_strings.xml
-index 834a6e01..6ab88b33 100644
+index 834a6e0..6ab88b3 100644
 --- a/app/src/main/res/values-ru/blueos_strings.xml
 +++ b/app/src/main/res/values-ru/blueos_strings.xml
 @@ -1,11 +1,13 @@
@@ -3665,7 +3665,7 @@ index 834a6e01..6ab88b33 100644
  
      <string name="blueos_countdown_widget">Обратный отсчёт</string>
 diff --git a/app/src/main/res/values/blueos_strings.xml b/app/src/main/res/values/blueos_strings.xml
-index 2b720311..ecc016ea 100644
+index 2b72031..ecc016e 100644
 --- a/app/src/main/res/values/blueos_strings.xml
 +++ b/app/src/main/res/values/blueos_strings.xml
 @@ -2,12 +2,14 @@
@@ -3685,7 +3685,7 @@ index 2b720311..ecc016ea 100644
  
      <!-- Countdown widget: days until a date the user picks -->
 diff --git a/app/src/main/res/values/blueos_widget_colors.xml b/app/src/main/res/values/blueos_widget_colors.xml
-index 5ab84cfd..d3822d73 100644
+index 5ab84cf..d3822d7 100644
 --- a/app/src/main/res/values/blueos_widget_colors.xml
 +++ b/app/src/main/res/values/blueos_widget_colors.xml
 @@ -7,4 +7,5 @@

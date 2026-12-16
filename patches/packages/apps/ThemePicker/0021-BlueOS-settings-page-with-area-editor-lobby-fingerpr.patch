@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 22:47:31 +0700
-Subject: [PATCH 21/24] =?UTF-8?q?BlueOS:=20=C2=AB=D0=96=D0=B5=D0=BB=D0=B5?=
+Subject: [PATCH 21/26] =?UTF-8?q?BlueOS:=20=C2=AB=D0=96=D0=B5=D0=BB=D0=B5?=
  =?UTF-8?q?=20=D0=BD=D0=B0=20=D0=BE=D0=B1=D0=BE=D1=8F=D1=85=C2=BB=20settin?=
  =?UTF-8?q?gs=20page=20with=20area=20editor,=20lobby=20fingerprint=20choic?=
  =?UTF-8?q?e?=
@@ -21,7 +21,7 @@ Change-Id: I65a986c7f01e09e9dc0de219265c7eebc888e194
  create mode 100644 src/com/android/customization/blueos/BlueOSJellyEditorView.kt
 
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
-index f2dcac01..ef4051ac 100644
+index f2dcac0..ef4051a 100644
 --- a/res/values-ru/blueos_09_strings.xml
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -78,6 +78,9 @@
@@ -86,7 +86,7 @@ index f2dcac01..ef4051ac 100644
 +    <string name="blueos_s_jelly_info_d">Обои перерисовываются, только пока что-то дрожит. На экране «Всегда включён» не работает. Новые обои начинаются без областей: они привязаны к картинке</string>
  </resources>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
-index a6b829ac..b741d069 100644
+index a6b829a..b741d06 100644
 --- a/res/values/blueos_09_strings.xml
 +++ b/res/values/blueos_09_strings.xml
 @@ -79,6 +79,9 @@
@@ -152,7 +152,7 @@ index a6b829ac..b741d069 100644
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSJellyEditorView.kt b/src/com/android/customization/blueos/BlueOSJellyEditorView.kt
 new file mode 100644
-index 00000000..836c30c1
+index 0000000..836c30c
 --- /dev/null
 +++ b/src/com/android/customization/blueos/BlueOSJellyEditorView.kt
 @@ -0,0 +1,357 @@
@@ -514,7 +514,7 @@ index 00000000..836c30c1
 +    }
 +}
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 40d10c1f..33836dad 100644
+index 40d10c1..33836da 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -30,6 +30,7 @@ enum class BlueOSCustomizationOption(val page: String, val title: Int, val desc:
@@ -792,7 +792,7 @@ index 40d10c1f..33836dad 100644
          }
          rows += item to {
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index 6e3b08c3..867e1dec 100644
+index 6e3b08c..867e1de 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -129,6 +129,7 @@ constructor(

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 23:18:54 +0700
-Subject: [PATCH] BlueOS: packages/apps/WallpaperPicker2 changes for 1.0.1
+Subject: [PATCH 4/4] BlueOS: packages/apps/WallpaperPicker2 changes for 1.0.1
 
 Change-Id: I5a6b864d12b31a479f9fa416ad4c6908e6786a27
 ---
@@ -11,7 +11,7 @@ Change-Id: I5a6b864d12b31a479f9fa416ad4c6908e6786a27
  3 files changed, 85 insertions(+), 7 deletions(-)
 
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt
-index 9d4c44b7e..e561699cc 100644
+index 9d4c44b..e561699 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/BasePreviewBinder.kt
 @@ -203,7 +203,10 @@ object BasePreviewBinder {
@@ -94,7 +94,7 @@ index 9d4c44b7e..e561699cc 100644
                              job = null
                              disposable?.dispose()
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt
-index c92cc0778..e56e1298f 100644
+index c92cc07..e56e129 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/StaticPreviewBinder.kt
 @@ -133,7 +133,23 @@ object StaticPreviewBinder {
@@ -131,7 +131,7 @@ index c92cc0778..e56e1298f 100644
                      }
                  }
 diff --git a/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt b/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt
-index f533978d8..c5eefdc22 100644
+index f533978..c5eefdc 100644
 --- a/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt
 +++ b/src/com/android/wallpaper/picker/common/preview/ui/binder/WallpaperPreviewBinder.kt
 @@ -123,6 +123,23 @@ object WallpaperPreviewBinder {

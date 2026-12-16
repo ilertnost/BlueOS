@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 12:59:40 +0200
-Subject: [PATCH 02/19] BlueOS: Settings: No LineageOS easter egg on the BlueOS
+Subject: [PATCH 02/21] BlueOS: Settings: No LineageOS easter egg on the BlueOS
  version
 
 Change-Id: I4a36573dfca29fa1a03b7eb68498a7ed2d2d76ae
@@ -11,7 +11,7 @@ Change-Id: I4a36573dfca29fa1a03b7eb68498a7ed2d2d76ae
  2 files changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
-index 913207039f8..f773c94b4cd 100644
+index 9132070..f773c94 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
 @@ -54,10 +54,8 @@ class LineageVersionDetailPreference :
@@ -45,7 +45,7 @@ index 913207039f8..f773c94b4cd 100644
          const val DELAY_TIMER_MILLIS = 500L
  
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
-index b98ab96bfaf..6227c0a240e 100644
+index b98ab96..6227c0a 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
 @@ -86,6 +86,10 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont

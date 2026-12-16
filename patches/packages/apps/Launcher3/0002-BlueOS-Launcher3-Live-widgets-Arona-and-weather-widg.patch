@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 03:49:42 +0100
-Subject: [PATCH 02/25] BlueOS: Launcher3: Live widgets, Arona and weather
+Subject: [PATCH 02/28] BlueOS: Launcher3: Live widgets, Arona and weather
  widgets, icon roundness (0.7)
 
 BlueOSWidgetDecorator: materials (matte, glass, solid, outline, accent) and the live layer for BlueOS widgets. Built-in custom widgets Arona and Weather (2x1). Icon roundness from Settings.Secure blueos_icon_roundness overrides the picked shape below 100 %.
@@ -27,7 +27,7 @@ Change-Id: I957763ba24a143cf721e12ef53b0170aa84add97
  create mode 100644 src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 
 diff --git a/Android.bp b/Android.bp
-index 72e18b77f4..e0e08d8b7e 100644
+index 72e18b7..e0e08d8 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -371,6 +371,8 @@ android_app {
@@ -58,7 +58,7 @@ index 72e18b77f4..e0e08d8b7e 100644
      manifest: "quickstep/AndroidManifest.xml",
      platform_apis: true,
 diff --git a/AndroidManifest-common.xml b/AndroidManifest-common.xml
-index 384a217f5a..79f95ec9c3 100644
+index 384a217..79f95ec 100644
 --- a/AndroidManifest-common.xml
 +++ b/AndroidManifest-common.xml
 @@ -41,6 +41,8 @@
@@ -72,7 +72,7 @@ index 384a217f5a..79f95ec9c3 100644
      <uses-permission android:name="android.permission.WAKEUP_SURFACE_FLINGER" />
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
 new file mode 100644
-index 0000000000..c1f646c280
+index 0000000..c1f646c
 --- /dev/null
 +++ b/res/values-ru/blueos_strings.xml
 @@ -0,0 +1,17 @@
@@ -95,7 +95,7 @@ index 0000000000..c1f646c280
 +</resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
 new file mode 100644
-index 0000000000..d72c27a691
+index 0000000..d72c27a
 --- /dev/null
 +++ b/res/values/blueos_strings.xml
 @@ -0,0 +1,20 @@
@@ -121,7 +121,7 @@ index 0000000000..d72c27a691
 +</resources>
 diff --git a/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 new file mode 100644
-index 0000000000..f335e4c001
+index 0000000..f335e4c
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSAronaWidget.kt
 @@ -0,0 +1,184 @@
@@ -311,7 +311,7 @@ index 0000000000..f335e4c001
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSIcons.kt b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 new file mode 100644
-index 0000000000..e1c9c116a5
+index 0000000..e1c9c11
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSIcons.kt
 @@ -0,0 +1,29 @@
@@ -346,7 +346,7 @@ index 0000000000..e1c9c116a5
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 new file mode 100644
-index 0000000000..6feb063fc5
+index 0000000..6feb063
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -0,0 +1,152 @@
@@ -504,7 +504,7 @@ index 0000000000..6feb063fc5
 +}
 diff --git a/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 new file mode 100644
-index 0000000000..cce5807b74
+index 0000000..cce5807
 --- /dev/null
 +++ b/src/com/android/launcher3/blueos/BlueOSWidgetDecorator.kt
 @@ -0,0 +1,402 @@
@@ -911,7 +911,7 @@ index 0000000000..cce5807b74
 +    }
 +}
 diff --git a/src/com/android/launcher3/dagger/LauncherModelModule.kt b/src/com/android/launcher3/dagger/LauncherModelModule.kt
-index 65216246ca..26f5e4ea88 100644
+index 6521624..26f5e4e 100644
 --- a/src/com/android/launcher3/dagger/LauncherModelModule.kt
 +++ b/src/com/android/launcher3/dagger/LauncherModelModule.kt
 @@ -89,6 +89,19 @@ abstract class LauncherModelModule {
@@ -935,7 +935,7 @@ index 65216246ca..26f5e4ea88 100644
          @JvmStatic
          @ElementsIntoSet
 diff --git a/src/com/android/launcher3/graphics/ThemeManager.kt b/src/com/android/launcher3/graphics/ThemeManager.kt
-index 5ed1a6315c..eb0ad9163b 100644
+index 5ed1a63..eb0ad91 100644
 --- a/src/com/android/launcher3/graphics/ThemeManager.kt
 +++ b/src/com/android/launcher3/graphics/ThemeManager.kt
 @@ -105,6 +105,13 @@ constructor(
@@ -965,7 +965,7 @@ index 5ed1a6315c..eb0ad9163b 100644
                  CONFIG_ICON_MASK_RES_ID == Resources.ID_NULL -> ""
                  else -> context.resources.getString(CONFIG_ICON_MASK_RES_ID)
 diff --git a/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java b/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java
-index ed7362d933..c5c529b54a 100644
+index ed7362d..c5c529b 100644
 --- a/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java
 +++ b/src/com/android/launcher3/widget/LauncherAppWidgetHostView.java
 @@ -97,6 +97,10 @@ public class LauncherAppWidgetHostView extends BaseLauncherAppWidgetHostView

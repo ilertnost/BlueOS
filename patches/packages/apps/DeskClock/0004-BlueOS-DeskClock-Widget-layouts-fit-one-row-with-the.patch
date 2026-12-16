@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 10:26:41 +0100
-Subject: [PATCH 4/6] BlueOS: DeskClock: Widget layouts fit one row with the
+Subject: [PATCH 4/8] BlueOS: DeskClock: Widget layouts fit one row with the
  margin
 
 The wide card from four columns; the narrow card hides the alarm where
@@ -15,7 +15,7 @@ Change-Id: Ie53cd265e372e4b053ab846af0bddcb082661701
  2 files changed, 28 insertions(+), 7 deletions(-)
 
 diff --git a/res/xml/blueos_clock_widget_tile.xml b/res/xml/blueos_clock_widget_tile.xml
-index e36d059ea..4e304b847 100644
+index e36d059..4e304b8 100644
 --- a/res/xml/blueos_clock_widget_tile.xml
 +++ b/res/xml/blueos_clock_widget_tile.xml
 @@ -4,12 +4,12 @@
@@ -35,7 +35,7 @@ index e36d059ea..4e304b847 100644
      android:updatePeriodMillis="0"
      android:widgetCategory="home_screen" />
 diff --git a/src/com/android/alarmclock/BlueOSClockWidgetProvider.java b/src/com/android/alarmclock/BlueOSClockWidgetProvider.java
-index bbcb84805..0c559190a 100644
+index bbcb848..0c55919 100644
 --- a/src/com/android/alarmclock/BlueOSClockWidgetProvider.java
 +++ b/src/com/android/alarmclock/BlueOSClockWidgetProvider.java
 @@ -32,6 +32,7 @@ import android.provider.Settings;

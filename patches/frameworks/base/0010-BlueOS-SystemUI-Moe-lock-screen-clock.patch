@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 21:03:45 +0200
-Subject: [PATCH 10/43] BlueOS: SystemUI: Moe lock screen clock
+Subject: [PATCH 10/45] BlueOS: SystemUI: Moe lock screen clock
 
 A clock face where Blue Archive pixel-art girls hold the digits (Moe Counter moebooru theme with halos, vendor/blueos/tools/make-moe-ba.py). Built on the bitmap clock views: real digit pictures, size from the clock text size, sharp pixels, grey and dim on AOD, and a one-row small clock.
 
@@ -596,7 +596,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/packages/SystemUI/customization/res/values-ru/blueos_strings.xml b/packages/SystemUI/customization/res/values-ru/blueos_strings.xml
-index 0b7846392341..57751d0fba63 100644
+index 0b7846392..57751d0fb 100644
 --- a/packages/SystemUI/customization/res/values-ru/blueos_strings.xml
 +++ b/packages/SystemUI/customization/res/values-ru/blueos_strings.xml
 @@ -2,4 +2,6 @@
@@ -607,7 +607,7 @@ index 0b7846392341..57751d0fba63 100644
 +    <string name="clock_blueos_moe_description">Ученицы Кивотоса держат цифры</string>
  </resources>
 diff --git a/packages/SystemUI/customization/res/values/blueos_strings.xml b/packages/SystemUI/customization/res/values/blueos_strings.xml
-index 48ca6c689f14..c5d2dfac4b69 100644
+index 48ca6c689..c5d2dfac4 100644
 --- a/packages/SystemUI/customization/res/values/blueos_strings.xml
 +++ b/packages/SystemUI/customization/res/values/blueos_strings.xml
 @@ -1,6 +1,8 @@
@@ -621,7 +621,7 @@ index 48ca6c689f14..c5d2dfac4b69 100644
 +    <string name="clock_blueos_moe_description">Kivotos students holding the digits</string>
  </resources>
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt
-index 313350684032..382bb6f8755f 100644
+index 313350684..382bb6f87 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt
 @@ -43,6 +43,8 @@ const val FLEX_CLOCK_ID = "DIGITAL_CLOCK_FLEX"
@@ -667,7 +667,7 @@ index 313350684032..382bb6f8755f 100644
          val fontAxes = getDefaultAxes(settings).merge(settings.axes)
          return ClockPickerConfig(
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt
-index 2d19a6420140..4ca8e93bccec 100644
+index 2d19a6420..4ca8e93bc 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt
 @@ -23,12 +23,15 @@ class FlexClockContext(
@@ -687,7 +687,7 @@ index 2d19a6420140..4ca8e93bccec 100644
      }
  }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt
-index c5a77df17525..7c0f567c5071 100644
+index c5a77df17..7c0f567c5 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/BitmapClockViewController.kt
 @@ -43,7 +43,7 @@ class BitmapClockViewController(
@@ -700,7 +700,7 @@ index c5a77df17525..7c0f567c5071 100644
      override var onViewBoundsChanged by view::onViewBoundsChanged
      override var onViewMaxSizeChanged by view::onViewMaxSizeChanged
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockFaceController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockFaceController.kt
-index 4e33b90a724c..024308c32e4d 100644
+index 4e33b90a7..024308c32 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockFaceController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockFaceController.kt
 @@ -97,6 +97,9 @@ class FlexClockFaceController(
@@ -714,7 +714,7 @@ index 4e33b90a724c..024308c32e4d 100644
              val cfg = SMALL_LAYER_CONFIG.copy(timeFormatter = timeFormatter)
              FlexClockTextViewController(clockCtx, cfg, isLargeClock)
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
-index 7601e1d513b9..bb849a9c4c01 100644
+index 7601e1d51..bb849a9c4 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 @@ -44,13 +44,19 @@ import com.android.systemui.shared.clocks.view.BitmapClockViewGroup
@@ -751,7 +751,7 @@ index 7601e1d513b9..bb849a9c4c01 100644
                  view.addView(controller.view)
                  layerControllers.add(controller)
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt
-index 5c797664e748..52cca4b233ea 100644
+index 5c797664e..52cca4b23 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockView.kt
 @@ -17,26 +17,59 @@
@@ -873,7 +873,7 @@ index 5c797664e748..52cca4b233ea 100644
 +    }
  }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockViewGroup.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockViewGroup.kt
-index f2abd5e108aa..37aa6763d122 100644
+index f2abd5e10..37aa6763d 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockViewGroup.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BitmapClockViewGroup.kt
 @@ -17,6 +17,7 @@

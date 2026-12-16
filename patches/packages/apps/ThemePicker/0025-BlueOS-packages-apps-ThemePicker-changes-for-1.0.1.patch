@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 23:18:45 +0700
-Subject: [PATCH] BlueOS: packages/apps/ThemePicker changes for 1.0.1
+Subject: [PATCH 25/26] BlueOS: packages/apps/ThemePicker changes for 1.0.1
 
 Change-Id: I96148425ba7e72faf343d1dba751dfdd4941a290
 ---
@@ -55,7 +55,7 @@ Change-Id: I96148425ba7e72faf343d1dba751dfdd4941a290
 
 diff --git a/res/values-es/blueos_07_strings.xml b/res/values-es/blueos_07_strings.xml
 new file mode 100644
-index 00000000..14d520c7
+index 0000000..14d520c
 --- /dev/null
 +++ b/res/values-es/blueos_07_strings.xml
 @@ -0,0 +1,273 @@
@@ -334,7 +334,7 @@ index 00000000..14d520c7
 +</resources>
 diff --git a/res/values-es/blueos_08_strings.xml b/res/values-es/blueos_08_strings.xml
 new file mode 100644
-index 00000000..be1da845
+index 0000000..be1da84
 --- /dev/null
 +++ b/res/values-es/blueos_08_strings.xml
 @@ -0,0 +1,138 @@
@@ -478,7 +478,7 @@ index 00000000..be1da845
 +</resources>
 diff --git a/res/values-es/blueos_09_strings.xml b/res/values-es/blueos_09_strings.xml
 new file mode 100644
-index 00000000..5c61a470
+index 0000000..5c61a47
 --- /dev/null
 +++ b/res/values-es/blueos_09_strings.xml
 @@ -0,0 +1,374 @@
@@ -858,7 +858,7 @@ index 00000000..5c61a470
 +</resources>
 diff --git a/res/values-es/blueos_strings.xml b/res/values-es/blueos_strings.xml
 new file mode 100644
-index 00000000..c7a85c87
+index 0000000..c7a85c8
 --- /dev/null
 +++ b/res/values-es/blueos_strings.xml
 @@ -0,0 +1,8 @@
@@ -872,7 +872,7 @@ index 00000000..c7a85c87
 +</resources>
 diff --git a/res/values-hi/blueos_07_strings.xml b/res/values-hi/blueos_07_strings.xml
 new file mode 100644
-index 00000000..c28a3210
+index 0000000..c28a321
 --- /dev/null
 +++ b/res/values-hi/blueos_07_strings.xml
 @@ -0,0 +1,273 @@
@@ -1151,7 +1151,7 @@ index 00000000..c28a3210
 +</resources>
 diff --git a/res/values-hi/blueos_08_strings.xml b/res/values-hi/blueos_08_strings.xml
 new file mode 100644
-index 00000000..6b5e5841
+index 0000000..6b5e584
 --- /dev/null
 +++ b/res/values-hi/blueos_08_strings.xml
 @@ -0,0 +1,138 @@
@@ -1295,7 +1295,7 @@ index 00000000..6b5e5841
 +</resources>
 diff --git a/res/values-hi/blueos_09_strings.xml b/res/values-hi/blueos_09_strings.xml
 new file mode 100644
-index 00000000..99a1e6a2
+index 0000000..99a1e6a
 --- /dev/null
 +++ b/res/values-hi/blueos_09_strings.xml
 @@ -0,0 +1,374 @@
@@ -1675,7 +1675,7 @@ index 00000000..99a1e6a2
 +</resources>
 diff --git a/res/values-hi/blueos_strings.xml b/res/values-hi/blueos_strings.xml
 new file mode 100644
-index 00000000..49e07e6b
+index 0000000..49e07e6
 --- /dev/null
 +++ b/res/values-hi/blueos_strings.xml
 @@ -0,0 +1,8 @@
@@ -1689,7 +1689,7 @@ index 00000000..49e07e6b
 +</resources>
 diff --git a/res/values-ja/blueos_07_strings.xml b/res/values-ja/blueos_07_strings.xml
 new file mode 100644
-index 00000000..c51320e3
+index 0000000..c51320e
 --- /dev/null
 +++ b/res/values-ja/blueos_07_strings.xml
 @@ -0,0 +1,273 @@
@@ -1968,7 +1968,7 @@ index 00000000..c51320e3
 +</resources>
 diff --git a/res/values-ja/blueos_08_strings.xml b/res/values-ja/blueos_08_strings.xml
 new file mode 100644
-index 00000000..d8ac3985
+index 0000000..d8ac398
 --- /dev/null
 +++ b/res/values-ja/blueos_08_strings.xml
 @@ -0,0 +1,138 @@
@@ -2112,7 +2112,7 @@ index 00000000..d8ac3985
 +</resources>
 diff --git a/res/values-ja/blueos_09_strings.xml b/res/values-ja/blueos_09_strings.xml
 new file mode 100644
-index 00000000..cb8cbc45
+index 0000000..cb8cbc4
 --- /dev/null
 +++ b/res/values-ja/blueos_09_strings.xml
 @@ -0,0 +1,374 @@
@@ -2492,7 +2492,7 @@ index 00000000..cb8cbc45
 +</resources>
 diff --git a/res/values-ja/blueos_strings.xml b/res/values-ja/blueos_strings.xml
 new file mode 100644
-index 00000000..30bbf52c
+index 0000000..30bbf52
 --- /dev/null
 +++ b/res/values-ja/blueos_strings.xml
 @@ -0,0 +1,8 @@
@@ -2506,7 +2506,7 @@ index 00000000..30bbf52c
 +</resources>
 diff --git a/res/values-ko/blueos_07_strings.xml b/res/values-ko/blueos_07_strings.xml
 new file mode 100644
-index 00000000..6864fe72
+index 0000000..6864fe7
 --- /dev/null
 +++ b/res/values-ko/blueos_07_strings.xml
 @@ -0,0 +1,273 @@
@@ -2785,7 +2785,7 @@ index 00000000..6864fe72
 +</resources>
 diff --git a/res/values-ko/blueos_08_strings.xml b/res/values-ko/blueos_08_strings.xml
 new file mode 100644
-index 00000000..59c9d555
+index 0000000..59c9d55
 --- /dev/null
 +++ b/res/values-ko/blueos_08_strings.xml
 @@ -0,0 +1,138 @@
@@ -2929,7 +2929,7 @@ index 00000000..59c9d555
 +</resources>
 diff --git a/res/values-ko/blueos_09_strings.xml b/res/values-ko/blueos_09_strings.xml
 new file mode 100644
-index 00000000..db046300
+index 0000000..db04630
 --- /dev/null
 +++ b/res/values-ko/blueos_09_strings.xml
 @@ -0,0 +1,374 @@
@@ -3309,7 +3309,7 @@ index 00000000..db046300
 +</resources>
 diff --git a/res/values-ko/blueos_strings.xml b/res/values-ko/blueos_strings.xml
 new file mode 100644
-index 00000000..9a19fbc4
+index 0000000..9a19fbc
 --- /dev/null
 +++ b/res/values-ko/blueos_strings.xml
 @@ -0,0 +1,8 @@
@@ -3322,7 +3322,7 @@ index 00000000..9a19fbc4
 +    <string name="blueos_widget_transparency_title">BlueOS 위젯 투명도</string>
 +</resources>
 diff --git a/res/values-ru/blueos_07_strings.xml b/res/values-ru/blueos_07_strings.xml
-index 2e64f482..93de6ad6 100644
+index 2e64f48..93de6ad 100644
 --- a/res/values-ru/blueos_07_strings.xml
 +++ b/res/values-ru/blueos_07_strings.xml
 @@ -40,7 +40,11 @@
@@ -3350,7 +3350,7 @@ index 2e64f482..93de6ad6 100644
 +    <string name="blueos_s_user_name_save">Сохранить</string>
  </resources>
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
-index 02ed5cba..34099eb4 100644
+index 02ed5cb..34099eb 100644
 --- a/res/values-ru/blueos_09_strings.xml
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -32,7 +32,7 @@
@@ -3412,7 +3412,7 @@ index 02ed5cba..34099eb4 100644
  </resources>
 diff --git a/res/values-zh-rCN/blueos_07_strings.xml b/res/values-zh-rCN/blueos_07_strings.xml
 new file mode 100644
-index 00000000..a70f5df9
+index 0000000..a70f5df
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_07_strings.xml
 @@ -0,0 +1,273 @@
@@ -3691,7 +3691,7 @@ index 00000000..a70f5df9
 +</resources>
 diff --git a/res/values-zh-rCN/blueos_08_strings.xml b/res/values-zh-rCN/blueos_08_strings.xml
 new file mode 100644
-index 00000000..813959a0
+index 0000000..813959a
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_08_strings.xml
 @@ -0,0 +1,138 @@
@@ -3835,7 +3835,7 @@ index 00000000..813959a0
 +</resources>
 diff --git a/res/values-zh-rCN/blueos_09_strings.xml b/res/values-zh-rCN/blueos_09_strings.xml
 new file mode 100644
-index 00000000..65ea3f1d
+index 0000000..65ea3f1
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_09_strings.xml
 @@ -0,0 +1,374 @@
@@ -4215,7 +4215,7 @@ index 00000000..65ea3f1d
 +</resources>
 diff --git a/res/values-zh-rCN/blueos_strings.xml b/res/values-zh-rCN/blueos_strings.xml
 new file mode 100644
-index 00000000..08c235ee
+index 0000000..08c235e
 --- /dev/null
 +++ b/res/values-zh-rCN/blueos_strings.xml
 @@ -0,0 +1,8 @@
@@ -4228,7 +4228,7 @@ index 00000000..08c235ee
 +    <string name="blueos_widget_transparency_title">BlueOS 微件透明度</string>
 +</resources>
 diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
-index e168514f..b55ec3a5 100644
+index e168514..b55ec3a 100644
 --- a/res/values/blueos_07_strings.xml
 +++ b/res/values/blueos_07_strings.xml
 @@ -40,7 +40,11 @@
@@ -4256,7 +4256,7 @@ index e168514f..b55ec3a5 100644
 +    <string name="blueos_s_user_name_save">Save</string>
  </resources>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
-index bca166a5..06bf78d1 100644
+index bca166a..06bf78d 100644
 --- a/res/values/blueos_09_strings.xml
 +++ b/res/values/blueos_09_strings.xml
 @@ -33,7 +33,7 @@
@@ -4290,7 +4290,7 @@ index bca166a5..06bf78d1 100644
 +    <string name="blueos_s_live_req_hint">Enable “Live widgets” in Home screen settings to use animated widget effects</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 2287e1f7..f08982f6 100644
+index 2287e1f..f08982f 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -41,6 +41,8 @@ enum class BlueOSCustomizationOption(val page: String, val title: Int, val desc:
@@ -4681,7 +4681,7 @@ index 2287e1f7..f08982f6 100644
          }
          var curSection = SectionGroup(null, null)
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index 940fc9b9..2599863c 100644
+index 940fc9b..2599863 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -145,7 +145,8 @@ constructor(

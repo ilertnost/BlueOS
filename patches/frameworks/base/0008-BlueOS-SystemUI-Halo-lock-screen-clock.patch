@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 18:12:28 +0200
-Subject: [PATCH 08/43] BlueOS: SystemUI: Halo lock screen clock
+Subject: [PATCH 08/45] BlueOS: SystemUI: Halo lock screen clock
 
 A clock face next to the default one (Wallpaper and style > Clock): Outfit digits, semi-bold on the lock screen and thin on AOD, minutes in the accent color and a halo over the hours. Font family blueos-clock from vendor/blueos/tools/make-fonts.py.
 
@@ -19,7 +19,7 @@ Change-Id: Ic7fde898abd751b4b991905f591b6322f48bd585
 
 diff --git a/packages/SystemUI/customization/res/values-ru/blueos_strings.xml b/packages/SystemUI/customization/res/values-ru/blueos_strings.xml
 new file mode 100644
-index 000000000000..0b7846392341
+index 000000000..0b7846392
 --- /dev/null
 +++ b/packages/SystemUI/customization/res/values-ru/blueos_strings.xml
 @@ -0,0 +1,5 @@
@@ -30,7 +30,7 @@ index 000000000000..0b7846392341
 +</resources>
 diff --git a/packages/SystemUI/customization/res/values/blueos_strings.xml b/packages/SystemUI/customization/res/values/blueos_strings.xml
 new file mode 100644
-index 000000000000..48ca6c689f14
+index 000000000..48ca6c689
 --- /dev/null
 +++ b/packages/SystemUI/customization/res/values/blueos_strings.xml
 @@ -0,0 +1,6 @@
@@ -41,7 +41,7 @@ index 000000000000..48ca6c689f14
 +    <string name="clock_blueos_halo_description">BlueOS clock with a halo</string>
 +</resources>
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt
-index 379a414206da..313350684032 100644
+index 379a41420..313350684 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/DefaultClockProvider.kt
 @@ -40,6 +40,9 @@ import com.android.systemui.shared.clocks.controller.FlexClockController.Compani
@@ -112,7 +112,7 @@ index 379a414206da..313350684032 100644
      }
  }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt
-index 2d25817dadca..2d19a6420140 100644
+index 2d25817da..2d19a6420 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/FlexClockContext.kt
 @@ -21,8 +21,14 @@ import com.android.systemui.log.core.MessageBuffer
@@ -132,7 +132,7 @@ index 2d25817dadca..2d19a6420140 100644
      }
  }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
-index be79342799e9..870d0f73f635 100644
+index be7934279..870d0f73f 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 @@ -28,12 +28,14 @@ import com.android.systemui.shared.clocks.FlexClockContext
@@ -183,7 +183,7 @@ index be79342799e9..870d0f73f635 100644
              return ClockAxisStyle(axes.associate { (def, value) -> def.tag to value })
          }
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
-index cd3f16977011..709a6b0fe382 100644
+index cd3f16977..709a6b0fe 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 @@ -18,6 +18,9 @@ package com.android.systemui.shared.clocks.view

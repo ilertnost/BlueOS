@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Mon, 9 Nov 2026 09:29:09 +0700
-Subject: [PATCH 12/19] BlueOS: Settings: character files also take the chibis'
+Subject: [PATCH 12/21] BlueOS: Settings: character files also take the chibis'
  line texts
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -11,7 +11,7 @@ Change-Id: I41fa9bd63355707ec053e2dfb72afa38c8eb41b3
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
-index 09dda0031a9..e45bf646d91 100644
+index 09dda00..e45bf64 100644
 --- a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -300,7 +300,11 @@ class BlueOSAssetsActivity : Activity() {

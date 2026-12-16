@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 12:33:58 +0700
-Subject: [PATCH 14/19] BlueOS: Settings: names of Hoshino (Armed) and Shun
+Subject: [PATCH 14/21] BlueOS: Settings: names of Hoshino (Armed) and Shun
  (Swimsuit) lobbies
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -11,7 +11,7 @@ Change-Id: I9e4979cef640d2a9d693800569abf45751523298
  1 file changed, 2 insertions(+)
 
 diff --git a/src/com/android/settings/blueos/BlueOSLobbyNames.kt b/src/com/android/settings/blueos/BlueOSLobbyNames.kt
-index a83a9b31cd7..805c99489b8 100755
+index a83a9b3..805c994 100755
 --- a/src/com/android/settings/blueos/BlueOSLobbyNames.kt
 +++ b/src/com/android/settings/blueos/BlueOSLobbyNames.kt
 @@ -186,6 +186,7 @@ internal object BlueOSLobbyNames {

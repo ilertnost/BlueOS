@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 22:47:31 +0700
-Subject: [PATCH 38/43] BlueOS: jelly wallpaper areas, lobby fingerprint
+Subject: [PATCH 38/45] BlueOS: jelly wallpaper areas, lobby fingerprint
  setting, lobby clock when turned sideways
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -16,7 +16,7 @@ Change-Id: I4e4f6fa4dd04174ef5e569f9696d113d4928d682
  6 files changed, 239 insertions(+), 16 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
-index 2fc69dafed82..56eac8fdbadf 100644
+index 2fc69dafe..56eac8fdb 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
 @@ -2765,6 +2765,12 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, CoreSt
@@ -44,7 +44,7 @@ index 2fc69dafed82..56eac8fdbadf 100644
                  new KeyguardFingerprintListenModel(
                      System.currentTimeMillis(),
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
-index 1cfdc22a4c8a..a8c1bea3c160 100644
+index 1cfdc22a4..a8c1bea3c 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 @@ -56,6 +56,24 @@ import org.blueos.arona.BlueOSSettings as K
@@ -188,7 +188,7 @@ index 1cfdc22a4c8a..a8c1bea3c160 100644
          if (!moved) return
          moved = false
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index cbaa7afe9d30..526028dc728f 100644
+index cbaa7afe9..526028dc7 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -237,6 +237,14 @@ private class AronaHost(context: Context) : FrameLayout(context), BlueOSMotion.L
@@ -207,7 +207,7 @@ index cbaa7afe9d30..526028dc728f 100644
  
      fun release() {
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index 331d56052f45..8d42f3a866de 100644
+index 331d56052..8d42f3a86 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -30,6 +30,10 @@ import android.graphics.RenderNode
@@ -484,7 +484,7 @@ index 331d56052f45..8d42f3a866de 100644
  
      /** The weather's current frame (no equalizer) as a hardware bitmap, or null; see [held]. */
 diff --git a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
-index f15a205bd495..aa09b62c6a1a 100644
+index f15a205bd..aa09b62c6 100644
 --- a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 +++ b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 @@ -458,6 +458,8 @@ public class NotificationShadeWindowViewController implements Dumpable {
@@ -497,7 +497,7 @@ index f15a205bd495..aa09b62c6a1a 100644
                  // Pass touch events to the pulsing gesture listener only if it's dozing,
                  // otherwise lockscreen DT2S and AOD DT2W will conflict.
 diff --git a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
-index b213849d8471..35079078d5b2 100644
+index b213849d8..35079078d 100644
 --- a/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 +++ b/packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java
 @@ -289,8 +289,20 @@ public class ImageWallpaper extends WallpaperService {

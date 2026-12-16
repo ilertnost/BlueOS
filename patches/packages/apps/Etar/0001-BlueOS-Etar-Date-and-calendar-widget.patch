@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 00:08:55 +0200
-Subject: [PATCH 1/9] BlueOS: Etar: "Date and calendar" widget
+Subject: [PATCH 01/10] BlueOS: Etar: "Date and calendar" widget
 
 2x2 widget next to the agenda one: today's date (big day number in the accent
 color, weekday, month) and the next two events within a week, in the system
@@ -35,7 +35,7 @@ Change-Id: I13080361f616b495e76a1754f115043ec63bc19f
  create mode 100644 app/src/main/res/xml/blueos_date_widget_info.xml
 
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 55386dc6..c53abfa2 100644
+index 55386dc..c53abfa 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
 @@ -292,6 +292,26 @@
@@ -67,7 +67,7 @@ index 55386dc6..c53abfa2 100644
              <intent-filter>
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 new file mode 100644
-index 00000000..e1b26ddf
+index 0000000..e1b26dd
 --- /dev/null
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -0,0 +1,254 @@
@@ -327,7 +327,7 @@ index 00000000..e1b26ddf
 +}
 diff --git a/app/src/main/res/color/blueos_widget_card_bg.xml b/app/src/main/res/color/blueos_widget_card_bg.xml
 new file mode 100644
-index 00000000..7252c413
+index 0000000..7252c41
 --- /dev/null
 +++ b/app/src/main/res/color/blueos_widget_card_bg.xml
 @@ -0,0 +1,5 @@
@@ -338,7 +338,7 @@ index 00000000..7252c413
 +</selector>
 diff --git a/app/src/main/res/drawable/blueos_widget_card.xml b/app/src/main/res/drawable/blueos_widget_card.xml
 new file mode 100644
-index 00000000..a44eb949
+index 0000000..a44eb94
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_widget_card.xml
 @@ -0,0 +1,7 @@
@@ -351,7 +351,7 @@ index 00000000..a44eb949
 +</shape>
 diff --git a/app/src/main/res/drawable/blueos_widget_event_bar.xml b/app/src/main/res/drawable/blueos_widget_event_bar.xml
 new file mode 100644
-index 00000000..2d191aa9
+index 0000000..2d191aa
 --- /dev/null
 +++ b/app/src/main/res/drawable/blueos_widget_event_bar.xml
 @@ -0,0 +1,7 @@
@@ -364,7 +364,7 @@ index 00000000..2d191aa9
 +</shape>
 diff --git a/app/src/main/res/layout/blueos_date_widget.xml b/app/src/main/res/layout/blueos_date_widget.xml
 new file mode 100644
-index 00000000..11c162d6
+index 0000000..11c162d
 --- /dev/null
 +++ b/app/src/main/res/layout/blueos_date_widget.xml
 @@ -0,0 +1,147 @@
@@ -517,7 +517,7 @@ index 00000000..11c162d6
 +</LinearLayout>
 diff --git a/app/src/main/res/values-night/blueos_widget_colors.xml b/app/src/main/res/values-night/blueos_widget_colors.xml
 new file mode 100644
-index 00000000..68e51dc9
+index 0000000..68e51dc
 --- /dev/null
 +++ b/app/src/main/res/values-night/blueos_widget_colors.xml
 @@ -0,0 +1,9 @@
@@ -532,7 +532,7 @@ index 00000000..68e51dc9
 +</resources>
 diff --git a/app/src/main/res/values-ru/blueos_strings.xml b/app/src/main/res/values-ru/blueos_strings.xml
 new file mode 100644
-index 00000000..5941f288
+index 0000000..5941f28
 --- /dev/null
 +++ b/app/src/main/res/values-ru/blueos_strings.xml
 @@ -0,0 +1,8 @@
@@ -546,7 +546,7 @@ index 00000000..5941f288
 +</resources>
 diff --git a/app/src/main/res/values/blueos_strings.xml b/app/src/main/res/values/blueos_strings.xml
 new file mode 100644
-index 00000000..66a02e8c
+index 0000000..66a02e8
 --- /dev/null
 +++ b/app/src/main/res/values/blueos_strings.xml
 @@ -0,0 +1,10 @@
@@ -562,7 +562,7 @@ index 00000000..66a02e8c
 +</resources>
 diff --git a/app/src/main/res/values/blueos_widget_colors.xml b/app/src/main/res/values/blueos_widget_colors.xml
 new file mode 100644
-index 00000000..187cfa55
+index 0000000..187cfa5
 --- /dev/null
 +++ b/app/src/main/res/values/blueos_widget_colors.xml
 @@ -0,0 +1,9 @@
@@ -577,7 +577,7 @@ index 00000000..187cfa55
 +</resources>
 diff --git a/app/src/main/res/xml/blueos_date_widget_info.xml b/app/src/main/res/xml/blueos_date_widget_info.xml
 new file mode 100644
-index 00000000..94c285be
+index 0000000..94c285b
 --- /dev/null
 +++ b/app/src/main/res/xml/blueos_date_widget_info.xml
 @@ -0,0 +1,15 @@

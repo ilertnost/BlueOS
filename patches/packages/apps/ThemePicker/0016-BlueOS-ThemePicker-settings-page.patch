@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 8 Nov 2026 16:37:08 +0700
-Subject: [PATCH 16/24] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=A7?=
+Subject: [PATCH 16/26] =?UTF-8?q?BlueOS:=20ThemePicker:=20=C2=AB=D0=A7?=
  =?UTF-8?q?=D0=B8=D0=B1=D0=B8=C2=BB=20settings=20page?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Change-Id: If4431f61341a78c2bf5eff9ac687d8532b883225
 
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
 new file mode 100644
-index 00000000..b7eb2ce5
+index 0000000..b7eb2ce
 --- /dev/null
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -0,0 +1,39 @@
@@ -65,7 +65,7 @@ index 00000000..b7eb2ce5
 +</resources>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
 new file mode 100644
-index 00000000..77450cd4
+index 0000000..77450cd
 --- /dev/null
 +++ b/res/values/blueos_09_strings.xml
 @@ -0,0 +1,40 @@
@@ -110,7 +110,7 @@ index 00000000..77450cd4
 +    <string name="blueos_s_chibi_fps_15">Battery saving — a little jerky</string>
 +</resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index b8faf512..848392f0 100644
+index b8faf51..848392f 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -28,6 +28,7 @@ enum class BlueOSCustomizationOption(val page: String, val title: Int, val desc:
@@ -206,7 +206,7 @@ index b8faf512..848392f0 100644
          }
          // rows between two section titles form one group: rounded at its ends, 2 dp apart (SettingsLib expressive)
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index 47b90eb1e..8b663b49 100644
+index 47b90eb..8b663b4 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -207,6 +207,8 @@ constructor(

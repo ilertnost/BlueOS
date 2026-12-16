@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: BlueOS <blueos@localhost>
 Date: Sat, 24 Oct 2026 03:52:56 +0200
-Subject: [PATCH 02/43] BlueOS: audio: Selectable touch sound
+Subject: [PATCH 02/45] BlueOS: audio: Selectable touch sound
 
 Settings.Global blueos_touch_sound replaces Effect_Tick.ogg (file path, or android for stock).
 
@@ -11,7 +11,7 @@ Change-Id: I28c518351d06df688eeed6ecc3d98cc460e047b5
  1 file changed, 19 insertions(+)
 
 diff --git a/services/core/java/com/android/server/audio/SoundEffectsHelper.java b/services/core/java/com/android/server/audio/SoundEffectsHelper.java
-index 8c4efbae0a7c..a98d913d68f8 100644
+index 8c4efbae0..a98d913d6 100644
 --- a/services/core/java/com/android/server/audio/SoundEffectsHelper.java
 +++ b/services/core/java/com/android/server/audio/SoundEffectsHelper.java
 @@ -31,6 +31,7 @@ import android.os.Environment;

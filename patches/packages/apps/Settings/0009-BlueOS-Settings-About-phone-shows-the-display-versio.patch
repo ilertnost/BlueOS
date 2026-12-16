@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 06:38:59 +0100
-Subject: [PATCH 09/19] =?UTF-8?q?BlueOS:=20Settings:=20=C2=ABAbout=20phone?=
+Subject: [PATCH 09/21] =?UTF-8?q?BlueOS:=20Settings:=20=C2=ABAbout=20phone?=
  =?UTF-8?q?=C2=BB=20shows=20the=20display=20version?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,7 @@ Change-Id: I03bc14fb180e9b654cf91978a5e093e00d148d19
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
-index 78b1bc31fc4..f230c5c58ed 100644
+index 78b1bc3..f230c5c 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
 @@ -105,7 +105,7 @@ class LineageVersionDetailPreference :
@@ -28,7 +28,7 @@ index 78b1bc31fc4..f230c5c58ed 100644
          const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"
          const val PLATLOGO_ACTIVITY_CLASS: String = PLATLOGO_PACKAGE_NAME + ".logo.PlatLogoActivity"
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
-index 67a0f5ac37d..670b3b902b3 100644
+index 67a0f5a..670b3b9 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
 @@ -43,7 +43,7 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont

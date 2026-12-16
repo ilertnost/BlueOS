@@ -11,10 +11,10 @@ Change-Id: I8f85daf2cc791807043d628e9390d9a4d1b381f4
  1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/config/common.mk b/config/common.mk
-index d1a2dbbf..4d87e42e 100644
+index c3a9eed..2294150 100644
 --- a/config/common.mk
 +++ b/config/common.mk
-@@ -153,12 +153,10 @@ PRODUCT_PACKAGES += \
+@@ -151,12 +151,10 @@ PRODUCT_PACKAGES += \
      LineageSetupWizard
  endif
  

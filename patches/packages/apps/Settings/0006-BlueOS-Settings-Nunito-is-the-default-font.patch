@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 20:38:40 +0200
-Subject: [PATCH 06/19] BlueOS: Settings: Nunito is the default font
+Subject: [PATCH 06/21] BlueOS: Settings: Nunito is the default font
 
 Change-Id: I5128715f3ff235310c07c7a51b6cd1ebe6039cc7
 ---
@@ -12,7 +12,7 @@ Change-Id: I5128715f3ff235310c07c7a51b6cd1ebe6039cc7
  4 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index d3ab5d3f150..efab4f19d7a 100644
+index d3ab5d3..efab4f1 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -12,9 +12,9 @@
@@ -28,7 +28,7 @@ index d3ab5d3f150..efab4f19d7a 100644
          <item>Manrope</item>
          <item>Rubik</item>
 diff --git a/res/values/blueos_arrays.xml b/res/values/blueos_arrays.xml
-index a3b51baec2c..9bfa9f73697 100644
+index a3b51ba..9bfa9f7 100644
 --- a/res/values/blueos_arrays.xml
 +++ b/res/values/blueos_arrays.xml
 @@ -12,9 +12,9 @@
@@ -44,7 +44,7 @@ index a3b51baec2c..9bfa9f73697 100644
          <item>manrope</item>
          <item>rubik</item>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 4d679cb1410..218e158a003 100644
+index 4d679cb..218e158 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -14,9 +14,9 @@
@@ -60,7 +60,7 @@ index 4d679cb1410..218e158a003 100644
          <item>Manrope</item>
          <item>Rubik</item>
 diff --git a/src/com/android/settings/display/BlueOSFontPreferenceController.java b/src/com/android/settings/display/BlueOSFontPreferenceController.java
-index 56f20b20ff8..67c2a495882 100644
+index 56f20b2..67c2a49 100644
 --- a/src/com/android/settings/display/BlueOSFontPreferenceController.java
 +++ b/src/com/android/settings/display/BlueOSFontPreferenceController.java
 @@ -26,7 +26,7 @@ public class BlueOSFontPreferenceController extends BasePreferenceController

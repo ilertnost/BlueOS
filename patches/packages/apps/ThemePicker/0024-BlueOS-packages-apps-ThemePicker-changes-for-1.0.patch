@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 22:09:45 +0700
-Subject: [PATCH 24/24] BlueOS: packages/apps/ThemePicker changes for 1.0
+Subject: [PATCH 24/26] BlueOS: packages/apps/ThemePicker changes for 1.0
 
 ---
  AndroidManifest.xml                           |    7 +-
@@ -19,7 +19,7 @@ Subject: [PATCH 24/24] BlueOS: packages/apps/ThemePicker changes for 1.0
  12 files changed, 2379 insertions(+), 405 deletions(-)
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 78fadea3..07467fa3 100644
+index 78fadea..07467fa 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -108,7 +108,12 @@
@@ -37,7 +37,7 @@ index 78fadea3..07467fa3 100644
          <activity
              android:name="com.android.customization.blueos.BlueOSAronaEditorActivity"
 diff --git a/res/values-ru/blueos_07_strings.xml b/res/values-ru/blueos_07_strings.xml
-index a22a29eb..2e64f482 100644
+index a22a29e..2e64f48 100644
 --- a/res/values-ru/blueos_07_strings.xml
 +++ b/res/values-ru/blueos_07_strings.xml
 @@ -3,10 +3,10 @@
@@ -98,7 +98,7 @@ index a22a29eb..2e64f482 100644
 +    <string name="blueos_s_character_volume_percent">%1$d%%</string>
  </resources>
 diff --git a/res/values-ru/blueos_08_strings.xml b/res/values-ru/blueos_08_strings.xml
-index 8b475f6d..59e73dfb 100644
+index 8b475f6..59e73df 100644
 --- a/res/values-ru/blueos_08_strings.xml
 +++ b/res/values-ru/blueos_08_strings.xml
 @@ -1,24 +1,42 @@
@@ -216,7 +216,7 @@ index 8b475f6d..59e73dfb 100644
      <string name="blueos_s_imat_exact">Точно как у виджетов — тот же цвет, прозрачность и размытие обоев</string>
      <string name="blueos_s_h_weq">Эквалайзер на обоях</string>
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
-index df110c3b..02ed5cba 100644
+index df110c3..02ed5cb 100644
 --- a/res/values-ru/blueos_09_strings.xml
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -1,6 +1,6 @@
@@ -461,7 +461,7 @@ index df110c3b..02ed5cba 100644
 +    <string name="blueos_s_empty_search">Ничего не найдено</string>
  </resources>
 diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
-index 1cc110dc..e168514f 100644
+index 1cc110d..e168514 100644
 --- a/res/values/blueos_07_strings.xml
 +++ b/res/values/blueos_07_strings.xml
 @@ -3,10 +3,10 @@
@@ -522,7 +522,7 @@ index 1cc110dc..e168514f 100644
 +    <string name="blueos_s_character_volume_percent">%1$d%%</string>
  </resources>
 diff --git a/res/values/blueos_08_strings.xml b/res/values/blueos_08_strings.xml
-index 0684d5bf..f947ccd7 100644
+index 0684d5b..f947ccd 100644
 --- a/res/values/blueos_08_strings.xml
 +++ b/res/values/blueos_08_strings.xml
 @@ -1,24 +1,42 @@
@@ -641,7 +641,7 @@ index 0684d5bf..f947ccd7 100644
      <string name="blueos_s_imat_exact">Exactly like the widgets — same color, transparency and wallpaper blur</string>
      <string name="blueos_s_h_weq">Equalizer on the wallpaper</string>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
-index 247d0ef4..bca166a5 100644
+index 247d0ef..bca166a 100644
 --- a/res/values/blueos_09_strings.xml
 +++ b/res/values/blueos_09_strings.xml
 @@ -1,7 +1,7 @@
@@ -887,7 +887,7 @@ index 247d0ef4..bca166a5 100644
 +    <string name="blueos_s_empty_search">Nothing found</string>
  </resources>
 diff --git a/res_override/values/override.xml b/res_override/values/override.xml
-index 42959c11..590b4b84 100644
+index 42959c1..590b4b8 100644
 --- a/res_override/values/override.xml
 +++ b/res_override/values/override.xml
 @@ -43,5 +43,5 @@
@@ -898,7 +898,7 @@ index 42959c11..590b4b84 100644
 +    <string name="camera_package" translatable="false">org.lineageos.aperture</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 47cffc88..2287e1f7 100644
+index 47cffc8..2287e1f 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -19,17 +19,17 @@ import android.provider.Settings
@@ -3244,7 +3244,7 @@ index 47cffc88..2287e1f7 100644
 +    }
  }
 diff --git a/src/com/android/customization/picker/icon/ui/binder/ShapeIconViewBinder.kt b/src/com/android/customization/picker/icon/ui/binder/ShapeIconViewBinder.kt
-index bcafd6d5..ee0821dd 100644
+index bcafd6d..ee0821d 100644
 --- a/src/com/android/customization/picker/icon/ui/binder/ShapeIconViewBinder.kt
 +++ b/src/com/android/customization/picker/icon/ui/binder/ShapeIconViewBinder.kt
 @@ -155,11 +155,21 @@ object ShapeIconViewBinder {
@@ -3275,7 +3275,7 @@ index bcafd6d5..ee0821dd 100644
      }
  }
 diff --git a/src/com/android/customization/picker/icon/ui/view/ShapeTileDrawable.kt b/src/com/android/customization/picker/icon/ui/view/ShapeTileDrawable.kt
-index 812ebd91..de95c2bf 100644
+index 812ebd9..de95c2b 100644
 --- a/src/com/android/customization/picker/icon/ui/view/ShapeTileDrawable.kt
 +++ b/src/com/android/customization/picker/icon/ui/view/ShapeTileDrawable.kt
 @@ -78,16 +78,19 @@ class ShapeTileDrawable(
@@ -3303,7 +3303,7 @@ index 812ebd91..de95c2bf 100644
                      icon.background?.draw(this)
                      icon.foreground?.draw(this)
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index 867e1dec..940fc9b9 100644
+index 867e1de..940fc9b 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -17,16 +17,34 @@

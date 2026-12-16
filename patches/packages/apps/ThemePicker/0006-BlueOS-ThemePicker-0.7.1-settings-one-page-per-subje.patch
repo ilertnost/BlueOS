@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 06:30:27 +0100
-Subject: [PATCH 06/24] =?UTF-8?q?BlueOS:=20ThemePicker:=200.7.1=20settings?=
+Subject: [PATCH 06/26] =?UTF-8?q?BlueOS:=20ThemePicker:=200.7.1=20settings?=
  =?UTF-8?q?=20=E2=80=94=20one=20page=20per=20subject,=20choice=20dialogs,?=
  =?UTF-8?q?=20sensitivity=20/=20inertia=20/=20blur=20sliders=20with=20pres?=
  =?UTF-8?q?ets?=
@@ -22,7 +22,7 @@ Change-Id: I881c91ba19279f6bddb40b72946985868bbf4fca
  4 files changed, 329 insertions(+), 138 deletions(-)
 
 diff --git a/res/values-ru/blueos_07_strings.xml b/res/values-ru/blueos_07_strings.xml
-index abb9fac5..e578c683 100644
+index abb9fac..e578c68 100644
 --- a/res/values-ru/blueos_07_strings.xml
 +++ b/res/values-ru/blueos_07_strings.xml
 @@ -3,16 +3,16 @@
@@ -155,7 +155,7 @@ index abb9fac5..e578c683 100644
 +    <string name="blueos_s_halo_more_d">Наклон и реакция на падение — в «Движение телефона»</string>
  </resources>
 diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
-index 4b778e59..13ae7664 100644
+index 4b778e5..13ae766 100644
 --- a/res/values/blueos_07_strings.xml
 +++ b/res/values/blueos_07_strings.xml
 @@ -3,16 +3,16 @@
@@ -288,7 +288,7 @@ index 4b778e59..13ae7664 100644
 +    <string name="blueos_s_halo_more_d">Tilt and the reaction to a fall are in «Phone motion»</string>
  </resources>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index 8d0d2fd2..d6b64175 100644
+index 8d0d2fd..d6b6417 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -1,6 +1,7 @@
@@ -745,7 +745,7 @@ index 8d0d2fd2..d6b64175 100644
                  setTexts(item.title, item.desc?.let { getString(it) })
                  row.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index 44af8fdd..5c8cdfb4 100644
+index 44af8fd..5c8cdfb 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -123,8 +123,10 @@ constructor(

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 02:29:37 +0700
-Subject: [PATCH 36/43] =?UTF-8?q?BlueOS:=20SystemUI:=20=C2=AB=D0=9B=D0=BE?=
+Subject: [PATCH 36/45] =?UTF-8?q?BlueOS:=20SystemUI:=20=C2=AB=D0=9B=D0=BE?=
  =?UTF-8?q?=D0=B1=D0=B1=D0=B8=C2=BB=20=E2=80=94=20a=20memorial=20lobby=20o?=
  =?UTF-8?q?ne=20swipe=20right=20of=20the=20lock=20screen,=20landscape=20by?=
  =?UTF-8?q?=20default?=
@@ -21,7 +21,7 @@ Change-Id: I2f8b9b01942fab51a271525346cdf7ff10d7d8f8
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 new file mode 100644
-index 000000000000..1a9572443636
+index 000000000..1a9572443
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lobby/BlueOSLobbyHost.kt
 @@ -0,0 +1,463 @@
@@ -489,7 +489,7 @@ index 000000000000..1a9572443636
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index a652063bdfdd..cbaa7afe9d30 100644
+index a652063bd..cbaa7afe9 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -83,6 +83,9 @@ constructor(
@@ -503,7 +503,7 @@ index a652063bdfdd..cbaa7afe9d30 100644
          else constraintLayout.addView(h.chipLayer)
          h.notifs = notifs
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/blueprints/DefaultKeyguardBlueprint.kt b/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/blueprints/DefaultKeyguardBlueprint.kt
-index 1e311483a6af..f2cbe561bbf4 100644
+index 1e311483a..f2cbe561b 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/blueprints/DefaultKeyguardBlueprint.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/ui/view/layout/blueprints/DefaultKeyguardBlueprint.kt
 @@ -18,6 +18,7 @@
@@ -530,7 +530,7 @@ index 1e311483a6af..f2cbe561bbf4 100644
              defaultIndicationAreaSection,
              defaultShortcutsSection,
 diff --git a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
-index 214bb85fce1e..f15a205bd495 100644
+index 214bb85fc..f15a205bd 100644
 --- a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 +++ b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 @@ -425,6 +425,13 @@ public class NotificationShadeWindowViewController implements Dumpable {

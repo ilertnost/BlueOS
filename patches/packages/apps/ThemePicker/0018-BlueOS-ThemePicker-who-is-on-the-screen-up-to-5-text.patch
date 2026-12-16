@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Mon, 9 Nov 2026 09:29:09 +0700
-Subject: [PATCH 18/24] BlueOS: ThemePicker: who is on the screen (up to 5),
+Subject: [PATCH 18/26] BlueOS: ThemePicker: who is on the screen (up to 5),
  text language, bubble follows, thrown when shaken
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -13,7 +13,7 @@ Change-Id: I70e98bd5a70d2a01c6de5d0104775df2ea1279ef
  3 files changed, 45 insertions(+), 15 deletions(-)
 
 diff --git a/res/values-ru/blueos_09_strings.xml b/res/values-ru/blueos_09_strings.xml
-index 9bb1d20c..9317d606 100644
+index 9bb1d20..9317d60 100644
 --- a/res/values-ru/blueos_09_strings.xml
 +++ b/res/values-ru/blueos_09_strings.xml
 @@ -8,6 +8,8 @@
@@ -46,7 +46,7 @@ index 9bb1d20c..9317d606 100644
      <string name="blueos_s_chibi_sound">Звуки</string>
      <string name="blueos_s_chibi_sound_all">Звуки и голос</string>
 diff --git a/res/values/blueos_09_strings.xml b/res/values/blueos_09_strings.xml
-index 55a26200..db421da5 100644
+index 55a2620..db421da 100644
 --- a/res/values/blueos_09_strings.xml
 +++ b/res/values/blueos_09_strings.xml
 @@ -9,6 +9,8 @@
@@ -79,7 +79,7 @@ index 55a26200..db421da5 100644
      <string name="blueos_s_chibi_sound">Sounds</string>
      <string name="blueos_s_chibi_sound_all">Sounds and voice</string>
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
-index b7a25fb1..b7c930ed 100644
+index b7a25fb..b7c930e 100644
 --- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -148,6 +148,7 @@ class BlueOSSettingsActivity : Activity() {

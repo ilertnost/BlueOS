@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 16:19:42 +0100
-Subject: [PATCH 25/43] =?UTF-8?q?BlueOS:=20SystemUI:=200.7.2=20fixes=20fro?=
+Subject: [PATCH 25/45] =?UTF-8?q?BlueOS:=20SystemUI:=200.7.2=20fixes=20fro?=
  =?UTF-8?q?m=20the=20phone=20=E2=80=94=20solid=20player=20card,=20bold=20g?=
  =?UTF-8?q?reeting,=20lock=20text=20colour=20by=20the=20theme?=
 MIME-Version: 1.0
@@ -27,7 +27,7 @@ Change-Id: I098cf7d31c683019b7dd799a9e000db195c20245
  6 files changed, 86 insertions(+), 55 deletions(-)
 
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
-index c0cac99481f5..84f9530c92c2 100644
+index c0cac9948..84f9530c9 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 @@ -101,12 +101,27 @@ class FlexClockTextView(clockCtx: FlexClockContext, private val isLargeClock: Bo
@@ -60,7 +60,7 @@ index c0cac99481f5..84f9530c92c2 100644
          // BlueOS Halo: Outfit only has a weight axis, the weights are fixed
          if (isBlueOSHalo) return fontVariations
 diff --git a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
-index 955596e33fe1..99a1fb61cca0 100644
+index 955596e33..99a1fb61c 100644
 --- a/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 +++ b/packages/SystemUI/src/com/android/keyguard/ClockEventController.kt
 @@ -248,6 +248,7 @@ constructor(
@@ -110,7 +110,7 @@ index 955596e33fe1..99a1fb61cca0 100644
          keyguardUpdateMonitor.removeCallback(keyguardUpdateMonitorCallback)
          zenModeController.removeCallback(zenModeCallback)
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
-index e9a03bd95856..41cf603b50a7 100644
+index e9a03bd95..41cf603b5 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 @@ -148,7 +148,9 @@ public class KeyguardSliceView extends LinearLayout {
@@ -154,7 +154,7 @@ index e9a03bd95856..41cf603b50a7 100644
      public void dump(PrintWriter pw, String[] args) {
          pw.println("KeyguardSliceView:");
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
-index d8f3a957a729..1d173ffb6191 100644
+index d8f3a957a..1d173ffb6 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceViewController.java
 @@ -96,8 +96,27 @@ public class KeyguardSliceViewController extends ViewController<KeyguardSliceVie
@@ -219,7 +219,7 @@ index d8f3a957a729..1d173ffb6191 100644
                  TAG + "@" + Integer.toHexString(
                          KeyguardSliceViewController.this.hashCode()));
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
-index e00607b3c8f8..19c4f042a41b 100644
+index e00607b3c..19c4f042a 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 @@ -6,20 +6,20 @@ import android.content.res.Configuration
@@ -341,7 +341,7 @@ index e00607b3c8f8..19c4f042a41b 100644
      }
  }
 diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt b/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt
-index e27ec45ff21e..797e9d3cbb95 100644
+index e27ec45ff..797e9d3cb 100644
 --- a/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt
 +++ b/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt
 @@ -189,7 +189,7 @@ internal constructor(

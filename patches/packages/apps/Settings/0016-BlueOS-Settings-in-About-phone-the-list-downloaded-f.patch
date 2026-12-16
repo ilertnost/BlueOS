@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 13 Nov 2026 06:57:43 +0700
-Subject: [PATCH 16/19] =?UTF-8?q?BlueOS:=20Settings:=20=C2=AB=D0=91=D0=BB?=
+Subject: [PATCH 16/21] =?UTF-8?q?BlueOS:=20Settings:=20=C2=AB=D0=91=D0=BB?=
  =?UTF-8?q?=D0=B0=D0=B3=D0=BE=D0=B4=D0=B0=D1=80=D0=BD=D0=BE=D1=81=D1=82?=
  =?UTF-8?q?=D0=B8=C2=BB=20in=20About=20phone,=20the=20list=20downloaded=20?=
  =?UTF-8?q?from=20the=20public=20repository?=
@@ -21,7 +21,7 @@ Change-Id: I22dc2e388a26e997fae8d9e440afb4cce8be7c8f
  create mode 100755 src/com/android/settings/blueos/BlueOSThanksActivity.kt
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 81be50c5712..4ffa0a9d880 100644
+index dc6e81d..29a5fb0 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -6324,6 +6324,13 @@
@@ -39,7 +39,7 @@ index 81be50c5712..4ffa0a9d880 100644
  
      </application>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 651ffc7cf08..a3b2de0b465 100644
+index 651ffc7..a3b2de0 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -106,4 +106,16 @@
@@ -60,7 +60,7 @@ index 651ffc7cf08..a3b2de0b465 100644
 +    <string name="blueos_thanks_failed">Не удалось загрузить список. Проверьте интернет и откройте страницу ещё раз.</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index a55f6bcfda3..a8870027f22 100644
+index a55f6bc..a887002 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -114,4 +114,16 @@
@@ -81,7 +81,7 @@ index a55f6bcfda3..a8870027f22 100644
 +    <string name="blueos_thanks_failed">Could not load the list. Check the internet connection and open this page again.</string>
  </resources>
 diff --git a/res/xml/my_device_info.xml b/res/xml/my_device_info.xml
-index 0c758b5429e..649e9388da0 100644
+index 0c758b5..649e938 100644
 --- a/res/xml/my_device_info.xml
 +++ b/res/xml/my_device_info.xml
 @@ -153,6 +153,17 @@
@@ -104,7 +104,7 @@ index 0c758b5429e..649e9388da0 100644
      <PreferenceCategory
 diff --git a/src/com/android/settings/blueos/BlueOSThanksActivity.kt b/src/com/android/settings/blueos/BlueOSThanksActivity.kt
 new file mode 100755
-index 00000000000..f10777b9b57
+index 0000000..f10777b
 --- /dev/null
 +++ b/src/com/android/settings/blueos/BlueOSThanksActivity.kt
 @@ -0,0 +1,233 @@

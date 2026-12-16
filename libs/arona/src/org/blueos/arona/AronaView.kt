@@ -64,13 +64,29 @@ class AronaView @JvmOverloads constructor(
         set(value) {
             if (field == value) return
             val upper = viewport == field.upperBody
+            val blueChanSwitch = field == Character.BLUECHAN || value == Character.BLUECHAN
             field = value
             viewport = if (upper) value.upperBody else value.fullBody
+            if (blueChanSwitch) {
+                // Don't draw the previous rig with the new coordinate system while it loads.
+                stopTalking()
+                drawable = null
+                blueIdle = null
+                blueTilt = null
+                clearFace()
+                mode = NONE
+                dizzyUntil = 0f
+                joltY = 0f
+                joltV = 0f
+                eye.set(0f, 0f)
+                point.set(0f, 0f)
+                updateRunning()
+            }
             mouthSlot = null; mouths = null; mouthRest = null; talkT = -1f; talkStartMs = -1L; talkAudioActive = null
             load()
         }
 
-    /** Tilt (−1…1 each, from [BlueOSMotion]) she follows with her eyes; null = off. */
+    /** Tilt (−1…1 each, from [BlueOSMotion]) for gaze and Blue-chan's head; null = off. */
     var tilt: (() -> FloatArray?)? = null
 
     /** Swaying to music: slow and smooth, deliberately not on the beat. */
@@ -107,6 +123,8 @@ class AronaView @JvmOverloads constructor(
     val touchMode get() = mode
 
     private var drawable: AndroidSkeletonDrawable? = null
+    private var blueIdle: BlueChanIdle? = null
+    private var blueTilt: BlueChanTilt? = null
     private val renderer = SkeletonRenderer()
     private val silhouettePaint = Paint()
     private val handler = Handler(Looper.getMainLooper())
@@ -136,6 +154,10 @@ class AronaView @JvmOverloads constructor(
         AronaModel.newDrawable(c) { d ->
             if (token != loadToken) return@newDrawable           // the character changed meanwhile
             drawable = d ?: return@newDrawable
+            if (c == Character.BLUECHAN) {
+                blueIdle = BlueChanIdle(d.skeleton)
+                blueTilt = BlueChanTilt(d.skeleton)
+            }
             mode = NONE
             d.animationState.setAnimation(0, "Idle_01", true)
             if (sleeping) applySleep(true)
@@ -155,12 +177,23 @@ class AronaView @JvmOverloads constructor(
     // ---------------------------------------------------------------- interaction API
 
     fun begin(kind: Int, wx: Float, wy: Float) {
-        val st = drawable?.animationState ?: return
+        val d = drawable ?: return
+        val st = d.animationState
         mode = kind
         targetX = wx
         targetY = wy
         st.setEmptyAnimation(TRACK_BLINK, 0f)
         if (sleeping) st.setEmptyAnimation(TRACK_SLEEP, 0.1f)
+        if (character == Character.BLUECHAN && kind == PAT) {
+            // The approved rig's Pat_01_M owns the face. Finish the outgoing
+            // blink before the new gesture can be drawn; no orphaned eye slot.
+            stopTalking()
+            clearFace()
+            st.update(0f)
+            st.apply(d.skeleton)
+            st.clearTrack(TRACK_BLINK)
+            st.clearTrack(TRACK_FACE)
+        }
         play(1, if (kind == PAT) "Pat_01_A" else "Look_01_A", true)
         play(2, if (kind == PAT) "Pat_01_M" else "Look_01_M", true)
     }
@@ -185,6 +218,9 @@ class AronaView @JvmOverloads constructor(
     fun setSleeping(on: Boolean) {
         if (sleeping == on) return
         sleeping = on
+        // A startle can return to sleep before its reply expires. Track 5
+        // would otherwise keep Blue-chan wide awake over track 4's closed eyes.
+        if (on && character == Character.BLUECHAN) clearFace()
         applySleep(on)
     }
 
@@ -250,10 +286,16 @@ class AronaView @JvmOverloads constructor(
         val wasSleeping = sleeping
         if (wasSleeping) setSleeping(false)
         face(character.startleFace, 1400)
-        joltV = 520f
+        joltV = 520f * character.viewUnitScale
         val h = sk.findBone("Touch_Eye") ?: return
-        begin(LOOK, h.worldX, h.worldY + 400f)
-        handler.postDelayed({ end(); if (wasSleeping) setSleeping(true) }, 900)
+        begin(LOOK, h.worldX, h.worldY + 400f * character.viewUnitScale)
+        val token = loadToken
+        handler.postDelayed({
+            if (token == loadToken) {
+                end()
+                if (wasSleeping) setSleeping(true)
+            }
+        }, 900)
     }
 
     /** Shake: her eyes roll around for a moment ("голова кругом"). */
@@ -364,7 +406,7 @@ class AronaView @JvmOverloads constructor(
 
     fun isOnHead(wx: Float, wy: Float): Boolean {
         val h = drawable?.skeleton?.findBone("Touch_Point") ?: return false
-        return hypot(wx - h.worldX, wy - h.worldY) < 260f
+        return hypot(wx - h.worldX, wy - h.worldY) < 260f * character.viewUnitScale
     }
 
     /** True if (x, y) in view pixels is on her (head or body), so touches elsewhere can pass through. */
@@ -372,8 +414,9 @@ class AronaView @JvmOverloads constructor(
         val sk = drawable?.skeleton ?: return false
         val w = toWorld(x, y)
         val head = sk.findBone(character.head) ?: return false
-        if (hypot(w[0] - head.worldX, w[1] - (head.worldY + 70f)) < 300f) return true
-        return abs(w[0] - sk.x) < 230f && w[1] > character.fullBody.y && w[1] < head.worldY
+        val unit = character.viewUnitScale
+        if (hypot(w[0] - head.worldX, w[1] - (head.worldY + 70f * unit)) < 300f * unit) return true
+        return abs(w[0] - sk.x) < 230f * unit && w[1] > character.fullBody.y && w[1] < head.worldY
     }
 
     /** View pixels → Spine world. */
@@ -398,10 +441,11 @@ class AronaView @JvmOverloads constructor(
         val head = drawable?.skeleton?.findBone(character.head)
         val s = scale()
         val wx = head?.worldX ?: 0f
-        val wy = (head?.worldY ?: 780f) + 70f
+        val unit = character.viewUnitScale
+        val wy = (head?.worldY ?: 780f * unit) + 70f * unit
         val cx = offsetX(s) + (wx - viewport.x) * s
         val cy = height - (wy - viewport.y) * s
-        val r = 230f * s
+        val r = 230f * unit * s
         out.set(cx - r, cy - r * 1.1f, cx + r, cy + r * 0.9f)
         return out
     }
@@ -458,12 +502,14 @@ class AronaView @JvmOverloads constructor(
         }
         st.update(dt)
         st.apply(sk)
+        blueIdle?.apply(dt, mode == NONE && !sleeping && dizzyUntil <= 0f && !faceOn)
         mouth(sk, dt)
-        sk.x = sway * sin(phase) * 7f
+        sk.x = sway * sin(phase) * 7f * character.viewUnitScale
         sk.y = joltY
         sk.update(dt)
         sk.updateWorldTransform(Skeleton.Physics.update)
 
+        val t = if (mode == NONE && !sleeping) tilt?.invoke() else null
         var ex = 0f; var ey = 0f; var qx = 0f; var qy = 0f
         if (mode != NONE) {
             val anchor = sk.findBone(if (mode == PAT) "Touch_Point" else "Touch_Eye")
@@ -476,8 +522,7 @@ class AronaView @JvmOverloads constructor(
                 if (mode == PAT) { qx = dx; qy = dy * 0.35f } else { ex = dx; ey = dy }
             }
         } else {
-            val t = tilt?.invoke()
-            if (t != null && !sleeping) { ex = t[0] * 110f; ey = -t[1] * 70f }
+            if (t != null) { ex = t[0] * 110f; ey = -t[1] * 70f }
             if (sleeping) { qx = 25f; qy = -55f }
             else if (sway > 0f) { qx = sin(phase + 0.6f) * 60f; qy = -abs(cos(phase)) * 10f }
         }
@@ -486,7 +531,12 @@ class AronaView @JvmOverloads constructor(
         point.x += (qx - point.x) * k; point.y += (qy - point.y) * k
         moveKey(sk, "Touch_Eye_Key", eye)
         moveKey(sk, "Touch_Point_Key", point)
+        blueTilt?.apply(dt, t?.get(0) ?: 0f, t?.get(1) ?: 0f, t != null)
         sk.updateWorldTransform(Skeleton.Physics.pose)
+        // Rendering and hit-testing use the resulting world pose. Undo local
+        // offsets in reverse order so even unkeyed bones can't drift over time.
+        blueTilt?.restore()
+        blueIdle?.restore()
     }
 
     private fun moveKey(sk: Skeleton, name: String, offset: Vector2) {
@@ -608,5 +658,70 @@ class AronaView @JvmOverloads constructor(
         private const val FACE_FADE_S = 0.28f
         val FULL_BODY = Viewport(-510f, -795f, 1011f, 2128f)
         val UPPER_BODY = Viewport(-330f, 150f, 660f, 1187f)
+    }
+}
+
+/**
+ * Blue-chan's front-facing rig: turn the planes of the head past one another rather
+ * than swinging the whole figure. Touch_Eye_Key still controls the irises/pupils;
+ * the aperture, lids, brows and mouth travel together under Head_Parallax.
+ */
+internal class BlueChanTilt(sk: Skeleton) {
+    private val horizontal = Axis()
+    private val vertical = Axis()
+    private val neck = BlueChanPart(sk, "Neck")
+    private val head = BlueChanPart(sk, "Head")
+    private val face = BlueChanPart(sk, "Head_Parallax")
+    private val jaw = BlueChanPart(sk, "Jaw_Base")
+    private val fringe = BlueChanPart(sk, "Hair_Bangs_1")
+    private val back = arrayOf(BlueChanPart(sk, "Hair_Back_C"), BlueChanPart(sk, "Hair_Back_L"),
+        BlueChanPart(sk, "Hair_Back_R"))
+    private val halo = BlueChanPart(sk, "Halo_Root")
+
+    // Exact steps of three cascaded low-pass filters. A step reaches half travel
+    // in 0.34 s at the head (eyes: 0.20 s), 0.54 s for follow-through, even at idle FPS.
+    private class Axis {
+        private var lead = 0f
+        var position = 0f
+        var trailing = 0f
+
+        fun follow(target: Float, step: Float, decay: Float) {
+            val a = lead - target
+            val b = position - target
+            trailing = target + (trailing - target + step * (b + 0.5f * step * a)) * decay
+            position = target + (b + step * a) * decay
+            lead = target + a * decay
+        }
+    }
+
+    fun apply(dt: Float, tiltX: Float, tiltY: Float, active: Boolean = true) {
+        // Yield quickly but continuously to a finger, sleep, or a disabled sensor.
+        val step = dt * if (active) 5f else 16f
+        val decay = exp(-step)
+        horizontal.follow(if (active) tiltX.coerceIn(-1f, 1f) else 0f, step, decay)
+        vertical.follow(if (active) -tiltY.coerceIn(-1f, 1f) else 0f, step, decay)
+        val x = horizontal.position
+        val y = vertical.position
+        val dx = x - horizontal.trailing
+        val dy = y - vertical.trailing
+
+        // Spine is y-up. Head pivots near the chin; Neck is a sibling, not its parent.
+        neck.move(roll = -0.85f * x)
+        head.move(0.75f * x, 1.5f * y, -1.65f * x)
+        face.move(3.1f * x, 2f * y)
+        jaw.move(1.9f * x, 1.2f * y)
+        fringe.move(1.7f * x - dx, 1.4f * y - dy)
+        for (part in back) part.move(-1.9f * x - 1.6f * dx, -1.3f * y - 1.5f * dy)
+        halo.move(-3f * dx, -1.5f * dy, 0.7f * x + 0.6f * dx)
+    }
+
+    fun restore() {
+        neck.restore()
+        head.restore()
+        face.restore()
+        jaw.restore()
+        fringe.restore()
+        for (part in back) part.restore()
+        halo.restore()
     }
 }

@@ -65,6 +65,17 @@ PRODUCT_COPY_FILES += \
     $(call blueos_copy,$(BLUEOS_PLANA)/spine,NP0035_spr.*,media/blueos/spine/plana) \
     $(call blueos_copy,$(BLUEOS_PLANA)/voice,*.ogg,media/blueos/plana/voice)
 
+# Original BlueOS mascot: approved Lockscreen Edition Spine 4.2 (not game assets).
+# Shared offline from the existing product media location, not duplicated into each APK.
+BLUEOS_BLUECHAN_SPINE := vendor/blueos/libs/arona/assets/bluechan
+PRODUCT_COPY_FILES += $(foreach f,bluechan.skel bluechan.atlas bluechan.png,$(BLUEOS_BLUECHAN_SPINE)/$(f):$(TARGET_COPY_OUT_PRODUCT)/media/blueos/spine/bluechan/$(f))
+
+# Original Blue-chan voice kit (offline; locale subdirectories match the shipped manifest).
+BLUEOS_BLUECHAN_VOICE := vendor/blueos/media/bluechan/voice
+PRODUCT_COPY_FILES += \
+    $(call blueos_copy,$(BLUEOS_BLUECHAN_VOICE),manifest.json,media/blueos/bluechan/voice) \
+    $(foreach d,ru en es zh ja ko hi,$(call blueos_copy,$(BLUEOS_BLUECHAN_VOICE)/$(d),*.ogg,media/blueos/bluechan/voice/$(d)))
+
 # 0.9: the chibis' own sounds (pick up, hop, land; tools/make-chibi-sfx.py, ours). Their models and
 # voices come from the user (Settings > «Файлы персонажа» → /data/misc/blueos/chibi).
 PRODUCT_COPY_FILES += $(call blueos_copy,vendor/blueos/media/chibi/sfx,*.ogg,media/blueos/chibi/sfx)

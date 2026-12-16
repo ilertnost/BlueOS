@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 04:49:34 +0100
-Subject: [PATCH 1/4] BlueOS: Glimpse: Photo widgets
+Subject: [PATCH 1/5] BlueOS: Glimpse: Photo widgets
 
 Any picture on the home screen: rounded, round with an accent ring, or a
 sticker as is (PNG transparency kept). Four starting sizes, all resizable

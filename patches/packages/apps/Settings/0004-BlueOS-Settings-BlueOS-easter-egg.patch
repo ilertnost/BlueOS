@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 17:50:10 +0200
-Subject: [PATCH 04/19] BlueOS: Settings: BlueOS easter egg
+Subject: [PATCH 04/21] BlueOS: Settings: BlueOS easter egg
 
 5 taps on the BlueOS version in About phone open a screen with the animated logo; taps send halos flying. Logo drawables come from vendor/blueos/tools/make-logo-assets.py.
 
@@ -23,7 +23,7 @@ Change-Id: I53b85d022aa7960269abf5e722a24c5ca34dd8b0
  create mode 100644 src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 051cd2e35bb..3bf87beb071 100644
+index e45bc1b..9bee0ae 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -6310,6 +6310,13 @@
@@ -42,7 +42,7 @@ index 051cd2e35bb..3bf87beb071 100644
      </application>
 diff --git a/res/drawable-night/blueos_logo_halo.xml b/res/drawable-night/blueos_logo_halo.xml
 new file mode 100644
-index 00000000000..9a575e552ec
+index 0000000..9a575e5
 --- /dev/null
 +++ b/res/drawable-night/blueos_logo_halo.xml
 @@ -0,0 +1,29 @@
@@ -77,7 +77,7 @@ index 00000000000..9a575e552ec
 +</vector>
 diff --git a/res/drawable/blueos_logo_halo.xml b/res/drawable/blueos_logo_halo.xml
 new file mode 100644
-index 00000000000..4f54fba53d3
+index 0000000..4f54fba
 --- /dev/null
 +++ b/res/drawable/blueos_logo_halo.xml
 @@ -0,0 +1,29 @@
@@ -112,7 +112,7 @@ index 00000000000..4f54fba53d3
 +</vector>
 diff --git a/res/drawable/blueos_logo_halo_anim.xml b/res/drawable/blueos_logo_halo_anim.xml
 new file mode 100644
-index 00000000000..6e2f73648ed
+index 0000000..6e2f736
 --- /dev/null
 +++ b/res/drawable/blueos_logo_halo_anim.xml
 @@ -0,0 +1,40 @@
@@ -157,7 +157,7 @@ index 00000000000..6e2f73648ed
 +    </target>
 +</animated-vector>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index 2214fef3fce..8d9d76b7e93 100644
+index 2214fef..8d9d76b 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -13,6 +13,9 @@
@@ -171,7 +171,7 @@ index 2214fef3fce..8d9d76b7e93 100644
      <string-array name="blueos_lock_sound_entries">
          <item>Затухание</item>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index a6aaaeac7a6..a3524770471 100644
+index a6aaaea..a352477 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -15,6 +15,10 @@
@@ -187,7 +187,7 @@ index a6aaaeac7a6..a3524770471 100644
      <string-array name="blueos_lock_sound_entries">
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java b/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java
 new file mode 100644
-index 00000000000..15062d143e5
+index 0000000..15062d1
 --- /dev/null
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/BlueOSEasterEggActivity.java
 @@ -0,0 +1,186 @@
@@ -378,7 +378,7 @@ index 00000000000..15062d143e5
 +    }
 +}
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
-index f773c94b4cd..78b1bc31fc4 100644
+index f773c94..78b1bc3 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreference.kt
 @@ -54,8 +54,9 @@ class LineageVersionDetailPreference :
@@ -420,7 +420,7 @@ index f773c94b4cd..78b1bc31fc4 100644
          const val LINEAGE_VERSION_PROPERTY: String = "ro.lineage.version"
  
 diff --git a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
-index 6227c0a240e..67a0f5ac37d 100644
+index 6227c0a..67a0f5a 100644
 --- a/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
 +++ b/src/com/android/settings/deviceinfo/firmwareversion/LineageVersionDetailPreferenceController.java
 @@ -39,8 +39,9 @@ import com.android.settingslib.RestrictedLockUtilsInternal;

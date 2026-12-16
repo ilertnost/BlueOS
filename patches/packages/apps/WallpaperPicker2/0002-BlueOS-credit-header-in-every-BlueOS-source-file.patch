@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 14 Nov 2026 09:54:15 +0700
-Subject: [PATCH 2/3] BlueOS: credit header in every BlueOS source file
+Subject: [PATCH 2/4] BlueOS: credit header in every BlueOS source file
 
 So that anyone reusing BlueOS code (or their tools) sees where it
 comes from and what the licence asks: keep NOTICE and credit BlueOS by GDmio.
@@ -12,7 +12,7 @@ Change-Id: Ide8ffb2eeb4cb88da017da3858745800b0782037
  1 file changed, 6 insertions(+), 12 deletions(-)
 
 diff --git a/src/com/android/wallpaper/model/BlueOSWallpaperInfo.java b/src/com/android/wallpaper/model/BlueOSWallpaperInfo.java
-index 2acb527af..0e9bd2692 100644
+index 2acb527..0e9bd26 100644
 --- a/src/com/android/wallpaper/model/BlueOSWallpaperInfo.java
 +++ b/src/com/android/wallpaper/model/BlueOSWallpaperInfo.java
 @@ -1,18 +1,12 @@

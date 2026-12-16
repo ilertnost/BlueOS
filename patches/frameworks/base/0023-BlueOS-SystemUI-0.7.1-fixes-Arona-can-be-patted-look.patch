@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 06:30:26 +0100
-Subject: [PATCH 23/43] =?UTF-8?q?BlueOS:=20SystemUI:=200.7.1=20fixes=20?=
+Subject: [PATCH 23/45] =?UTF-8?q?BlueOS:=20SystemUI:=200.7.1=20fixes=20?=
  =?UTF-8?q?=E2=80=94=20Arona=20can=20be=20patted,=20looks=20at=20any=20tou?=
  =?UTF-8?q?ch,=20chip=20above=20the=20UI,=20lobby=20forces=20the=20small?=
  =?UTF-8?q?=20clock,=20weather=20retries,=20Summary=20redraw=20on=20theme?=
@@ -27,7 +27,7 @@ Change-Id: I6d08a0a10862fcf1f8e5c0d78bd80f2ae3e80a4a
  5 files changed, 137 insertions(+), 23 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index 5675e7419c30..5811b2b09f46 100644
+index 5675e7419..5811b2b09 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -11,6 +11,7 @@ import android.service.notification.StatusBarNotification
@@ -241,7 +241,7 @@ index 5675e7419c30..5811b2b09f46 100644
          if (motion == null) return
          val on = K.on(cr, K.INERTIA)
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
-index edcb4c83be2d..690aa1e6c32a 100644
+index edcb4c83b..690aa1e6c 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/weather/BlueOSWeather.kt
 @@ -32,7 +32,13 @@ object BlueOSWeather {
@@ -307,7 +307,7 @@ index edcb4c83be2d..690aa1e6c32a 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
-index 1c79d0c40e1b..4ef682dfc157 100644
+index 1c79d0c40..4ef682dfc 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/widgets/BlueOSWidgetStyle.kt
 @@ -18,8 +18,11 @@ package com.android.systemui.blueos.widgets
@@ -339,7 +339,7 @@ index 1c79d0c40e1b..4ef682dfc157 100644
  
      /**
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/domain/interactor/KeyguardClockInteractor.kt b/packages/SystemUI/src/com/android/systemui/keyguard/domain/interactor/KeyguardClockInteractor.kt
-index 689b330a5948..61f60f24cd52 100644
+index 689b330a5..61f60f24c 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/domain/interactor/KeyguardClockInteractor.kt
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/domain/interactor/KeyguardClockInteractor.kt
 @@ -124,13 +124,18 @@ constructor(
@@ -369,7 +369,7 @@ index 689b330a5948..61f60f24cd52 100644
              .stateIn(
                  scope = applicationScope,
 diff --git a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
-index 0bdb74495ac6..214bb85fce1e 100644
+index 0bdb74495..214bb85fc 100644
 --- a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 +++ b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 @@ -449,6 +449,8 @@ public class NotificationShadeWindowViewController implements Dumpable {

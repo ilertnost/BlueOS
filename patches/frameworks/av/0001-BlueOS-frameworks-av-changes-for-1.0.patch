@@ -9,7 +9,7 @@ Subject: [PATCH] BlueOS: frameworks/av changes for 1.0
  2 files changed, 43 insertions(+), 1 deletion(-)
 
 diff --git a/services/audiopolicy/engine/common/src/EngineBase.cpp b/services/audiopolicy/engine/common/src/EngineBase.cpp
-index 5f03b10b2c..76b4dd290d 100644
+index 5f03b10..76b4dd2 100644
 --- a/services/audiopolicy/engine/common/src/EngineBase.cpp
 +++ b/services/audiopolicy/engine/common/src/EngineBase.cpp
 @@ -310,6 +310,33 @@ engineConfig::ParsingResult EngineBase::processParsingResult(
@@ -47,7 +47,7 @@ index 5f03b10b2c..76b4dd290d 100644
      engineConfig::VolumeGroup defaultSystemVolumeConfig;
      for (auto &volumeConfig : result.parsedConfig->volumeGroups) {
 diff --git a/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp b/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp
-index 9917334e9a..04fd3096cd 100644
+index 9917334..04fd309 100644
 --- a/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp
 +++ b/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp
 @@ -90,6 +90,20 @@ namespace {

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 03:49:42 +0100
-Subject: [PATCH 05/24] BlueOS: ThemePicker: BlueOS 0.7 settings pages and
+Subject: [PATCH 05/26] BlueOS: ThemePicker: BlueOS 0.7 settings pages and
  Arona position editor
 
 Entries: Arona and live clock (lock screen list), BlueOS home screen and Weather (home screen list); every 0.7 feature has its own switch.
@@ -22,7 +22,7 @@ Change-Id: I8707fc1a405b3281161b9bf27643d1fbc435b09e
  create mode 100644 src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 
 diff --git a/Android.bp b/Android.bp
-index 9f87b070..3f40850b 100644
+index 9f87b07..3f40850 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -85,6 +85,8 @@ android_library {
@@ -37,7 +37,7 @@ index 9f87b070..3f40850b 100644
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
 old mode 100755
 new mode 100644
-index f39f7849..78fadea3
+index f39f784..78fadea
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -102,6 +102,21 @@
@@ -64,7 +64,7 @@ index f39f7849..78fadea3
              android:targetActivity="com.android.wallpaper.picker.TrampolinePickerActivity"
 diff --git a/res/values-ru/blueos_07_strings.xml b/res/values-ru/blueos_07_strings.xml
 new file mode 100644
-index 00000000..abb9fac5
+index 0000000..abb9fac
 --- /dev/null
 +++ b/res/values-ru/blueos_07_strings.xml
 @@ -0,0 +1,175 @@
@@ -245,7 +245,7 @@ index 00000000..abb9fac5
 +</resources>
 diff --git a/res/values/blueos_07_strings.xml b/res/values/blueos_07_strings.xml
 new file mode 100644
-index 00000000..4b778e59
+index 0000000..4b778e5
 --- /dev/null
 +++ b/res/values/blueos_07_strings.xml
 @@ -0,0 +1,175 @@
@@ -426,7 +426,7 @@ index 00000000..4b778e59
 +</resources>
 diff --git a/src/com/android/customization/blueos/BlueOSAronaEditorActivity.kt b/src/com/android/customization/blueos/BlueOSAronaEditorActivity.kt
 new file mode 100644
-index 00000000..5491687f
+index 0000000..5491687
 --- /dev/null
 +++ b/src/com/android/customization/blueos/BlueOSAronaEditorActivity.kt
 @@ -0,0 +1,133 @@
@@ -565,7 +565,7 @@ index 00000000..5491687f
 +}
 diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 new file mode 100644
-index 00000000..8d0d2fd2
+index 0000000..8d0d2fd
 --- /dev/null
 +++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
 @@ -0,0 +1,375 @@
@@ -945,7 +945,7 @@ index 00000000..8d0d2fd2
 +    }
 +}
 diff --git a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
-index f0e78a5d..44af8fdd 100644
+index f0e78a5..44af8fd 100644
 --- a/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 +++ b/src/com/android/wallpaper/customization/ui/util/ThemePickerCustomizationOptionViewUtil.kt
 @@ -123,6 +123,8 @@ constructor(

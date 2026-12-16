@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: BlueOS <blueos@localhost>
 Date: Sat, 24 Oct 2026 03:52:57 +0200
-Subject: [PATCH 01/19] BlueOS: Settings: Boot animation, lock and touch sound
+Subject: [PATCH 01/21] BlueOS: Settings: Boot animation, lock and touch sound
  choices
 
 Display > Boot animation (follow theme / light / dark); Sound > Screen lock sound, Touch sound.
@@ -28,7 +28,7 @@ Change-Id: I359ff70fecaf2f93df9c56b75a704c6f13f40d6f
 
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
 new file mode 100644
-index 00000000000..2c0df8b9353
+index 0000000..2c0df8b
 --- /dev/null
 +++ b/res/values-ru/blueos_strings.xml
 @@ -0,0 +1,27 @@
@@ -61,7 +61,7 @@ index 00000000000..2c0df8b9353
 +</resources>
 diff --git a/res/values/blueos_arrays.xml b/res/values/blueos_arrays.xml
 new file mode 100644
-index 00000000000..39bd40eccc8
+index 0000000..39bd40e
 --- /dev/null
 +++ b/res/values/blueos_arrays.xml
 @@ -0,0 +1,29 @@
@@ -96,7 +96,7 @@ index 00000000000..39bd40eccc8
 +</resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
 new file mode 100644
-index 00000000000..e6e1a24a631
+index 0000000..e6e1a24
 --- /dev/null
 +++ b/res/values/blueos_strings.xml
 @@ -0,0 +1,30 @@
@@ -131,7 +131,7 @@ index 00000000000..e6e1a24a631
 +    </string-array>
 +</resources>
 diff --git a/res/xml/display_settings.xml b/res/xml/display_settings.xml
-index 65fddf3ae9f..cea1fe202a1 100644
+index 65fddf3..cea1fe2 100644
 --- a/res/xml/display_settings.xml
 +++ b/res/xml/display_settings.xml
 @@ -110,6 +110,16 @@
@@ -152,7 +152,7 @@ index 65fddf3ae9f..cea1fe202a1 100644
              android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
              android:key="text_reading_options"
 diff --git a/res/xml/sound_settings.xml b/res/xml/sound_settings.xml
-index 2ddbd52e259..378d70ac943 100644
+index 2ddbd52..378d70a 100644
 --- a/res/xml/sound_settings.xml
 +++ b/res/xml/sound_settings.xml
 @@ -205,6 +205,17 @@
@@ -193,7 +193,7 @@ index 2ddbd52e259..378d70ac943 100644
              android:key="vibrate_icon"
 diff --git a/src/com/android/settings/display/BlueOSBootAnimationPreferenceController.java b/src/com/android/settings/display/BlueOSBootAnimationPreferenceController.java
 new file mode 100644
-index 00000000000..ed6613262f5
+index 0000000..ed66132
 --- /dev/null
 +++ b/src/com/android/settings/display/BlueOSBootAnimationPreferenceController.java
 @@ -0,0 +1,61 @@
@@ -260,7 +260,7 @@ index 00000000000..ed6613262f5
 +}
 diff --git a/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java b/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
 new file mode 100644
-index 00000000000..1394b8158c6
+index 0000000..1394b81
 --- /dev/null
 +++ b/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
 @@ -0,0 +1,84 @@
@@ -350,7 +350,7 @@ index 00000000000..1394b8158c6
 +}
 diff --git a/src/com/android/settings/notification/BlueOSSoundPreview.java b/src/com/android/settings/notification/BlueOSSoundPreview.java
 new file mode 100644
-index 00000000000..a36323b5af0
+index 0000000..a36323b
 --- /dev/null
 +++ b/src/com/android/settings/notification/BlueOSSoundPreview.java
 @@ -0,0 +1,44 @@
@@ -400,7 +400,7 @@ index 00000000000..a36323b5af0
 +}
 diff --git a/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java b/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
 new file mode 100644
-index 00000000000..2ec31fcd422
+index 0000000..2ec31fc
 --- /dev/null
 +++ b/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
 @@ -0,0 +1,73 @@

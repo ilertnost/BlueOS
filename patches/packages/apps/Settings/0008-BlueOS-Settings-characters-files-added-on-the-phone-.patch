@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 3 Nov 2026 05:44:09 +0100
-Subject: [PATCH 08/19] BlueOS: Settings: characters' files added on the phone
+Subject: [PATCH 08/21] BlueOS: Settings: characters' files added on the phone
  (0.8.1)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -19,7 +19,7 @@ Change-Id: I95d373651c32ec08b8dbbfb5a8946780d7016d30
  create mode 100644 src/com/android/settings/blueos/BlueOSDeskCutter.kt
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 3bf87beb071..81be50c5712 100644
+index 9bee0ae..dc6e81d 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -6317,6 +6317,13 @@
@@ -37,7 +37,7 @@ index 3bf87beb071..81be50c5712 100644
  
      </application>
 diff --git a/res/values-ru/blueos_strings.xml b/res/values-ru/blueos_strings.xml
-index efab4f19d7a..2bd0a6ba172 100644
+index efab4f1..2bd0a6b 100644
 --- a/res/values-ru/blueos_strings.xml
 +++ b/res/values-ru/blueos_strings.xml
 @@ -46,4 +46,33 @@
@@ -75,7 +75,7 @@ index efab4f19d7a..2bd0a6ba172 100644
 +    <string name="blueos_assets_g_alarms">Будильники</string>
  </resources>
 diff --git a/res/values/blueos_strings.xml b/res/values/blueos_strings.xml
-index 218e158a003..56048608fb4 100644
+index 218e158..5604860 100644
 --- a/res/values/blueos_strings.xml
 +++ b/res/values/blueos_strings.xml
 @@ -52,4 +52,33 @@
@@ -114,7 +114,7 @@ index 218e158a003..56048608fb4 100644
  </resources>
 diff --git a/src/com/android/settings/blueos/BlueOSAssetsActivity.kt b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 new file mode 100644
-index 00000000000..4e8422c00dc
+index 0000000..4e8422c
 --- /dev/null
 +++ b/src/com/android/settings/blueos/BlueOSAssetsActivity.kt
 @@ -0,0 +1,457 @@
@@ -577,7 +577,7 @@ index 00000000000..4e8422c00dc
 +}
 diff --git a/src/com/android/settings/blueos/BlueOSDeskCutter.kt b/src/com/android/settings/blueos/BlueOSDeskCutter.kt
 new file mode 100644
-index 00000000000..001ca674a2f
+index 0000000..001ca67
 --- /dev/null
 +++ b/src/com/android/settings/blueos/BlueOSDeskCutter.kt
 @@ -0,0 +1,118 @@
@@ -700,7 +700,7 @@ index 00000000000..001ca674a2f
 +    }
 +}
 diff --git a/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java b/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
-index 0f9d294bcad..42c59b142e9 100644
+index 0f9d294..42c59b1 100644
 --- a/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
 +++ b/src/com/android/settings/notification/BlueOSLockSoundPreferenceController.java
 @@ -27,8 +27,10 @@ public class BlueOSLockSoundPreferenceController extends BasePreferenceControlle
@@ -748,7 +748,7 @@ index 0f9d294bcad..42c59b142e9 100644
      }
  }
 diff --git a/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java b/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
-index eaf2127c96c..97e5066b53e 100644
+index eaf2127..97e5066 100644
 --- a/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
 +++ b/src/com/android/settings/notification/BlueOSTouchSoundPreferenceController.java
 @@ -32,6 +32,7 @@ public class BlueOSTouchSoundPreferenceController extends BasePreferenceControll

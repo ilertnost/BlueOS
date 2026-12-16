@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Wed, 11 Nov 2026 08:59:03 +0700
-Subject: [PATCH 34/43] BlueOS: SystemUI: equalizers redraw together at 30 fps,
+Subject: [PATCH 34/45] BlueOS: SystemUI: equalizers redraw together at 30 fps,
  the narrow equalizer widget loads, no crash on a second tile activation
 
 BlueOSVisualizerView: one Choreographer tick for every running equalizer, every other frame.
@@ -17,7 +17,7 @@ Change-Id: Ib2be5335cb01c3b4dfd001ad2b07a9fdde5def12
  3 files changed, 50 insertions(+), 9 deletions(-)
 
 diff --git a/core/java/android/widget/BlueOSVisualizerView.java b/core/java/android/widget/BlueOSVisualizerView.java
-index f2a6d9d53c93..d547d1c04f99 100644
+index f2a6d9d53..d547d1c04 100644
 --- a/core/java/android/widget/BlueOSVisualizerView.java
 +++ b/core/java/android/widget/BlueOSVisualizerView.java
 @@ -179,6 +179,7 @@ public class BlueOSVisualizerView extends View {
@@ -75,7 +75,7 @@ index f2a6d9d53c93..d547d1c04f99 100644
  
      private int currentColor() {
 diff --git a/packages/SystemUI/pods/lifecycle/src/api/ExclusiveActivatable.kt b/packages/SystemUI/pods/lifecycle/src/api/ExclusiveActivatable.kt
-index ad2dcb4eaaed..aeba04e877f6 100644
+index ad2dcb4ea..aeba04e87 100644
 --- a/packages/SystemUI/pods/lifecycle/src/api/ExclusiveActivatable.kt
 +++ b/packages/SystemUI/pods/lifecycle/src/api/ExclusiveActivatable.kt
 @@ -34,16 +34,26 @@ abstract class ExclusiveActivatable : Activatable {
@@ -113,7 +113,7 @@ index ad2dcb4eaaed..aeba04e877f6 100644
      }
  
 diff --git a/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml b/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml
-index 926cd4747ab8..221be8bec774 100644
+index 926cd4747..221be8bec 100644
 --- a/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml
 +++ b/packages/SystemUI/res/layout/blueos_eq_widget_full_narrow.xml
 @@ -57,7 +57,8 @@

@@ -1,8 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 5 Nov 2026 10:12:39 +0700
-Subject: [PATCH 6/9] =?UTF-8?q?BlueOS:=20Etar:=20the=20date=20widget's=20s?=
- =?UTF-8?q?hort=20=C2=ABno=20events=C2=BB=20line=20on=20a=20narrow=20card?=
+Subject: [PATCH 06/10] =?UTF-8?q?BlueOS:=20Etar:=20the=20date=20widget's?=
+ =?UTF-8?q?=20short=20=C2=ABno=20events=C2=BB=20line=20on=20a=20narrow=20c?=
+ =?UTF-8?q?ard?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,7 +18,7 @@ Change-Id: I3e4566699c4b3904db231df3bea01393b7de4b48
  4 files changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index 67fe05f2..a9f5ebb0 100644
+index 67fe05f..a9f5ebb 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -115,10 +115,12 @@ public class BlueOSDateWidgetProvider extends AppWidgetProvider {
@@ -57,7 +58,7 @@ index 67fe05f2..a9f5ebb0 100644
  
          // Tapping opens the calendar at today
 diff --git a/app/src/main/res/layout/blueos_date_widget.xml b/app/src/main/res/layout/blueos_date_widget.xml
-index db7f8b23..e54589b1 100644
+index db7f8b2..e54589b 100644
 --- a/app/src/main/res/layout/blueos_date_widget.xml
 +++ b/app/src/main/res/layout/blueos_date_widget.xml
 @@ -167,6 +167,7 @@
@@ -69,7 +70,7 @@ index db7f8b23..e54589b1 100644
                  android:text="@string/blueos_date_widget_no_events"
                  android:fontFamily="google-sans-text"
 diff --git a/app/src/main/res/values-ru/blueos_strings.xml b/app/src/main/res/values-ru/blueos_strings.xml
-index 6c9d617c..834a6e01 100644
+index 6c9d617..834a6e0 100644
 --- a/app/src/main/res/values-ru/blueos_strings.xml
 +++ b/app/src/main/res/values-ru/blueos_strings.xml
 @@ -2,6 +2,8 @@
@@ -82,7 +83,7 @@ index 6c9d617c..834a6e01 100644
      <string name="blueos_date_widget_no_access">Откройте «Календарь», чтобы видеть события</string>
      <string name="blueos_date_widget_tomorrow">Завтра, <xliff:g id="time" example="10:00">%1$s</xliff:g></string>
 diff --git a/app/src/main/res/values/blueos_strings.xml b/app/src/main/res/values/blueos_strings.xml
-index fa5599af..2b720311 100644
+index fa5599a..2b72031 100644
 --- a/app/src/main/res/values/blueos_strings.xml
 +++ b/app/src/main/res/values/blueos_strings.xml
 @@ -4,6 +4,8 @@

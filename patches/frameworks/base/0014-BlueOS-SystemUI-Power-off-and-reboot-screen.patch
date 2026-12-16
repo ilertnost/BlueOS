@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 00:18:28 +0200
-Subject: [PATCH 14/43] BlueOS: SystemUI: Power off and reboot screen
+Subject: [PATCH 14/45] BlueOS: SystemUI: Power off and reboot screen
 
 Instead of the stock spinner, an opaque screen in the theme colors with the
 BlueOS logo: on power off its halo bobs and disappears (halos never fly away,
@@ -34,7 +34,7 @@ Change-Id: Ib5e0e573ed4b61caf79f6d8ed1bb3d060cf10850
 
 diff --git a/packages/SystemUI/res/drawable-night/blueos_logo_shutdown.xml b/packages/SystemUI/res/drawable-night/blueos_logo_shutdown.xml
 new file mode 100644
-index 000000000000..741bfd3c321c
+index 000000000..741bfd3c3
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable-night/blueos_logo_shutdown.xml
 @@ -0,0 +1,28 @@
@@ -68,7 +68,7 @@ index 000000000000..741bfd3c321c
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_logo_shutdown.xml b/packages/SystemUI/res/drawable/blueos_logo_shutdown.xml
 new file mode 100644
-index 000000000000..e7489c53cef7
+index 000000000..e7489c53c
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_logo_shutdown.xml
 @@ -0,0 +1,28 @@
@@ -102,7 +102,7 @@ index 000000000000..e7489c53cef7
 +</vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_logo_shutdown_off.xml b/packages/SystemUI/res/drawable/blueos_logo_shutdown_off.xml
 new file mode 100644
-index 000000000000..0e761e341061
+index 000000000..0e761e341
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_logo_shutdown_off.xml
 @@ -0,0 +1,39 @@
@@ -147,7 +147,7 @@ index 000000000000..0e761e341061
 +</animated-vector>
 diff --git a/packages/SystemUI/res/drawable/blueos_logo_shutdown_reboot.xml b/packages/SystemUI/res/drawable/blueos_logo_shutdown_reboot.xml
 new file mode 100644
-index 000000000000..edea97add97f
+index 000000000..edea97add
 --- /dev/null
 +++ b/packages/SystemUI/res/drawable/blueos_logo_shutdown_reboot.xml
 @@ -0,0 +1,19 @@
@@ -172,7 +172,7 @@ index 000000000000..edea97add97f
 +</animated-vector>
 diff --git a/packages/SystemUI/res/layout/blueos_shutdown_dialog.xml b/packages/SystemUI/res/layout/blueos_shutdown_dialog.xml
 new file mode 100644
-index 000000000000..240e738d0c6d
+index 000000000..240e738d0
 --- /dev/null
 +++ b/packages/SystemUI/res/layout/blueos_shutdown_dialog.xml
 @@ -0,0 +1,53 @@
@@ -230,7 +230,7 @@ index 000000000000..240e738d0c6d
 +    </LinearLayout>
 +</FrameLayout>
 diff --git a/packages/SystemUI/res/values-night/blueos_widget_colors.xml b/packages/SystemUI/res/values-night/blueos_widget_colors.xml
-index 410d02b54265..5bb5972f2bfb 100644
+index 410d02b54..5bb5972f2 100644
 --- a/packages/SystemUI/res/values-night/blueos_widget_colors.xml
 +++ b/packages/SystemUI/res/values-night/blueos_widget_colors.xml
 @@ -1,6 +1,7 @@
@@ -243,7 +243,7 @@ index 410d02b54265..5bb5972f2bfb 100644
      <color name="blueos_widget_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
 diff --git a/packages/SystemUI/res/values-ru/blueos_strings.xml b/packages/SystemUI/res/values-ru/blueos_strings.xml
 new file mode 100644
-index 000000000000..253adadb82fc
+index 000000000..253adadb8
 --- /dev/null
 +++ b/packages/SystemUI/res/values-ru/blueos_strings.xml
 @@ -0,0 +1,5 @@
@@ -254,7 +254,7 @@ index 000000000000..253adadb82fc
 +</resources>
 diff --git a/packages/SystemUI/res/values/blueos_strings.xml b/packages/SystemUI/res/values/blueos_strings.xml
 new file mode 100644
-index 000000000000..3aa545a18755
+index 000000000..3aa545a18
 --- /dev/null
 +++ b/packages/SystemUI/res/values/blueos_strings.xml
 @@ -0,0 +1,6 @@
@@ -265,7 +265,7 @@ index 000000000000..3aa545a18755
 +    <string name="blueos_reboot_greeting">Be right back, Sensei</string>
 +</resources>
 diff --git a/packages/SystemUI/res/values/blueos_widget_colors.xml b/packages/SystemUI/res/values/blueos_widget_colors.xml
-index a9ce9ddd2fae..ef0a5f93a986 100644
+index a9ce9ddd2..ef0a5f93a 100644
 --- a/packages/SystemUI/res/values/blueos_widget_colors.xml
 +++ b/packages/SystemUI/res/values/blueos_widget_colors.xml
 @@ -1,6 +1,7 @@
@@ -277,7 +277,7 @@ index a9ce9ddd2fae..ef0a5f93a986 100644
      <color name="blueos_widget_on_surface">@android:color/system_on_surface_light</color>
      <color name="blueos_widget_on_surface_variant">@android:color/system_on_surface_variant_light</color>
 diff --git a/packages/SystemUI/src/com/android/systemui/globalactions/ShutdownUi.java b/packages/SystemUI/src/com/android/systemui/globalactions/ShutdownUi.java
-index 0194c43d0e53..05e2517324f7 100644
+index 0194c43d0..05e251732 100644
 --- a/packages/SystemUI/src/com/android/systemui/globalactions/ShutdownUi.java
 +++ b/packages/SystemUI/src/com/android/systemui/globalactions/ShutdownUi.java
 @@ -23,6 +23,8 @@ import android.annotation.StringRes;

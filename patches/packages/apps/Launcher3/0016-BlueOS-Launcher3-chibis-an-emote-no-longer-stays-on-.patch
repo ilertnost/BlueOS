@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 10 Nov 2026 14:21:19 +0700
-Subject: [PATCH 16/25] =?UTF-8?q?BlueOS:=20Launcher3:=20chibis=20=E2=80=94?=
+Subject: [PATCH 16/28] =?UTF-8?q?BlueOS:=20Launcher3:=20chibis=20=E2=80=94?=
  =?UTF-8?q?=20an=20emote=20no=20longer=20stays=20on=20the=20screen?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Change-Id: I6216e2f17d1fc862fdc18bb99d935603db1f91f4
  1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
-index 8cdc135370..9cb1cb11a8 100644
+index 8cdc135..9cb1cb1 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 @@ -90,13 +90,25 @@ class BlueOSChibiFx(context: Context) : View(context) {

@@ -12,7 +12,7 @@ Change-Id: I5552f0d67e986efc829c7679e9175477bdc4e9d9
  2 files changed, 9 insertions(+)
 
 diff --git a/build/tasks/bacon.mk b/build/tasks/bacon.mk
-index 272a4b8e..ea5e2e06 100644
+index 272a4b8..ea5e2e0 100644
 --- a/build/tasks/bacon.mk
 +++ b/build/tasks/bacon.mk
 @@ -17,6 +17,10 @@
@@ -27,7 +27,7 @@ index 272a4b8e..ea5e2e06 100644
  SHA256 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/sha256sum
  
 diff --git a/config/version.mk b/config/version.mk
-index bc3fc56b..87f988af 100644
+index bc3fc56..87f988a 100644
 --- a/config/version.mk
 +++ b/config/version.mk
 @@ -36,6 +36,11 @@ LINEAGE_VERSION := $(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(LINEAGE_V

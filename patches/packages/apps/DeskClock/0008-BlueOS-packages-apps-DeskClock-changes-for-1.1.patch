@@ -1,0 +1,89 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: BlueOS <blueos@localhost>
+Date: Tue, 15 Dec 2026 16:30:15 +0100
+Subject: [PATCH 8/8] BlueOS: packages/apps/DeskClock changes for 1.1
+
+Change-Id: I655574219af5f696f572696c92f88c81dbaeb390
+---
+ .../deskclock/data/StopwatchModel.java        | 22 +++++++++++++++----
+ .../android/deskclock/data/TimerModel.java    | 16 ++++++++++++--
+ 2 files changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/src/com/android/deskclock/data/StopwatchModel.java b/src/com/android/deskclock/data/StopwatchModel.java
+index 804bea9..3599e57 100644
+--- a/src/com/android/deskclock/data/StopwatchModel.java
++++ b/src/com/android/deskclock/data/StopwatchModel.java
+@@ -109,7 +109,7 @@ final class StopwatchModel {
+             mStopwatch = stopwatch;
+ 
+             // Refresh the stopwatch notification to reflect the latest stopwatch state.
+-            if (!mNotificationModel.isApplicationInForeground()) {
++            if (!mNotificationModel.isApplicationInForeground() || keepNotificationForBlueOSIsland()) {
+                 updateNotification();
+             }
+ 
+@@ -155,7 +155,7 @@ final class StopwatchModel {
+         laps.add(0, lap);
+ 
+         // Refresh the stopwatch notification to reflect the latest stopwatch state.
+-        if (!mNotificationModel.isApplicationInForeground()) {
++        if (!mNotificationModel.isApplicationInForeground() || keepNotificationForBlueOSIsland()) {
+             updateNotification();
+         }
+ 
+@@ -217,11 +217,25 @@ final class StopwatchModel {
+     /**
+      * Updates the notification to reflect the latest state of the stopwatch and recorded laps.
+      */
++    private boolean keepNotificationForBlueOSIsland() {
++        try {
++            return android.provider.Settings.Secure.getInt(
++                    mContext.getContentResolver(), "blueos_island_on", 1) != 0
++                    && android.provider.Settings.Secure.getInt(
++                            mContext.getContentResolver(), "blueos_island_timer", 1) != 0;
++        } catch (Throwable ignored) {
++            return false;
++        }
++    }
++
+     void updateNotification() {
+         final Stopwatch stopwatch = getStopwatch();
+ 
+-        // Notification should be hidden if the stopwatch has no time or the app is open.
+-        if (stopwatch.isReset() || mNotificationModel.isApplicationInForeground()) {
++        // Notification should be hidden if the stopwatch has no time or the app is open
++        // (unless BlueOS Dynamic Island is actively presenting timers/stopwatches).
++        if (stopwatch.isReset()
++                || (mNotificationModel.isApplicationInForeground()
++                        && !keepNotificationForBlueOSIsland())) {
+             mNotificationManager.cancel(mNotificationModel.getStopwatchNotificationId());
+             return;
+         }
+diff --git a/src/com/android/deskclock/data/TimerModel.java b/src/com/android/deskclock/data/TimerModel.java
+index 19f7626..c40c06c 100644
+--- a/src/com/android/deskclock/data/TimerModel.java
++++ b/src/com/android/deskclock/data/TimerModel.java
+@@ -728,9 +728,21 @@ final class TimerModel {
+      * Updates the notification controlling unexpired timers. This notification is only displayed
+      * when the application is not open.
+      */
++    private boolean keepNotificationForBlueOSIsland() {
++        try {
++            return android.provider.Settings.Secure.getInt(
++                    mContext.getContentResolver(), "blueos_island_on", 1) != 0
++                    && android.provider.Settings.Secure.getInt(
++                            mContext.getContentResolver(), "blueos_island_timer", 1) != 0;
++        } catch (Throwable ignored) {
++            return false;
++        }
++    }
++
+     void updateNotification() {
+-        // Notifications should be hidden if the app is open.
+-        if (mNotificationModel.isApplicationInForeground()) {
++        // Notifications should be hidden if the app is open unless BlueOS Dynamic Island
++        // is actively presenting the timer (keeps the island stable across open/close).
++        if (mNotificationModel.isApplicationInForeground() && !keepNotificationForBlueOSIsland()) {
+             mNotificationManager.cancel(mNotificationModel.getUnexpiredTimerNotificationId());
+             return;
+         }

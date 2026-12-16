@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Mon, 9 Nov 2026 09:29:08 +0700
-Subject: [PATCH 15/25] =?UTF-8?q?BlueOS:=20Launcher3:=20chibis=20=E2=80=94?=
+Subject: [PATCH 15/28] =?UTF-8?q?BlueOS:=20Launcher3:=20chibis=20=E2=80=94?=
  =?UTF-8?q?=20own=20acts,=20words=20in=20a=20bubble,=20shy=20tap,=20shake?=
  =?UTF-8?q?=20and=20drop?=
 MIME-Version: 1.0
@@ -26,7 +26,7 @@ Change-Id: Id43ecccd0ee2f84389501130515d825d3ccb492f
  2 files changed, 217 insertions(+), 19 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
-index 4a61c49a90..8cdc135370 100644
+index 4a61c49..8cdc135 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiFx.kt
 @@ -8,12 +8,14 @@ import android.graphics.Path
@@ -133,7 +133,7 @@ index 4a61c49a90..8cdc135370 100644
                  fill.color = 0xFFFF9F1C.toInt()
                  oval.set(cx - 2.5f * u, cy - 12 * u, cx + 2.5f * u, cy + 4 * u)
 diff --git a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
-index 81aa7e8190..2e91d42832 100644
+index 81aa7e8..2e91d42 100644
 --- a/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSChibiLayer.kt
 @@ -80,7 +80,7 @@ class BlueOSChibiLayer(private val launcher: Launcher, private val dragLayer: Dr

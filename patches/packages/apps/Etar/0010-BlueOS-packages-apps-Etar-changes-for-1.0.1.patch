@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: m89wppy <106643038+m89wppy@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 23:18:48 +0700
-Subject: [PATCH] BlueOS: packages/apps/Etar changes for 1.0.1
+Subject: [PATCH 10/10] BlueOS: packages/apps/Etar changes for 1.0.1
 
 Change-Id: Ia7f19d6d578b973df7bacb733a898839f493b153
 ---
@@ -19,7 +19,7 @@ Change-Id: Ia7f19d6d578b973df7bacb733a898839f493b153
 
 diff --git a/app/src/main/res/values-es/blueos_strings.xml b/app/src/main/res/values-es/blueos_strings.xml
 new file mode 100644
-index 00000000..c2da9dd7
+index 0000000..c2da9dd
 --- /dev/null
 +++ b/app/src/main/res/values-es/blueos_strings.xml
 @@ -0,0 +1,43 @@
@@ -68,7 +68,7 @@ index 00000000..c2da9dd7
 +</resources>
 diff --git a/app/src/main/res/values-hi/blueos_strings.xml b/app/src/main/res/values-hi/blueos_strings.xml
 new file mode 100644
-index 00000000..6d684791
+index 0000000..6d68479
 --- /dev/null
 +++ b/app/src/main/res/values-hi/blueos_strings.xml
 @@ -0,0 +1,43 @@
@@ -117,7 +117,7 @@ index 00000000..6d684791
 +</resources>
 diff --git a/app/src/main/res/values-ja/blueos_strings.xml b/app/src/main/res/values-ja/blueos_strings.xml
 new file mode 100644
-index 00000000..4ed5830b
+index 0000000..4ed5830
 --- /dev/null
 +++ b/app/src/main/res/values-ja/blueos_strings.xml
 @@ -0,0 +1,41 @@
@@ -164,7 +164,7 @@ index 00000000..4ed5830b
 +</resources>
 diff --git a/app/src/main/res/values-ko/blueos_strings.xml b/app/src/main/res/values-ko/blueos_strings.xml
 new file mode 100644
-index 00000000..af3109b0
+index 0000000..af3109b
 --- /dev/null
 +++ b/app/src/main/res/values-ko/blueos_strings.xml
 @@ -0,0 +1,41 @@
@@ -211,7 +211,7 @@ index 00000000..af3109b0
 +</resources>
 diff --git a/app/src/main/res/values-zh-rCN/blueos_strings.xml b/app/src/main/res/values-zh-rCN/blueos_strings.xml
 new file mode 100644
-index 00000000..8c6cb61d
+index 0000000..8c6cb61
 --- /dev/null
 +++ b/app/src/main/res/values-zh-rCN/blueos_strings.xml
 @@ -0,0 +1,41 @@

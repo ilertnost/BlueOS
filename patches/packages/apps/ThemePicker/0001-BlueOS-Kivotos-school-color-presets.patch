@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 17:48:03 +0200
-Subject: [PATCH 01/24] BlueOS: Kivotos school color presets
+Subject: [PATCH 01/26] BlueOS: Kivotos school color presets
 
 Wallpaper & style color presets: the BlueOS brand color and the Blue Archive schools instead of the LineageOS/AOSP ones.
 
@@ -16,7 +16,7 @@ Change-Id: I3a5b79d19ce6337d661f3a8947a27cd88ffe149a
 
 diff --git a/themes/res/values-ru/blueos_colors.xml b/themes/res/values-ru/blueos_colors.xml
 new file mode 100644
-index 00000000..0ad4950c
+index 0000000..0ad4950
 --- /dev/null
 +++ b/themes/res/values-ru/blueos_colors.xml
 @@ -0,0 +1,11 @@
@@ -33,7 +33,7 @@ index 00000000..0ad4950c
 +</resources>
 diff --git a/themes/res/values/blueos_colors.xml b/themes/res/values/blueos_colors.xml
 new file mode 100644
-index 00000000..0c321281
+index 0000000..0c32128
 --- /dev/null
 +++ b/themes/res/values/blueos_colors.xml
 @@ -0,0 +1,31 @@
@@ -69,7 +69,7 @@ index 00000000..0c321281
 +    <string name="color_style_valkyrie" translatable="false">TONAL_SPOT</string>
 +</resources>
 diff --git a/themes/res/values/color-bundles.xml b/themes/res/values/color-bundles.xml
-index d2cd994b..f43998c4 100644
+index d2cd994..f43998c 100644
 --- a/themes/res/values/color-bundles.xml
 +++ b/themes/res/values/color-bundles.xml
 @@ -15,34 +15,16 @@

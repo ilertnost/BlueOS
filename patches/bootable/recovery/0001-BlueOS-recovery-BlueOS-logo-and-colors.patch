@@ -171,7 +171,7 @@ Change-Id: I69cc089f61a32b3fc8ac7aac3de94e58da0ea70e
  161 files changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/recovery_ui/screen_ui.cpp b/recovery_ui/screen_ui.cpp
-index 0dcc4c6d..f2df8b08 100644
+index 0dcc4c6..f2df8b0 100644
 --- a/recovery_ui/screen_ui.cpp
 +++ b/recovery_ui/screen_ui.cpp
 @@ -581,8 +581,9 @@ void ScreenRecoveryUI::draw_foreground_locked() {

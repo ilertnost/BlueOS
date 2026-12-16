@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Tue, 27 Oct 2026 12:31:22 +0100
-Subject: [PATCH 24/43] =?UTF-8?q?BlueOS:=20SystemUI:=200.7.2=20=E2=80=94?=
+Subject: [PATCH 24/45] =?UTF-8?q?BlueOS:=20SystemUI:=200.7.2=20=E2=80=94?=
  =?UTF-8?q?=20glass=20player=20without=20a=20cover,=20greeting=20/=20date?=
  =?UTF-8?q?=20row=20like=20the=20Summary=20widget=20(a=20choice),=20Plana?=
 MIME-Version: 1.0
@@ -29,7 +29,7 @@ Change-Id: I11bd91fbd447621c29fe8f46b5ab824851b2d18d
  create mode 100644 packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 
 diff --git a/packages/SystemUI/res/values-ru/blueos_strings.xml b/packages/SystemUI/res/values-ru/blueos_strings.xml
-index de1a8950d147..4cbbbe273c0f 100644
+index de1a8950d..4cbbbe273 100644
 --- a/packages/SystemUI/res/values-ru/blueos_strings.xml
 +++ b/packages/SystemUI/res/values-ru/blueos_strings.xml
 @@ -9,4 +9,6 @@
@@ -40,7 +40,7 @@ index de1a8950d147..4cbbbe273c0f 100644
 +    <string name="blueos_sensei">Сэнсэй</string>
  </resources>
 diff --git a/packages/SystemUI/res/values/blueos_strings.xml b/packages/SystemUI/res/values/blueos_strings.xml
-index e36244de1d90..8cf3ee5a05af 100644
+index e36244de1..8cf3ee5a0 100644
 --- a/packages/SystemUI/res/values/blueos_strings.xml
 +++ b/packages/SystemUI/res/values/blueos_strings.xml
 @@ -16,4 +16,7 @@
@@ -52,7 +52,7 @@ index e36244de1d90..8cf3ee5a05af 100644
 +    <item type="id" name="blueos_slice_typeface"/>
  </resources>
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
-index 0fdad6f092d6..e9a03bd95856 100644
+index 0fdad6f09..e9a03bd95 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
 @@ -92,6 +92,9 @@ public class KeyguardSliceView extends LinearLayout {
@@ -155,7 +155,7 @@ index 0fdad6f092d6..e9a03bd95856 100644
          }
          updateCardColors();
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
-index 5811b2b09f46..2105bc7fe456 100644
+index 5811b2b09..2105bc7fe 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/lockscreen/BlueOSCharacterSection.kt
 @@ -36,6 +36,7 @@ import org.blueos.arona.AronaTouch
@@ -183,7 +183,7 @@ index 5811b2b09f46..2105bc7fe456 100644
          // 0.7.1: she looks where Sensei touches the lock screen, not only at touches on her
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 new file mode 100644
-index 000000000000..e00607b3c8f8
+index 000000000..e00607b3c
 --- /dev/null
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 @@ -0,0 +1,138 @@
@@ -326,7 +326,7 @@ index 000000000000..e00607b3c8f8
 +    }
 +}
 diff --git a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java
-index ac95804efdbb..ff9d37706702 100644
+index ac95804ef..ff9d37706 100644
 --- a/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java
 +++ b/packages/SystemUI/src/com/android/systemui/keyguard/KeyguardSliceProvider.java
 @@ -543,7 +543,10 @@ public class KeyguardSliceProvider extends SliceProvider implements
@@ -342,7 +342,7 @@ index ac95804efdbb..ff9d37706702 100644
                      false, mWeatherObserver);
          }
 diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt b/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt
-index fac02fec531b..e27ec45ff21e 100644
+index fac02fec5..e27ec45ff 100644
 --- a/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt
 +++ b/packages/SystemUI/src/com/android/systemui/media/controls/ui/animation/ColorSchemeTransition.kt
 @@ -132,31 +132,42 @@ internal constructor(
@@ -398,7 +398,7 @@ index fac02fec531b..e27ec45ff21e 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/systemui/media/controls/ui/controller/MediaControlPanel.java b/packages/SystemUI/src/com/android/systemui/media/controls/ui/controller/MediaControlPanel.java
-index b5763f1a01eb..139057e6a86c 100644
+index b5763f1a0..139057e6a 100644
 --- a/packages/SystemUI/src/com/android/systemui/media/controls/ui/controller/MediaControlPanel.java
 +++ b/packages/SystemUI/src/com/android/systemui/media/controls/ui/controller/MediaControlPanel.java
 @@ -905,9 +905,16 @@ public class MediaControlPanel {

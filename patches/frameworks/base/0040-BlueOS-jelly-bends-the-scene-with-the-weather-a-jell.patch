@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Fri, 13 Nov 2026 12:22:18 +0700
-Subject: [PATCH 40/43] BlueOS: jelly bends the scene with the weather; a jelly
+Subject: [PATCH 40/45] BlueOS: jelly bends the scene with the weather; a jelly
  drag owns the gesture
 
 The moving jelly was drawn from the plain picture over the weather: the haze vanished in its areas while they moved
@@ -17,7 +17,7 @@ Change-Id: I5fe9830016a216956df97ab267535d2e5e744f31
  2 files changed, 80 insertions(+), 24 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
-index 09c49e0d7230..838a744d288c 100644
+index 09c49e0d7..838a744d2 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/wallpaper/BlueOSWallpaperWeather.kt
 @@ -166,10 +166,47 @@ class BlueOSWallpaperWeather(
@@ -177,7 +177,7 @@ index 09c49e0d7230..838a744d288c 100644
      private fun snapshot(): Bitmap? = try {
          val w = size.width.toInt()
 diff --git a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
-index aa09b62c6a1a..735a8affc053 100644
+index aa09b62c6..735a8affc 100644
 --- a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 +++ b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowViewController.java
 @@ -432,6 +432,16 @@ public class NotificationShadeWindowViewController implements Dumpable {

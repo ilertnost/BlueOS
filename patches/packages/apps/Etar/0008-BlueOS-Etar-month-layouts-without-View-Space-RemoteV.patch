@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 12 Nov 2026 23:24:31 +0700
-Subject: [PATCH 8/9] =?UTF-8?q?BlueOS:=20Etar:=20month=20layouts=20without?=
- =?UTF-8?q?=20View=20/=20Space=20(RemoteViews=20refused=20them:=20=C2=AB?=
+Subject: [PATCH 08/10] =?UTF-8?q?BlueOS:=20Etar:=20month=20layouts=20witho?=
+ =?UTF-8?q?ut=20View=20/=20Space=20(RemoteViews=20refused=20them:=20=C2=AB?=
  =?UTF-8?q?=D0=9D=D0=B5=20=D1=83=D0=B4=D0=B0=D0=B5=D1=82=D1=81=D1=8F=20?=
  =?UTF-8?q?=D0=B7=D0=B0=D0=B3=D1=80=D1=83=D0=B7=D0=B8=D1=82=D1=8C=20=D0=B2?=
  =?UTF-8?q?=D0=B8=D0=B4=D0=B6=D0=B5=D1=82=C2=BB),=20=C2=AB=D0=9A=D0=B0?=
@@ -36,7 +36,7 @@ Change-Id: I1363dca52dfda1620d6a848ae3f0d716fbe798ec
  create mode 100644 app/src/main/res/xml/blueos_calendar_widget_info.xml
 
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 9202a323..1990c333 100644
+index 9202a32..1990c33 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
 @@ -314,6 +314,17 @@
@@ -59,7 +59,7 @@ index 9202a323..1990c333 100644
              android:exported="true"
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java
 new file mode 100644
-index 00000000..ea24ba9e
+index 0000000..ea24ba9
 --- /dev/null
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSCalendarWidgetProvider.java
 @@ -0,0 +1,25 @@
@@ -89,7 +89,7 @@ index 00000000..ea24ba9e
 +public class BlueOSCalendarWidgetProvider extends BlueOSDateWidgetProvider {
 +}
 diff --git a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
-index d488916b..4309b1d8 100644
+index d488916..4309b1d 100644
 --- a/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 +++ b/app/src/main/java/com/android/calendar/widget/BlueOSDateWidgetProvider.java
 @@ -148,10 +148,20 @@ public class BlueOSDateWidgetProvider extends AppWidgetProvider {
@@ -124,7 +124,7 @@ index d488916b..4309b1d8 100644
      }
  
 diff --git a/app/src/main/res/layout/blueos_cal_grid.xml b/app/src/main/res/layout/blueos_cal_grid.xml
-index a8ca9630..52d360c9 100644
+index a8ca963..52d360c 100644
 --- a/app/src/main/res/layout/blueos_cal_grid.xml
 +++ b/app/src/main/res/layout/blueos_cal_grid.xml
 @@ -15,6 +15,7 @@
@@ -555,7 +555,7 @@ index a8ca9630..52d360c9 100644
                  <ImageView
                      android:id="@+id/blueos_cal_e41"
 diff --git a/app/src/main/res/layout/blueos_cal_grid_small.xml b/app/src/main/res/layout/blueos_cal_grid_small.xml
-index b41198ee..7996d402 100644
+index b41198e..7996d40 100644
 --- a/app/src/main/res/layout/blueos_cal_grid_small.xml
 +++ b/app/src/main/res/layout/blueos_cal_grid_small.xml
 @@ -15,6 +15,7 @@
@@ -986,7 +986,7 @@ index b41198ee..7996d402 100644
                  <ImageView
                      android:id="@+id/blueos_cal_e41"
 diff --git a/app/src/main/res/layout/blueos_month_wide_widget.xml b/app/src/main/res/layout/blueos_month_wide_widget.xml
-index d7d76aa2..91507ec6 100644
+index d7d76aa..91507ec 100644
 --- a/app/src/main/res/layout/blueos_month_wide_widget.xml
 +++ b/app/src/main/res/layout/blueos_month_wide_widget.xml
 @@ -42,6 +42,8 @@
@@ -1026,7 +1026,7 @@ index d7d76aa2..91507ec6 100644
                  android:layout_height="match_parent" />
  
 diff --git a/app/src/main/res/layout/blueos_month_wide_widget_small.xml b/app/src/main/res/layout/blueos_month_wide_widget_small.xml
-index 5c3220c3..2fa14fc8 100644
+index 5c3220c..2fa14fc 100644
 --- a/app/src/main/res/layout/blueos_month_wide_widget_small.xml
 +++ b/app/src/main/res/layout/blueos_month_wide_widget_small.xml
 @@ -42,6 +42,8 @@
@@ -1066,7 +1066,7 @@ index 5c3220c3..2fa14fc8 100644
                  android:layout_height="match_parent" />
  
 diff --git a/app/src/main/res/layout/blueos_month_widget.xml b/app/src/main/res/layout/blueos_month_widget.xml
-index 96d4e083..58ad89f3 100644
+index 96d4e08..58ad89f 100644
 --- a/app/src/main/res/layout/blueos_month_widget.xml
 +++ b/app/src/main/res/layout/blueos_month_widget.xml
 @@ -33,7 +33,8 @@
@@ -1080,7 +1080,7 @@ index 96d4e083..58ad89f3 100644
                  android:layout_width="match_parent"
                  android:layout_height="1dp"
 diff --git a/app/src/main/res/layout/blueos_month_widget_small.xml b/app/src/main/res/layout/blueos_month_widget_small.xml
-index c2639183..2cb7a5ac 100644
+index c263918..2cb7a5a 100644
 --- a/app/src/main/res/layout/blueos_month_widget_small.xml
 +++ b/app/src/main/res/layout/blueos_month_widget_small.xml
 @@ -33,7 +33,8 @@
@@ -1094,7 +1094,7 @@ index c2639183..2cb7a5ac 100644
                  android:layout_width="match_parent"
                  android:layout_height="1dp"
 diff --git a/app/src/main/res/values-ru/blueos_strings.xml b/app/src/main/res/values-ru/blueos_strings.xml
-index 6ab88b33..8686f7b7 100644
+index 6ab88b3..8686f7b 100644
 --- a/app/src/main/res/values-ru/blueos_strings.xml
 +++ b/app/src/main/res/values-ru/blueos_strings.xml
 @@ -28,4 +28,16 @@
@@ -1115,7 +1115,7 @@ index 6ab88b33..8686f7b7 100644
 +    <string name="blueos_cal_preview_wd6">Вс</string>
  </resources>
 diff --git a/app/src/main/res/values/blueos_strings.xml b/app/src/main/res/values/blueos_strings.xml
-index ecc016ea..61676588 100644
+index ecc016e..6167658 100644
 --- a/app/src/main/res/values/blueos_strings.xml
 +++ b/app/src/main/res/values/blueos_strings.xml
 @@ -28,4 +28,16 @@
@@ -1137,7 +1137,7 @@ index ecc016ea..61676588 100644
  </resources>
 diff --git a/app/src/main/res/xml/blueos_calendar_widget_info.xml b/app/src/main/res/xml/blueos_calendar_widget_info.xml
 new file mode 100644
-index 00000000..64c7e8f6
+index 0000000..64c7e8f
 --- /dev/null
 +++ b/app/src/main/res/xml/blueos_calendar_widget_info.xml
 @@ -0,0 +1,15 @@

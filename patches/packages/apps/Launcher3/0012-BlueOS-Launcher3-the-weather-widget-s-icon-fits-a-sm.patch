@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Thu, 5 Nov 2026 10:10:52 +0700
-Subject: [PATCH 12/25] BlueOS: Launcher3: the weather widget's icon fits a
+Subject: [PATCH 12/28] BlueOS: Launcher3: the weather widget's icon fits a
  small card
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -11,7 +11,7 @@ Change-Id: I0197da52199e3e52911e826397ea10d64602610d
  1 file changed, 84 insertions(+), 5 deletions(-)
 
 diff --git a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
-index c35dd187d7..760ed0a3c1 100644
+index c35dd18..760ed0a 100644
 --- a/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 +++ b/src/com/android/launcher3/blueos/BlueOSWeatherWidget.kt
 @@ -51,7 +51,8 @@ object BlueOSWeatherWidget : CustomWidget {

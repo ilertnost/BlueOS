@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sun, 25 Oct 2026 09:53:34 +0100
-Subject: [PATCH 3/6] BlueOS: DeskClock: Widgets 0.6.1
+Subject: [PATCH 3/8] BlueOS: DeskClock: Widgets 0.6.1
 
 - The halo clock centers its time in whatever size it is stretched to,
   like the stock clock (it stuck to the left edge).
@@ -19,7 +19,7 @@ Change-Id: Ib9704b1c0572bc59e27af60af04ce46a78afe91f
  6 files changed, 329 insertions(+), 297 deletions(-)
 
 diff --git a/res/layout/blueos_clock_widget_alarm.xml b/res/layout/blueos_clock_widget_alarm.xml
-index 59765cbb5..13f6bc635 100644
+index 59765cb..13f6bc6 100644
 --- a/res/layout/blueos_clock_widget_alarm.xml
 +++ b/res/layout/blueos_clock_widget_alarm.xml
 @@ -1,63 +1,71 @@
@@ -140,7 +140,7 @@ index 59765cbb5..13f6bc635 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/res/layout/blueos_clock_widget_card.xml b/res/layout/blueos_clock_widget_card.xml
-index 1b92b4386..836c11aa9 100644
+index 1b92b43..836c11a 100644
 --- a/res/layout/blueos_clock_widget_card.xml
 +++ b/res/layout/blueos_clock_widget_card.xml
 @@ -1,121 +1,129 @@
@@ -374,7 +374,7 @@ index 1b92b4386..836c11aa9 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/res/layout/blueos_clock_widget_card_wide.xml b/res/layout/blueos_clock_widget_card_wide.xml
-index 19bd3aef6..708040614 100644
+index 19bd3ae..7080406 100644
 --- a/res/layout/blueos_clock_widget_card_wide.xml
 +++ b/res/layout/blueos_clock_widget_card_wide.xml
 @@ -1,130 +1,138 @@
@@ -622,7 +622,7 @@ index 19bd3aef6..708040614 100644
 +    </FrameLayout>
  </FrameLayout>
 diff --git a/res/layout/blueos_clock_widget_halo_dark_text.xml b/res/layout/blueos_clock_widget_halo_dark_text.xml
-index 4dcdda1af..8042a4243 100644
+index 4dcdda1..8042a42 100644
 --- a/res/layout/blueos_clock_widget_halo_dark_text.xml
 +++ b/res/layout/blueos_clock_widget_halo_dark_text.xml
 @@ -4,9 +4,9 @@
@@ -638,7 +638,7 @@ index 4dcdda1af..8042a4243 100644
      <!-- The halo over the minutes, like over "OS" in the logo; the top margin leaves it room -->
      <RelativeLayout
 diff --git a/res/layout/blueos_clock_widget_halo_light_text.xml b/res/layout/blueos_clock_widget_halo_light_text.xml
-index fa403276f..c1d97e373 100644
+index fa40327..c1d97e3 100644
 --- a/res/layout/blueos_clock_widget_halo_light_text.xml
 +++ b/res/layout/blueos_clock_widget_halo_light_text.xml
 @@ -4,9 +4,9 @@
@@ -654,7 +654,7 @@ index fa403276f..c1d97e373 100644
      <!-- The halo over the minutes, like over "OS" in the logo; the top margin leaves it room -->
      <RelativeLayout
 diff --git a/res/layout/blueos_clock_widget_tile.xml b/res/layout/blueos_clock_widget_tile.xml
-index e33d17f71..4414c202b 100644
+index e33d17f..4414c20 100644
 --- a/res/layout/blueos_clock_widget_tile.xml
 +++ b/res/layout/blueos_clock_widget_tile.xml
 @@ -1,57 +1,65 @@

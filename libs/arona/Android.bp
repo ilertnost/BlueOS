@@ -7,6 +7,8 @@ android_library {
     name: "BlueOSAronaLib",
     srcs: ["src/**/*.kt"],
     resource_dirs: ["res"],
+    // The Blue-chan rig is installed once by config/blueos.mk under /product/media.
+    asset_dirs: [],
     manifest: "AndroidManifest.xml",
     static_libs: [
         "blueos-spine-android",

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: GDmio <zhalin66@gmail.com>
 Date: Sat, 24 Oct 2026 20:38:40 +0200
-Subject: [PATCH 09/43] BlueOS: SystemUI: Halo clock fixes
+Subject: [PATCH 09/45] BlueOS: SystemUI: Halo clock fixes
 
 The halo sits in its own room above the hours instead of over the digits, the small clock (notifications, AOD) gets one too, and a clock color picked by the user is used for all digits and the halo. Default system font: Nunito.
 
@@ -18,7 +18,7 @@ Change-Id: I81356d55c28134ecf8adf517177fe5ea45df1a3e
  create mode 100644 packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 
 diff --git a/graphics/java/android/graphics/fonts/SystemFonts.java b/graphics/java/android/graphics/fonts/SystemFonts.java
-index d3fc1bb41aa7..b55d3f89e4bc 100644
+index d3fc1bb41..b55d3f89e 100644
 --- a/graphics/java/android/graphics/fonts/SystemFonts.java
 +++ b/graphics/java/android/graphics/fonts/SystemFonts.java
 @@ -70,7 +70,7 @@ public final class SystemFonts {
@@ -31,7 +31,7 @@ index d3fc1bb41aa7..b55d3f89e4bc 100644
              "/product/etc/blueos/fonts_customization_%s.xml";
  
 diff --git a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
-index 5ee4b9536446..b4a57bf0159b 100644
+index 5ee4b9536..b4a57bf01 100644
 --- a/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 +++ b/packages/SystemUI/customization/clocks/common/src/com/android/systemui/customization/clocks/view/DigitalClockTextView.kt
 @@ -511,7 +511,9 @@ abstract class DigitalClockTextView(private val clockCtx: ClockContext) :
@@ -68,7 +68,7 @@ index 5ee4b9536446..b4a57bf0159b 100644
          val alignment =
              VPointF(
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
-index 1542fa76f342..c02649cce883 100644
+index 1542fa76f..c02649cce 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockTextViewController.kt
 @@ -196,6 +196,8 @@ class FlexClockTextViewController(
@@ -81,7 +81,7 @@ index 1542fa76f342..c02649cce883 100644
                      lockscreenColor = theme.getDefaultColor(clockCtx.context),
                      aodColor = theme.getAodColor(clockCtx.context),
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
-index d3c3079b7b32..7601e1d513b9 100644
+index d3c3079b7..7601e1d51 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/controller/FlexClockViewGroupController.kt
 @@ -184,6 +184,8 @@ class FlexClockViewGroupController(private val clockCtx: FlexClockContext) :
@@ -95,7 +95,7 @@ index d3c3079b7b32..7601e1d513b9 100644
                      aodColor = theme.getAodColor(clockCtx.context),
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 new file mode 100644
-index 000000000000..7e3c853567ae
+index 000000000..7e3c85356
 --- /dev/null
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/BlueOSHalo.kt
 @@ -0,0 +1,53 @@
@@ -153,7 +153,7 @@ index 000000000000..7e3c853567ae
 +        else android.R.color.system_accent1_700
 +    )
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
-index 870d0f73f635..ea1b94cfaa99 100644
+index 870d0f73f..ea1b94cfa 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockTextView.kt
 @@ -17,6 +17,9 @@
@@ -203,7 +203,7 @@ index 870d0f73f635..ea1b94cfaa99 100644
          // BlueOS Halo: Outfit only has a weight axis, the weights are fixed
          if (isBlueOSHalo) return fontVariations
 diff --git a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
-index 709a6b0fe382..7d4272aec083 100644
+index 709a6b0fe..7d4272aec 100644
 --- a/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 +++ b/packages/SystemUI/customization/src/com/android/systemui/shared/clocks/view/FlexClockViewGroup.kt
 @@ -66,7 +66,7 @@ class FlexClockViewGroup(clockCtx: FlexClockContext) :
