@@ -1,0 +1,866 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ilertnost <ilamoiseev757@gmail.com>
+Date: Sun, 20 Dec 2026 22:44:36 +0300
+Subject: [PATCH] BlueOS: SystemUI: redesign the expanded dynamic island and
+ its media controls
+
+Change-Id: I81cc2a6e71b7893d4a57e5e850d1ac796273d92e
+---
+ .../systemui/blueos/media/BlueOSMediaGlass.kt | 502 +++++++++++-------
+ 1 file changed, 319 insertions(+), 183 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
+index c0c24f3ca5b9..7827f5d5e4a7 100644
+--- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
++++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
+@@ -36,6 +36,7 @@ import android.graphics.Shader
+ import android.graphics.Typeface
+ import android.graphics.drawable.Drawable
+ import android.graphics.drawable.GradientDrawable
++import android.graphics.drawable.RippleDrawable
+ import android.media.MediaMetadata
+ import android.media.session.MediaController
+ import android.media.session.MediaSessionManager
+@@ -58,6 +59,8 @@ import android.view.View
+ import android.view.ViewOutlineProvider
+ import android.view.ViewTreeObserver
+ import android.view.WindowManager
++import android.view.animation.DecelerateInterpolator
++import android.view.animation.OvershootInterpolator
+ import android.view.animation.PathInterpolator
+ import android.widget.FrameLayout
+ import android.widget.ImageView
+@@ -218,7 +221,7 @@ object BlueOSDynamicIsland {
+         _suppressedStatusBarFlow.asStateFlow()
+ 
+     private enum class Source { NONE, CALL, RECORD, TIMER, STOPWATCH, MUSIC }
+-    private enum class Glyph { MUSIC, TIMER, STOPWATCH, RECORD, CALL, HANG_UP, PLAY, PAUSE, STOP, PREV, NEXT, CLOSE }
++    private enum class Glyph { MUSIC, TIMER, STOPWATCH, RECORD, CALL, HANG_UP, PLAY, PAUSE, STOP, PREV, NEXT, CLOSE, THUMB_UP, THUMB_DOWN }
+     private enum class CallActionKind { ANSWER, DECLINE, HANG_UP, OTHER }
+     private data class CallAction(val label: String, val intent: PendingIntent, val kind: CallActionKind)
+     private data class CallActivity(
+@@ -273,9 +276,12 @@ object BlueOSDynamicIsland {
+     private var expTotalText: TextView? = null
+     private var expProgressTrack: View? = null
+     private var expProgressFill: View? = null
+-    private var expPrevBtn: ImageView? = null
+-    private var expPlayBtn: ImageView? = null
+-    private var expNextBtn: ImageView? = null
++    private var expPrevBtn: IslandPillButton? = null
++    private var expPlayBtn: IslandPillButton? = null
++    private var expNextBtn: IslandPillButton? = null
++    private var expActionsRow: LinearLayout? = null
++    private var expLikeBtn: IslandPillButton? = null
++    private var expDislikeBtn: IslandPillButton? = null
+     private var expMusicCtrlRow: FrameLayout? = null
+     private var expMusicSwitchChip: TextView? = null
+     private var expMusicCloseBtn: ImageView? = null
+@@ -360,6 +366,10 @@ object BlueOSDynamicIsland {
+     private var lastInlineArtGen = 0L
+     private var lastArtUri: String? = null
+     private var mediaSessionIntent: PendingIntent? = null
++    private var mediaLikeAction: String? = null
++    private var mediaDislikeAction: String? = null
++    private var mediaLikeSelected = false
++    private var mediaDislikeSelected = false
+ 
+     private var foregroundUser = 0
+     private data class ClockActivity(
+@@ -548,6 +558,12 @@ object BlueOSDynamicIsland {
+     private fun dp(v: Float): Int = (v * appCtx.resources.displayMetrics.density + 0.5f).toInt()
+     private fun dpf(v: Float): Float = v * appCtx.resources.displayMetrics.density
+ 
++    private fun blueosTypeface(style: Int = Typeface.NORMAL): Typeface =
++        Typeface.create(
++            "blueos-" + android.os.SystemProperties.get("persist.sys.blueos.font", "nunito"),
++            style,
++        )
++
+     private fun needsTicker(): Boolean =
+         (expanded && activeSource == Source.MUSIC && mediaPlaying) ||
+             ((activeSource == Source.TIMER || activeSource == Source.STOPWATCH) && clockActivity()?.base != null) ||
+@@ -987,6 +1003,10 @@ object BlueOSDynamicIsland {
+         mediaDurationMs = 0L
+         mediaPositionMs = 0L
+         mediaSessionIntent = null
++        mediaLikeAction = null
++        mediaDislikeAction = null
++        mediaLikeSelected = false
++        mediaDislikeSelected = false
+         lastInlineArtGen = 0L
+         lastArtUri = null
+         mediaArtBitmap = null
+@@ -1001,6 +1021,40 @@ object BlueOSDynamicIsland {
+         mediaPositionMs = state?.position ?: 0L
+         mediaPosUpdateTime = state?.lastPositionUpdateTime ?: SystemClock.elapsedRealtime()
+         mediaSpeed = (state?.playbackSpeed ?: 1f).let { if (it <= 0f) 1f else it }
++        val actions = state?.customActions.orEmpty()
++            .mapNotNull { ca ->
++                val action = ca.action?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
++                action to (ca.name?.toString().orEmpty())
++            }
++        if (actions.size >= 2) {
++            val likeEntry = actions.firstOrNull { (a, n) ->
++                val s = "$a $n".lowercase()
++                !s.contains("dislike") && !s.contains("не нрав") &&
++                    (s.contains("like") || s.contains("thumb_up") ||
++                        s.contains("thumb up") || s.contains("нрав") || s.contains("лайк"))
++            }
++            val dislikeEntry = actions.firstOrNull { (a, n) ->
++                val s = "$a $n".lowercase()
++                s.contains("dislike") || s.contains("thumb_down") ||
++                    s.contains("thumb down") || s.contains("не нрав") || s.contains("дизлайк")
++            }
++            mediaLikeAction = likeEntry?.first ?: actions.getOrNull(1)?.first
++            mediaDislikeAction = dislikeEntry?.first ?: actions.getOrNull(0)?.first
++            mediaLikeSelected = likeEntry?.second?.let(::customActionSelected) ?: false
++            mediaDislikeSelected = dislikeEntry?.second?.let(::customActionSelected) ?: false
++        } else {
++            mediaLikeAction = null
++            mediaDislikeAction = null
++            mediaLikeSelected = false
++            mediaDislikeSelected = false
++        }
++    }
++
++    private fun customActionSelected(name: String): Boolean {
++        val s = name.lowercase()
++        if (s.contains("не выбран") || s.contains("не выбрано") ||
++            s.contains("not selected") || s.contains("unselected")) return false
++        return s.contains("выбран") || s.contains("выбрано") || s.contains("selected")
+     }
+ 
+     private fun extractMetadata(meta: MediaMetadata?) {
+@@ -1289,15 +1343,7 @@ object BlueOSDynamicIsland {
+     // -------------------------------------------------------------------------
+ 
+     private fun eqStyle(): Int = K.int(appCtx.contentResolver, K.ISLAND_EQ_STYLE).let { if (it in 0..5) it else 2 }
+-    private fun dismissMode(): Int = K.int(appCtx.contentResolver, K.ISLAND_DISMISS).coerceIn(0, 5)
+-    private fun showCloseButton(): Boolean = dismissMode().let {
+-        it == K.ISLAND_DISMISS_BUTTON || it == K.ISLAND_DISMISS_BUTTON_AND_HOLD
+-    }
+-    private fun allowLongPressDismiss(): Boolean = dismissMode().let {
+-        it == K.ISLAND_DISMISS_LONG_PRESS || it == K.ISLAND_DISMISS_BUTTON_AND_HOLD
+-    }
+-    private fun allowSwipeUpDismiss(): Boolean = dismissMode() == K.ISLAND_DISMISS_SWIPE_UP
+-    private fun allowDoubleTapDismiss(): Boolean = dismissMode() == K.ISLAND_DISMISS_DOUBLE_TAP
++    private fun showCloseButton(): Boolean = false
+ 
+     private fun dismissIslandManually() {
+         if (manualHidden || activeSources.isEmpty()) return
+@@ -1335,50 +1381,11 @@ object BlueOSDynamicIsland {
+         val container = FrameLayout(appCtx).apply {
+             isClickable = true
+             setWillNotDraw(true)
+-        }
+-        val listener = object : GestureDetector.SimpleOnGestureListener() {
+-            override fun onDown(e: MotionEvent): Boolean = true
+-            override fun onSingleTapUp(e: MotionEvent): Boolean {
+-                if (!landscapeAutoHidden || manualHidden) return false
+-                container.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+-                restoreIslandManually()
+-                return true
+-            }
+-            override fun onLongPress(e: MotionEvent) {
+-                container.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+-                restoreIslandManually()
+-            }
+-            override fun onDoubleTap(e: MotionEvent): Boolean {
+-                if (!allowDoubleTapDismiss()) return false
+-                container.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
++            setOnClickListener {
++                performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                 restoreIslandManually()
+-                return true
+-            }
+-            override fun onFling(
+-                e1: MotionEvent?,
+-                e2: MotionEvent,
+-                velocityX: Float,
+-                velocityY: Float,
+-            ): Boolean {
+-                if (!allowSwipeUpDismiss() || e1 == null) return false
+-                val dx = e2.x - e1.x
+-                val dy = e2.y - e1.y
+-                if (dy > dp(20f) && abs(dy) > abs(dx)) {
+-                    container.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+-                    restoreIslandManually()
+-                    return true
+-                }
+-                return false
+             }
+         }
+-        val detector = GestureDetector(appCtx, listener)
+-        container.setOnTouchListener { _, ev ->
+-            if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+-                detector.setIsLongpressEnabled(true)
+-                detector.setOnDoubleTapListener(if (allowDoubleTapDismiss()) listener else null)
+-            }
+-            detector.onTouchEvent(ev)
+-        }
+         val lp = WindowManager.LayoutParams(
+             w, h,
+             WindowManager.LayoutParams.TYPE_NAVIGATION_BAR_PANEL,
+@@ -1520,7 +1527,7 @@ object BlueOSDynamicIsland {
+         val hasExpiredTimer = islandTimerOn && clocks.values.any { it.userId == foregroundUser && it.expired }
+         val hasIncomingCall = hasCall && calls.values.any { it.userId == foregroundUser && it.incoming }
+         val nonMusic = underlying.filterTo(HashSet()) { it != Source.MUSIC }
+-        if (dismissMode() == K.ISLAND_DISMISS_OFF || underlying.isEmpty()) {
++        if (underlying.isEmpty()) {
+             manualHidden = false
+         } else if (manualHidden &&
+             ((nonMusic - lastUnderlyingNonMusicSources).isNotEmpty() || (hasExpiredTimer && !lastHadExpiredTimer))
+@@ -1708,8 +1715,7 @@ object BlueOSDynamicIsland {
+ 
+     private fun isMusicArtColorActive(): Boolean =
+         activeSource == Source.MUSIC &&
+-            mediaArtBitmap != null &&
+-            K.on(appCtx.contentResolver, K.ISLAND_MUSIC_ART_COLOR)
++            mediaArtBitmap != null
+ 
+     private fun getOrExtractArtPalette(): ArtPalette? {
+         val bmp = mediaArtBitmap ?: return null
+@@ -2477,7 +2483,7 @@ object BlueOSDynamicIsland {
+         }
+         val timerTxt = TextView(appCtx).apply {
+             textSize = 12f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
++            typeface = blueosTypeface(Typeface.NORMAL)
+             fontFeatureSettings = "tnum"
+             isSingleLine = true
+             gravity = Gravity.CENTER_VERTICAL or Gravity.END
+@@ -2526,22 +2532,22 @@ object BlueOSDynamicIsland {
+             gravity = Gravity.CENTER_VERTICAL
+         }
+         val artWrap = FrameLayout(appCtx)
+-        val eArt = RoundedArtView(appCtx, dpf(10f), dpf(0.75f))
++        val eArt = RoundedArtView(appCtx, dpf(12f), dpf(0.75f))
+         val eFallback = ImageView(appCtx).apply {
+             scaleType = ImageView.ScaleType.CENTER_INSIDE
+             visibility = View.GONE
+         }
+-        artWrap.addView(eArt, FrameLayout.LayoutParams(dp(44f), dp(44f), Gravity.CENTER))
++        artWrap.addView(eArt, FrameLayout.LayoutParams(dp(48f), dp(48f), Gravity.CENTER))
+         artWrap.addView(eFallback, FrameLayout.LayoutParams(dp(28f), dp(28f), Gravity.CENTER))
+-        topRow.addView(artWrap, LinearLayout.LayoutParams(dp(44f), dp(44f)))
++        topRow.addView(artWrap, LinearLayout.LayoutParams(dp(48f), dp(48f)))
+ 
+         val textCol = LinearLayout(appCtx).apply {
+             orientation = LinearLayout.VERTICAL
+-            setPadding(dp(14f), 0, dp(10f), 0)
++            setPadding(dp(12f), 0, dp(8f), 0)
+         }
+         val titleTv = TextView(appCtx).apply {
+-            textSize = 17f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
++            textSize = 16f
++            typeface = blueosTypeface(Typeface.BOLD)
+             isSingleLine = true
+             ellipsize = TextUtils.TruncateAt.MARQUEE
+             marqueeRepeatLimit = 2
+@@ -2549,7 +2555,7 @@ object BlueOSDynamicIsland {
+             isSelected = true
+         }
+         val artistTv = TextView(appCtx).apply {
+-            textSize = 13f
++            textSize = 12.5f
+             isSingleLine = true
+             ellipsize = TextUtils.TruncateAt.MARQUEE
+             marqueeRepeatLimit = 2
+@@ -2561,8 +2567,34 @@ object BlueOSDynamicIsland {
+         textCol.addView(artistTv)
+         topRow.addView(textCol, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+ 
+-        val eEq = IslandEqualizerView(appCtx)
+-        topRow.addView(eEq, LinearLayout.LayoutParams(dp(48f), dp(26f)))
++        val btnsRow = LinearLayout(appCtx).apply {
++            orientation = LinearLayout.HORIZONTAL
++            gravity = Gravity.CENTER_VERTICAL
++        }
++        val prevB = IslandPillButton(appCtx).apply {
++            setOnClickListener {
++                mediaController?.transportControls?.skipToPrevious()
++            }
++        }
++        val playB = IslandPillButton(appCtx).apply {
++            setOnClickListener {
++                if (mediaPlaying) mediaController?.transportControls?.pause()
++                else mediaController?.transportControls?.play()
++            }
++        }
++        val nextB = IslandPillButton(appCtx).apply {
++            setOnClickListener {
++                mediaController?.transportControls?.skipToNext()
++            }
++        }
++        btnsRow.addView(prevB, LinearLayout.LayoutParams(dp(40f), dp(40f)))
++        btnsRow.addView(playB, LinearLayout.LayoutParams(dp(44f), dp(44f)).apply {
++            setMargins(dp(2f), 0, dp(2f), 0)
++        })
++        btnsRow.addView(nextB, LinearLayout.LayoutParams(dp(40f), dp(40f)))
++        topRow.addView(btnsRow, LinearLayout.LayoutParams(
++            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
++        ))
+         mBox.addView(topRow, LinearLayout.LayoutParams(
+             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+         ))
+@@ -2571,7 +2603,7 @@ object BlueOSDynamicIsland {
+         val progRow = LinearLayout(appCtx).apply {
+             orientation = LinearLayout.HORIZONTAL
+             gravity = Gravity.CENTER_VERTICAL
+-            setPadding(0, dp(6f), 0, dp(4f))
++            setPadding(0, dp(8f), 0, dp(2f))
+         }
+         val elapsedTv = TextView(appCtx).apply {
+             textSize = 11f
+@@ -2595,83 +2627,61 @@ object BlueOSDynamicIsland {
+         }
+         progRow.addView(elapsedTv)
+         progRow.addView(trackFrame, LinearLayout.LayoutParams(0, dp(12f), 1f).apply {
+-            setMargins(dp(10f), 0, dp(10f), 0)
++            setMargins(dp(8f), 0, dp(8f), 0)
+         })
+         progRow.addView(totalTv)
+         mBox.addView(progRow, LinearLayout.LayoutParams(
+             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+         ))
+ 
+-        // Controls row
+-        val ctrlRow = FrameLayout(appCtx)
+-        val btnsRow = LinearLayout(appCtx).apply {
++        // Like / dislike actions row
++        val actionsRow = LinearLayout(appCtx).apply {
+             orientation = LinearLayout.HORIZONTAL
+             gravity = Gravity.CENTER
++            visibility = View.GONE
+         }
+-        val prevB = ImageView(appCtx).apply {
+-            contentDescription = "Предыдущий трек"
+-            scaleType = ImageView.ScaleType.CENTER_INSIDE
+-            setPadding(dp(10f), dp(10f), dp(10f), dp(10f))
+-            setOnClickListener {
+-                mediaController?.transportControls?.skipToPrevious()
+-                resetAutoCollapse()
+-            }
+-        }
+-        val playB = ImageView(appCtx).apply {
+-            scaleType = ImageView.ScaleType.CENTER_INSIDE
+-            setPadding(dp(12f), dp(12f), dp(12f), dp(12f))
++        val dislikeB = IslandPillButton(appCtx).apply {
+             setOnClickListener {
+-                if (mediaPlaying) mediaController?.transportControls?.pause()
+-                else mediaController?.transportControls?.play()
+-                resetAutoCollapse()
++                val action = mediaDislikeAction ?: return@setOnClickListener
++                mediaDislikeSelected = !mediaDislikeSelected
++                if (mediaDislikeSelected) mediaLikeSelected = false
++                lastExpKey = ""
++                updateAppearanceAndContent()
++                mediaController?.transportControls?.sendCustomAction(action, null)
+             }
+         }
+-        val nextB = ImageView(appCtx).apply {
+-            contentDescription = "Следующий трек"
+-            scaleType = ImageView.ScaleType.CENTER_INSIDE
+-            setPadding(dp(10f), dp(10f), dp(10f), dp(10f))
++        val likeB = IslandPillButton(appCtx).apply {
+             setOnClickListener {
+-                mediaController?.transportControls?.skipToNext()
+-                resetAutoCollapse()
++                val action = mediaLikeAction ?: return@setOnClickListener
++                mediaLikeSelected = !mediaLikeSelected
++                if (mediaLikeSelected) mediaDislikeSelected = false
++                lastExpKey = ""
++                updateAppearanceAndContent()
++                mediaController?.transportControls?.sendCustomAction(action, null)
+             }
+         }
+-        btnsRow.addView(prevB, LinearLayout.LayoutParams(dp(44f), dp(44f)))
+-        btnsRow.addView(playB, LinearLayout.LayoutParams(dp(56f), dp(44f)).apply {
+-            setMargins(dp(7f), 0, dp(7f), 0)
++        actionsRow.addView(dislikeB, LinearLayout.LayoutParams(0, dp(44f), 1f))
++        actionsRow.addView(likeB, LinearLayout.LayoutParams(0, dp(44f), 1f).apply {
++            setMargins(dp(10f), 0, 0, 0)
+         })
+-        btnsRow.addView(nextB, LinearLayout.LayoutParams(dp(44f), dp(44f)))
+-        ctrlRow.addView(btnsRow, FrameLayout.LayoutParams(
+-            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER
+-        ))
+-
+-        val mCloseBtn = ImageView(appCtx).apply {
+-            contentDescription = "Скрыть остров"
+-            scaleType = ImageView.ScaleType.CENTER_INSIDE
+-            setPadding(dp(10f), dp(10f), dp(10f), dp(10f))
+-            visibility = View.GONE
+-            setOnClickListener {
+-                it.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+-                dismissIslandManually()
+-            }
+-        }
+-        ctrlRow.addView(mCloseBtn, FrameLayout.LayoutParams(
+-            dp(36f), dp(36f), Gravity.CENTER_VERTICAL or Gravity.START
+-        ))
+-
+         val mSwitchChip = TextView(appCtx).apply {
+             textSize = 11.5f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
++            typeface = blueosTypeface(Typeface.NORMAL)
+             setPadding(dp(10f), dp(6f), dp(10f), dp(6f))
+             visibility = View.GONE
+             setOnClickListener { switchToNextSource() }
+         }
+-        ctrlRow.addView(mSwitchChip, FrameLayout.LayoutParams(
+-            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+-            Gravity.CENTER_VERTICAL or Gravity.END
+-        ))
+-        mBox.addView(ctrlRow, LinearLayout.LayoutParams(
++        actionsRow.addView(mSwitchChip, LinearLayout.LayoutParams(
++            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
++        ).apply { setMargins(dp(10f), 0, 0, 0) })
++        mBox.addView(actionsRow, LinearLayout.LayoutParams(
+             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+-        ))
++        ).apply { topMargin = dp(2f) })
++
++        val mCloseBtn = ImageView(appCtx).apply {
++            contentDescription = "Скрыть остров"
++            visibility = View.GONE
++        }
+ 
+         // --- Unified Timer / Stopwatch / Record / Call Card (matches Music reference geometry) ---
+         val sBox = LinearLayout(appCtx).apply {
+@@ -2706,7 +2716,7 @@ object BlueOSDynamicIsland {
+         }
+         val sTitle = TextView(appCtx).apply {
+             textSize = 17f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
++            typeface = blueosTypeface(Typeface.BOLD)
+             isSingleLine = true
+             ellipsize = TextUtils.TruncateAt.MARQUEE
+             marqueeRepeatLimit = 2
+@@ -2729,7 +2739,7 @@ object BlueOSDynamicIsland {
+         val sRightStatus = FrameLayout(appCtx)
+         val sTime = TextView(appCtx).apply {
+             textSize = 21f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
++            typeface = blueosTypeface(Typeface.BOLD)
+             fontFeatureSettings = "tnum"
+             isSingleLine = true
+             gravity = Gravity.CENTER_VERTICAL or Gravity.END
+@@ -2859,7 +2869,7 @@ object BlueOSDynamicIsland {
+ 
+         val sSwitchChip = TextView(appCtx).apply {
+             textSize = 11.5f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
++            typeface = blueosTypeface(Typeface.NORMAL)
+             isSingleLine = true
+             ellipsize = TextUtils.TruncateAt.END
+             setPadding(dp(10f), dp(6f), dp(10f), dp(6f))
+@@ -2882,7 +2892,7 @@ object BlueOSDynamicIsland {
+         expFallbackIcon = eFallback
+         expTitleText = titleTv
+         expArtistText = artistTv
+-        expEqView = eEq
++        expEqView = null
+         expElapsedText = elapsedTv
+         expTotalText = totalTv
+         expProgressTrack = trackBg
+@@ -2890,7 +2900,10 @@ object BlueOSDynamicIsland {
+         expPrevBtn = prevB
+         expPlayBtn = playB
+         expNextBtn = nextB
+-        expMusicCtrlRow = ctrlRow
++        expActionsRow = actionsRow
++        expLikeBtn = likeB
++        expDislikeBtn = dislikeB
++        expMusicCtrlRow = null
+         expMusicSwitchChip = mSwitchChip
+         expMusicCloseBtn = mCloseBtn
+         expSimpleBox = sBox
+@@ -2934,35 +2947,10 @@ object BlueOSDynamicIsland {
+             override fun onDown(e: MotionEvent): Boolean = true
+ 
+             override fun onSingleTapUp(e: MotionEvent): Boolean {
+-                if (!expanded && allowDoubleTapDismiss()) return false
+                 handleTap(e)
+                 return true
+             }
+ 
+-            override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+-                if (!expanded && allowDoubleTapDismiss()) {
+-                    handleTap(e)
+-                    return true
+-                }
+-                return false
+-            }
+-
+-            override fun onDoubleTap(e: MotionEvent): Boolean {
+-                if (!expanded && allowDoubleTapDismiss()) {
+-                    card.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+-                    dismissIslandManually()
+-                    return true
+-                }
+-                return false
+-            }
+-
+-            override fun onLongPress(e: MotionEvent) {
+-                if (allowLongPressDismiss() && !hiding) {
+-                    card.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+-                    dismissIslandManually()
+-                }
+-            }
+-
+             override fun onFling(
+                 e1: MotionEvent?,
+                 e2: MotionEvent,
+@@ -2973,18 +2961,15 @@ object BlueOSDynamicIsland {
+                 val dx = e2.x - e1.x
+                 val dy = e2.y - e1.y
+                 if (abs(dx) > abs(dy) && abs(dx) > dp(28f)) {
+-                    if (activeSources.size > 1) {
+-                        switchToNextSource(if (dx < 0f) 1 else -1)
+-                        return true
+-                    }
+-                } else if (expanded && dy < -dp(28f)) {
+-                    setExpanded(false)
+-                    return true
+-                } else if (!expanded && allowSwipeUpDismiss() && dy < -dp(24f)) {
+                     card.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+                     dismissIslandManually()
+                     return true
+-                } else if (!expanded && dy > dp(24f)) {
++                }
++                if (expanded && dy < -dp(28f)) {
++                    setExpanded(false)
++                    return true
++                }
++                if (!expanded && dy > dp(24f)) {
+                     setExpanded(true)
+                     return true
+                 }
+@@ -3000,8 +2985,8 @@ object BlueOSDynamicIsland {
+                 return@setOnTouchListener false
+             }
+             if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+-                detector.setIsLongpressEnabled(allowLongPressDismiss())
+-                detector.setOnDoubleTapListener(if (!expanded && allowDoubleTapDismiss()) listener else null)
++                detector.setIsLongpressEnabled(false)
++                detector.setOnDoubleTapListener(null)
+             }
+             detector.onTouchEvent(ev)
+         }
+@@ -3331,7 +3316,6 @@ object BlueOSDynamicIsland {
+ 
+     private fun resetAutoCollapse() {
+         mainHandler.removeCallbacks(autoCollapse)
+-        mainHandler.postDelayed(autoCollapse, 6000L)
+     }
+ 
+     // -------------------------------------------------------------------------
+@@ -3859,10 +3843,17 @@ object BlueOSDynamicIsland {
+                 expTotalText?.setTextColor(t.fg2)
+                 (expProgressTrack?.background as? GradientDrawable)?.setColor(BlueOSSurfaceMaterial.withAlpha(t.fg, 0.18f))
+                 (expProgressFill?.background as? GradientDrawable)?.setColor(t.accent)
+-                (expPrevBtn?.drawable as? IslandGlyphDrawable)?.setColor(t.fg)
+-                (expNextBtn?.drawable as? IslandGlyphDrawable)?.setColor(t.fg)
+-                (expPlayBtn?.background as? GradientDrawable)?.setColor(t.accent)
+-                (expPlayBtn?.drawable as? IslandGlyphDrawable)?.setColor(t.onAccent)
++                expPrevBtn?.recolor(t.fg, BlueOSSurfaceMaterial.withAlpha(t.fg, 0.06f))
++                expNextBtn?.recolor(t.fg, BlueOSSurfaceMaterial.withAlpha(t.fg, 0.06f))
++                expPlayBtn?.recolor(t.onAccent, t.accent)
++                expDislikeBtn?.recolor(
++                    if (mediaDislikeSelected) t.onAccent else t.fg,
++                    if (mediaDislikeSelected) t.accent else BlueOSSurfaceMaterial.withAlpha(t.fg, 0.12f)
++                )
++                expLikeBtn?.recolor(
++                    if (mediaLikeSelected) t.onAccent else t.fg,
++                    if (mediaLikeSelected) t.accent else BlueOSSurfaceMaterial.withAlpha(t.fg, 0.12f)
++                )
+                 expMusicSwitchChip?.let {
+                     it.setTextColor(t.fg)
+                     (it.background as? GradientDrawable)?.setColor(BlueOSSurfaceMaterial.withAlpha(t.fg, 0.12f))
+@@ -4230,7 +4221,7 @@ object BlueOSDynamicIsland {
+         if (expanded) {
+             val expCallSig = callActivity()?.let { "${it.key}:${it.callerName}:${it.subtitle}:${it.incoming}:${it.baseElapsed != null}:${it.avatar != null}:${it.actions.joinToString(",") { a -> a.label }}" }.orEmpty()
+             val expClockSig = clockActivity()?.let { "${it.source}:${it.title}:${it.expired}:${it.frozenMs != null}:${it.actions.joinToString(",") { a -> a.title }}" }.orEmpty()
+-            val expKey = "${nextSource()}|$activeSource|$style|${dismissMode()}|$mediaPlaying|$mediaArtVersion|$mediaTitle|$mediaArtist|$mediaDurationMs|$recording|${isRecordCountdown()}|$expCallSig|$expClockSig|${activeSources.size}|${theme.fg}|${theme.accent}|${theme.artBorder}|${theme.isLight}"
++            val expKey = "${nextSource()}|$activeSource|$style|$mediaPlaying|$mediaArtVersion|$mediaTitle|$mediaArtist|$mediaDurationMs|$mediaLikeAction|$mediaDislikeAction|$mediaLikeSelected|$mediaDislikeSelected|$recording|${isRecordCountdown()}|$expCallSig|$expClockSig|${activeSources.size}|${theme.fg}|${theme.accent}|${theme.artBorder}|${theme.isLight}"
+             if (expKey != lastExpKey) {
+                 lastExpKey = expKey
+                 if (activeSource == Source.MUSIC) {
+@@ -4278,15 +4269,36 @@ object BlueOSDynamicIsland {
+                         cornerRadius = dpf(2f)
+                         setColor(theme.accent)
+                     }
+-                    expPrevBtn?.setImageDrawable(IslandGlyphDrawable(Glyph.PREV, theme.fg))
+-                    expNextBtn?.setImageDrawable(IslandGlyphDrawable(Glyph.NEXT, theme.fg))
+-                    expPlayBtn?.background = GradientDrawable().apply {
+-                        cornerRadius = dpf(21f)
+-                        setColor(theme.accent)
++                    val hasLike = mediaLikeAction != null
++                    val hasDislike = mediaDislikeAction != null
++                    expActionsRow?.visibility = if (hasLike || hasDislike) View.VISIBLE else View.GONE
++                    val actionBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.12f)
++                    expDislikeBtn?.apply {
++                        visibility = if (hasDislike) View.VISIBLE else View.GONE
++                        if (hasDislike) bindIconAndText(
++                            Glyph.THUMB_DOWN, islandActionLabel("dislike"),
++                            if (mediaDislikeSelected) theme.onAccent else theme.fg,
++                            if (mediaDislikeSelected) theme.accent else actionBg,
++                            iconDp = 15f, padHDp = 12f, desc = islandActionLabel("dislike"), weight = 1f
++                        )
+                     }
+-                    expPlayBtn?.contentDescription = if (mediaPlaying) "Пауза" else "Продолжить"
+-                    expPlayBtn?.setImageDrawable(
+-                        IslandGlyphDrawable(if (mediaPlaying) Glyph.PAUSE else Glyph.PLAY, theme.onAccent)
++                    expLikeBtn?.apply {
++                        visibility = if (hasLike) View.VISIBLE else View.GONE
++                        if (hasLike) bindIconAndText(
++                            Glyph.THUMB_UP, islandActionLabel("like"),
++                            if (mediaLikeSelected) theme.onAccent else theme.fg,
++                            if (mediaLikeSelected) theme.accent else actionBg,
++                            iconDp = 15f, padHDp = 12f, desc = islandActionLabel("like"), weight = 1f
++                        )
++                    }
++                    val transportBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.06f)
++                    expPrevBtn?.bindIconOnly(Glyph.PREV, theme.fg, transportBg, widthDp = 40f, iconDp = 20f, desc = "Предыдущий трек")
++                    expNextBtn?.bindIconOnly(Glyph.NEXT, theme.fg, transportBg, widthDp = 40f, iconDp = 20f, desc = "Следующий трек")
++                    expPlayBtn?.bindIconOnly(
++                        if (mediaPlaying) Glyph.PAUSE else Glyph.PLAY,
++                        theme.onAccent, theme.accent,
++                        widthDp = 44f, iconDp = 21f,
++                        desc = if (mediaPlaying) "Пауза" else "Продолжить"
+                     )
+                     bindSwitchChip(expMusicSwitchChip, theme)
+                     expMusicCloseBtn?.apply {
+@@ -5230,7 +5242,7 @@ object BlueOSDynamicIsland {
+             textSize = TypedValue.applyDimension(
+                 TypedValue.COMPLEX_UNIT_SP, 11.5f, context.resources.displayMetrics
+             )
+-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
++            typeface = blueosTypeface(Typeface.NORMAL)
+         }
+         private val gapPx = 28f * density
+         private val speedPxPerSec = 28f * density
+@@ -5429,6 +5441,37 @@ object BlueOSDynamicIsland {
+         }
+     }
+     // -------------------------------------------------------------------------
++    private fun islandActionLabel(kind: String): String {
++        val lang = java.util.Locale.getDefault().language
++        val like = kind == "like"
++        return when (lang) {
++            "ru" -> if (like) "Нравится" else "Не нравится"
++            "uk" -> if (like) "Подобається" else "Не подобається"
++            "be" -> if (like) "Падабаецца" else "Не падабаецца"
++            "kk" -> if (like) "Ұнайды" else "Ұнамайды"
++            "de" -> if (like) "Gefällt mir" else "Gefällt mir nicht"
++            "fr" -> if (like) "J'aime" else "Je n'aime pas"
++            "es" -> if (like) "Me gusta" else "No me gusta"
++            "it" -> if (like) "Mi piace" else "Non mi piace"
++            "pt" -> if (like) "Gostei" else "Não gostei"
++            "pl" -> if (like) "Lubię to" else "Nie lubię tego"
++            "tr" -> if (like) "Beğen" else "Beğenme"
++            "zh" -> if (like) "喜欢" else "不喜欢"
++            "ja" -> if (like) "高評価" else "低評価"
++            "ko" -> if (like) "좋아요" else "싫어요"
++            "ar" -> if (like) "أعجبني" else "لم يعجبني"
++            "hi" -> if (like) "पसंद है" else "पसंद नहीं है"
++            "id" -> if (like) "Suka" else "Tidak suka"
++            "vi" -> if (like) "Thích" else "Không thích"
++            "th" -> if (like) "ถูกใจ" else "ไม่ถูกใจ"
++            "nl" -> if (like) "Leuk" else "Niet leuk"
++            "cs" -> if (like) "Líbí se mi" else "Nelíbí se mi"
++            "ro" -> if (like) "Îmi place" else "Nu-mi place"
++            "el" -> if (like) "Μου αρέσει" else "Δεν μου αρέσει"
++            else -> if (like) "Like" else "Dislike"
++        }
++    }
++
+     // Vector Glyphs
+     // -------------------------------------------------------------------------
+ 
+@@ -5591,6 +5634,42 @@ object BlueOSDynamicIsland {
+                     canvas.drawLine(cx - d, cy - d, cx + d, cy + d, strokePaint)
+                     canvas.drawLine(cx + d, cy - d, cx - d, cy + d, strokePaint)
+                 }
++                Glyph.THUMB_UP -> {
++                    val s = r / 11.5f
++                    fun px(v: Float) = cx + (v - 12f) * s
++                    fun py(v: Float) = cy + (v - 12f) * s
++                    path.reset()
++                    path.moveTo(px(1f), py(21f)); path.lineTo(px(5f), py(21f)); path.lineTo(px(5f), py(9f)); path.lineTo(px(1f), py(9f)); path.close()
++                    path.moveTo(px(23f), py(10f))
++                    path.cubicTo(px(23f), py(8.9f), px(22.1f), py(8f), px(21f), py(8f))
++                    path.lineTo(px(14.69f), py(8f)); path.lineTo(px(15.64f), py(3.43f)); path.lineTo(px(15.67f), py(3.11f))
++                    path.cubicTo(px(15.67f), py(2.7f), px(15.5f), py(2.32f), px(15.23f), py(2.05f))
++                    path.lineTo(px(14.17f), py(1f)); path.lineTo(px(7.59f), py(7.59f))
++                    path.cubicTo(px(7.22f), py(7.95f), px(7f), py(8.45f), px(7f), py(9f))
++                    path.lineTo(px(7f), py(19f)); path.cubicTo(px(7f), py(20.1f), px(7.9f), py(21f), px(9f), py(21f))
++                    path.lineTo(px(18f), py(21f))
++                    path.cubicTo(px(18.83f), py(21f), px(19.54f), py(20.5f), px(19.84f), py(19.78f))
++                    path.lineTo(px(22.86f), py(12.73f))
++                    path.cubicTo(px(22.95f), py(12.5f), px(23f), py(12.26f), px(23f), py(12f)); path.close()
++                    canvas.drawPath(path, fillPaint)
++                }
++                Glyph.THUMB_DOWN -> {
++                    val s = r / 11.5f
++                    fun px(v: Float) = cx + (v - 12f) * s
++                    fun py(v: Float) = cy + (v - 12f) * s
++                    path.reset()
++                    path.moveTo(px(15f), py(3f)); path.lineTo(px(6f), py(3f))
++                    path.cubicTo(px(5.17f), py(3f), px(4.46f), py(3.5f), px(4.16f), py(4.22f))
++                    path.lineTo(px(1.14f), py(11.27f)); path.cubicTo(px(1.05f), py(11.5f), px(1f), py(11.74f), px(1f), py(12f))
++                    path.lineTo(px(1f), py(14f)); path.cubicTo(px(1f), py(15.1f), px(1.9f), py(16f), px(3f), py(16f))
++                    path.lineTo(px(9.31f), py(16f)); path.lineTo(px(8.36f), py(20.57f)); path.lineTo(px(8.33f), py(20.89f))
++                    path.cubicTo(px(8.33f), py(21.3f), px(8.5f), py(21.68f), px(8.77f), py(21.95f))
++                    path.lineTo(px(9.83f), py(23f)); path.lineTo(px(16.41f), py(16.41f))
++                    path.cubicTo(px(16.77f), py(16.05f), px(17f), py(15.55f), px(17f), py(15f))
++                    path.lineTo(px(17f), py(5f)); path.cubicTo(px(17f), py(3.9f), px(16.1f), py(3f), px(15f), py(3f)); path.close()
++                    path.moveTo(px(19f), py(3f)); path.lineTo(px(23f), py(3f)); path.lineTo(px(23f), py(15f)); path.lineTo(px(19f), py(15f)); path.close()
++                    canvas.drawPath(path, fillPaint)
++                }
+             }
+         }
+ 
+@@ -5611,20 +5690,69 @@ object BlueOSDynamicIsland {
+         }
+         private val labelView = TextView(context).apply {
+             textSize = 13f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
++            typeface = blueosTypeface(Typeface.NORMAL)
+             isSingleLine = true
+             ellipsize = TextUtils.TruncateAt.END
+             gravity = Gravity.CENTER
+             visibility = View.GONE
+         }
++        private var pressAnimator: ValueAnimator? = null
+ 
+         init {
+             orientation = HORIZONTAL
+             gravity = Gravity.CENTER
++            isClickable = true
+             addView(iconView, LayoutParams(dp(20f), dp(20f)))
+             addView(labelView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
+         }
+ 
++        override fun onTouchEvent(event: MotionEvent): Boolean {
++            when (event.actionMasked) {
++                MotionEvent.ACTION_DOWN -> {
++                    animatePress(true)
++                    performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
++                }
++                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> animatePress(false)
++            }
++            return super.onTouchEvent(event)
++        }
++
++        override fun onDetachedFromWindow() {
++            pressAnimator?.cancel()
++            pressAnimator = null
++            scaleX = 1f
++            scaleY = 1f
++            super.onDetachedFromWindow()
++        }
++
++        private fun animatePress(down: Boolean) {
++            pressAnimator?.cancel()
++            val target = if (down) 0.90f else 1f
++            val animator = ValueAnimator.ofFloat(scaleX, target)
++            animator.duration = if (down) 85L else 280L
++            animator.interpolator = if (down) DecelerateInterpolator(1.6f) else OvershootInterpolator(0.45f)
++            animator.addUpdateListener {
++                val v = it.animatedValue as Float
++                scaleX = v
++                scaleY = v
++            }
++            pressAnimator = animator
++            animator.start()
++        }
++
++        private fun applyRipple(fgColor: Int) {
++            val mask = GradientDrawable().apply {
++                setShape(GradientDrawable.RECTANGLE)
++                cornerRadius = dpf(22f)
++                setColor(Color.WHITE)
++            }
++            foreground = RippleDrawable(
++                ColorStateList.valueOf(BlueOSSurfaceMaterial.withAlpha(fgColor, 0.24f)),
++                null,
++                mask
++            )
++        }
++
+         fun bindIconOnly(glyph: Glyph, fgColor: Int, bgColor: Int, widthDp: Float, iconDp: Float = 20f, desc: CharSequence?) {
+             contentDescription = desc
+             iconView.visibility = View.VISIBLE
+@@ -5638,11 +5766,12 @@ object BlueOSDynamicIsland {
+             iconView.setImageDrawable(IslandGlyphDrawable(glyph, fgColor))
+             setPadding(0, 0, 0, 0)
+             minimumWidth = dp(widthDp)
+-            (layoutParams as? LayoutParams)?.width = dp(widthDp)
++            (layoutParams as? LinearLayout.LayoutParams)?.width = dp(widthDp)
+             background = GradientDrawable().apply {
+                 cornerRadius = dpf(22f)
+                 setColor(bgColor)
+             }
++            applyRipple(fgColor)
+             requestLayout()
+         }
+ 
+@@ -5654,6 +5783,7 @@ object BlueOSDynamicIsland {
+             iconDp: Float = 15f,
+             padHDp: Float = 18f,
+             desc: CharSequence? = text,
++            weight: Float? = null,
+         ) {
+             contentDescription = desc
+             iconView.visibility = View.VISIBLE
+@@ -5670,11 +5800,15 @@ object BlueOSDynamicIsland {
+             labelView.maxWidth = dp(96f)
+             setPadding(dp(padHDp), 0, dp(padHDp), 0)
+             minimumWidth = dp(88f)
+-            (layoutParams as? LayoutParams)?.width = LayoutParams.WRAP_CONTENT
++            (layoutParams as? LinearLayout.LayoutParams)?.apply {
++                width = if (weight != null) 0 else LinearLayout.LayoutParams.WRAP_CONTENT
++                this.weight = weight ?: 0f
++            }
+             background = GradientDrawable().apply {
+                 cornerRadius = dpf(22f)
+                 setColor(bgColor)
+             }
++            applyRipple(fgColor)
+             requestLayout()
+         }
+ 
+@@ -5695,11 +5829,12 @@ object BlueOSDynamicIsland {
+             labelView.maxWidth = dp(maxTextDp)
+             setPadding(dp(padHDp), 0, dp(padHDp), 0)
+             minimumWidth = dp(minWDp)
+-            (layoutParams as? LayoutParams)?.width = LayoutParams.WRAP_CONTENT
++            (layoutParams as? LinearLayout.LayoutParams)?.width = LinearLayout.LayoutParams.WRAP_CONTENT
+             background = GradientDrawable().apply {
+                 cornerRadius = dpf(22f)
+                 setColor(bgColor)
+             }
++            applyRipple(fgColor)
+             requestLayout()
+         }
+ 
+@@ -5707,6 +5842,7 @@ object BlueOSDynamicIsland {
+             (iconView.drawable as? IslandGlyphDrawable)?.setColor(fgColor)
+             labelView.setTextColor(fgColor)
+             (background as? GradientDrawable)?.setColor(bgColor)
++            applyRipple(fgColor)
+         }
+     }
+ 
+@@ -5742,7 +5878,7 @@ object BlueOSDynamicIsland {
+         }
+         private val timerText = TextView(ctx).apply {
+             textSize = 12f
+-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
++            typeface = blueosTypeface(Typeface.NORMAL)
+             fontFeatureSettings = "tnum"
+             isSingleLine = true
+             gravity = Gravity.CENTER_VERTICAL or Gravity.END

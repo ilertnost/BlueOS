@@ -1,0 +1,172 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ilertnost <ilamoiseev757@gmail.com>
+Date: Sun, 20 Dec 2026 22:44:36 +0300
+Subject: [PATCH] BlueOS: SystemUI: keep status bar icons visible around the
+ dynamic island
+
+Change-Id: Ifc342fb7578766cecb6134b03303666ab941226c
+---
+ .../statusbar/phone/PhoneStatusBarView.java   | 62 +++++++++----------
+ .../statusbar/phone/StatusIconContainer.java  | 37 ++++++-----
+ 2 files changed, 54 insertions(+), 45 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
+index 60ea982e0752..de1ef84fa80a 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
+@@ -83,9 +83,17 @@ public class PhoneStatusBarView extends FrameLayout {
+      * Draw this many pixels into the left/right side of the cutout to optimally use the space
+      */
+     private int mCutoutSideNudge = 0;
++    private boolean mIslandUpdatePosted;
++    private final Runnable mRunIslandUpdate = () -> {
++        mIslandUpdatePosted = false;
++        if (isAttachedToWindow()) {
++            updateCutoutLocation();
++        }
++    };
+     private final Runnable mBlueOSIslandListener = () -> {
+-        updateCutoutLocation();
+-        requestLayout();
++        if (mIslandUpdatePosted || !isAttachedToWindow()) return;
++        mIslandUpdatePosted = true;
++        postOnAnimation(mRunIslandUpdate);
+     };
+ 
+     public PhoneStatusBarView(Context context, AttributeSet attrs) {
+@@ -160,6 +168,8 @@ public class PhoneStatusBarView extends FrameLayout {
+     protected void onDetachedFromWindow() {
+         com.android.systemui.blueos.media.BlueOSDynamicIsland.removeStatusBarWidthListener(
+                 mBlueOSIslandListener);
++        removeCallbacks(mRunIslandUpdate);
++        mIslandUpdatePosted = false;
+         super.onDetachedFromWindow();
+         mDisplayCutout = null;
+     }
+@@ -387,47 +397,37 @@ public class PhoneStatusBarView extends FrameLayout {
+ 
+         if (mDisplayCutout == null || mDisplayCutout.isEmpty() || hasCornerCutout) {
+             if (islandLeft + islandRight > 0) {
+-                mCutoutSpace.setVisibility(View.VISIBLE);
+-                LinearLayout.LayoutParams lp =
+-                        (LinearLayout.LayoutParams) mCutoutSpace.getLayoutParams();
+-                lp.width = islandLeft + islandRight;
+-                lp.height = mStatusBarHeight > 0
++                if (mCutoutSpace.getVisibility() != View.VISIBLE) {
++                    mCutoutSpace.setVisibility(View.VISIBLE);
++                }
++                int height = mStatusBarHeight > 0
+                         ? mStatusBarHeight
+                         : ViewGroup.LayoutParams.MATCH_PARENT;
+-                mCutoutSpace.setLayoutParams(lp);
+-                if (islandLeft != islandRight) {
+-                    applyAsymmetricWeights(getWidth() / 2, islandLeft, islandRight);
+-                } else {
+-                    applySideWeights(1f, 1f);
+-                }
+-            } else {
++                updateCutoutSpaceSize(islandLeft + islandRight, height);
++            } else if (mCutoutSpace.getVisibility() != View.GONE) {
+                 mCutoutSpace.setVisibility(View.GONE);
+-                applySideWeights(1f, 1f);
+             }
++            applySideWeights(1f, 1f);
+             return;
+         }
+ 
+-        mCutoutSpace.setVisibility(View.VISIBLE);
+-        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mCutoutSpace.getLayoutParams();
+-
++        if (mCutoutSpace.getVisibility() != View.VISIBLE) {
++            mCutoutSpace.setVisibility(View.VISIBLE);
++        }
+         Rect bounds = mDisplayCutout.getBoundingRectTop();
+ 
+         bounds.left = bounds.left + mCutoutSideNudge;
+         bounds.right = bounds.right - mCutoutSideNudge;
+-        int baseHalf = (bounds.width() + 1) / 2;
+-        int effLeft = Math.max(baseHalf, islandLeft);
+-        // Keep the end side at the physical cutout width. The island's right wing only
+-        // overlays the empty gap before the right-aligned system icons; reserving the
+-        // whole wing here squeezes those icons off (including the SIM indicators).
+-        int effRight = baseHalf;
+-        lp.width = effLeft + effRight;
+-        lp.height = bounds.height();
++        updateCutoutSpaceSize(Math.max(bounds.width(), islandLeft + islandRight), bounds.height());
++        applySideWeights(1f, 1f);
++    }
++
++    private void updateCutoutSpaceSize(int width, int height) {
++        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mCutoutSpace.getLayoutParams();
++        if (lp.width == width && lp.height == height) return;
++        lp.width = width;
++        lp.height = height;
+         mCutoutSpace.setLayoutParams(lp);
+-        if (effLeft != effRight) {
+-            applyAsymmetricWeights(bounds.centerX(), effLeft, effRight);
+-        } else {
+-            applySideWeights(1f, 1f);
+-        }
+     }
+ 
+     private void applyAsymmetricWeights(int cutoutCenterX, int effLeft, int effRight) {
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusIconContainer.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusIconContainer.java
+index e02051df38cb..82b793934d23 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusIconContainer.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusIconContainer.java
+@@ -361,32 +361,41 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
+         mUnderflowStart = (int) Math.max(contentStart, width - getPaddingEnd() - mUnderflowWidth);
+         int visible = 0;
+         int firstUnderflowIndex = -1;
++        float firstVisibleX = Float.MAX_VALUE;
+         for (int i = totalVisible - 1; i >= 0; i--) {
+             StatusIconState state = mLayoutStates.get(i);
+-            // Allow room for underflow if we found we need it in onMeasure
+-            if ((mNeedsUnderflow && (state.getXTranslation() < (contentStart + mUnderflowWidth)))
++            if ((mNeedsUnderflow && (state.getXTranslation() < contentStart))
+                     || (mShouldRestrictIcons && (visible >= maxVisible))) {
+                 firstUnderflowIndex = i;
+                 break;
+             }
+             mUnderflowStart = (int) Math.max(
+                     contentStart, state.getXTranslation() - mUnderflowWidth - mIconSpacing);
++            firstVisibleX = state.getXTranslation();
+             visible++;
+         }
+ 
+         if (firstUnderflowIndex != -1) {
+-            int totalDots = 0;
+-            int dotWidth = mStaticDotDiameter + mDotPadding;
+-            int dotOffset = mUnderflowStart + mUnderflowWidth - mIconDotFrameWidth;
+-            for (int i = firstUnderflowIndex; i >= 0; i--) {
+-                StatusIconState state = mLayoutStates.get(i);
+-                if (totalDots < MAX_DOTS) {
+-                    state.setXTranslation(dotOffset);
+-                    state.visibleState = STATE_DOT;
+-                    dotOffset -= dotWidth;
+-                    totalDots++;
+-                } else {
+-                    state.visibleState = STATE_HIDDEN;
++            boolean dotFits = visible == 0
++                    || firstVisibleX >= contentStart + mUnderflowWidth + mIconSpacing;
++            if (dotFits) {
++                int totalDots = 0;
++                int dotWidth = mStaticDotDiameter + mDotPadding;
++                int dotOffset = mUnderflowStart + mUnderflowWidth - mIconDotFrameWidth;
++                for (int i = firstUnderflowIndex; i >= 0; i--) {
++                    StatusIconState state = mLayoutStates.get(i);
++                    if (totalDots < MAX_DOTS) {
++                        state.setXTranslation(dotOffset);
++                        state.visibleState = STATE_DOT;
++                        dotOffset -= dotWidth;
++                        totalDots++;
++                    } else {
++                        state.visibleState = STATE_HIDDEN;
++                    }
++                }
++            } else {
++                for (int i = firstUnderflowIndex; i >= 0; i--) {
++                    mLayoutStates.get(i).visibleState = STATE_HIDDEN;
+                 }
+             }
+         }

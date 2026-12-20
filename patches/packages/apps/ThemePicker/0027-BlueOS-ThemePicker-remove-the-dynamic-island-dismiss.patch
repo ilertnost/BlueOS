@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ilertnost <ilamoiseev757@gmail.com>
+Date: Sun, 20 Dec 2026 22:44:36 +0300
+Subject: [PATCH] BlueOS: ThemePicker: remove the dynamic island dismiss modes
+
+Change-Id: Id19a7ae95c0c52060faba3ee860cd76eddc308fd
+---
+ .../customization/blueos/BlueOSSettingsActivity.kt    | 11 -----------
+ 1 file changed, 11 deletions(-)
+
+diff --git a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
+index c2a13ac0..d3227ec5 100644
+--- a/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
++++ b/src/com/android/customization/blueos/BlueOSSettingsActivity.kt
+@@ -768,17 +768,6 @@ class BlueOSSettingsActivity : Activity() {
+             Item.Sw(K.ISLAND_RECORD, R.string.blueos_s_island_record, R.string.blueos_s_island_record_d, dep = onIsland, hide = true),
+             Item.Sw(K.ISLAND_TIMER, R.string.blueos_s_island_timer, R.string.blueos_s_island_timer_d, dep = onIsland, hide = true),
+             Item.Sw(K.ISLAND_MUSIC, R.string.blueos_s_island_music, R.string.blueos_s_island_music_d, dep = onIsland, hide = true),
+-            Item.Header(R.string.blueos_s_h_island_dismiss, dep = onIsland),
+-            Item.Choice(K.ISLAND_DISMISS, R.string.blueos_s_c_island_dismiss, listOf(
+-                R.string.blueos_s_island_dismiss_both to K.ISLAND_DISMISS_BUTTON_AND_HOLD,
+-                R.string.blueos_s_island_dismiss_button to K.ISLAND_DISMISS_BUTTON,
+-                R.string.blueos_s_island_dismiss_hold to K.ISLAND_DISMISS_LONG_PRESS,
+-                R.string.blueos_s_island_dismiss_swipe to K.ISLAND_DISMISS_SWIPE_UP,
+-                R.string.blueos_s_island_dismiss_double_tap to K.ISLAND_DISMISS_DOUBLE_TAP,
+-                R.string.blueos_s_island_dismiss_off to K.ISLAND_DISMISS_OFF,
+-            ), dep = onIsland, hide = true),
+-            Item.Info(R.string.blueos_s_island_dismiss_hint, R.string.blueos_s_island_dismiss_hint_d,
+-                dep = { onIsland() && int(K.ISLAND_DISMISS) != K.ISLAND_DISMISS_OFF }, hide = true),
+             Item.Sw(K.ISLAND_LOCK, R.string.blueos_s_island_lock, R.string.blueos_s_island_lock_d, dep = onIsland, hide = true),
+             Item.Sw(K.ISLAND_HIDE_LOBBY, R.string.blueos_s_island_hide_lobby, R.string.blueos_s_island_hide_lobby_d, dep = onIsland, hide = true),
+             Item.Choice(K.ISLAND_SHADE, R.string.blueos_s_c_island_shade, listOf(
