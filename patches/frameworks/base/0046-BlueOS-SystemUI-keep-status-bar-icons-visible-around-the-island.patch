@@ -81,31 +81,21 @@ index 5946657a214b..c0c24f3ca5b9 100644
              _suppressedStatusBarFlow.value = SuppressedStatusBarState()
          } else {
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
-index be80fa723a86..b35bceefcf13 100644
+index be80fa723a86..60ea982e0752 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
-@@ -416,7 +416,7 @@ public class PhoneStatusBarView extends FrameLayout {
+@@ -416,7 +416,10 @@ public class PhoneStatusBarView extends FrameLayout {
          bounds.right = bounds.right - mCutoutSideNudge;
          int baseHalf = (bounds.width() + 1) / 2;
          int effLeft = Math.max(baseHalf, islandLeft);
 -        int effRight = Math.max(baseHalf, islandRight);
++        // Keep the end side at the physical cutout width. The island's right wing only
++        // overlays the empty gap before the right-aligned system icons; reserving the
++        // whole wing here squeezes those icons off (including the SIM indicators).
 +        int effRight = baseHalf;
          lp.width = effLeft + effRight;
          lp.height = bounds.height();
          mCutoutSpace.setLayoutParams(lp);
-@@ -425,6 +425,15 @@ public class PhoneStatusBarView extends FrameLayout {
-         } else {
-             applySideWeights(1f, 1f);
-         }
-+        int clipLeft = Math.max(0, islandRight - baseHalf);
-+        if (mEndSideContainer != null) {
-+            if (clipLeft > 0 && mEndSideContainer.getWidth() > 0) {
-+                mEndSideContainer.setClipBounds(new Rect(
-+                        clipLeft, 0, mEndSideContainer.getWidth(), mEndSideContainer.getHeight()));
-+            } else {
-+                mEndSideContainer.setClipBounds(null);
-+            }
-+        }
-     }
- 
-     private void applyAsymmetricWeights(int cutoutCenterX, int effLeft, int effRight) {
+-- 
+2.56.1
+
