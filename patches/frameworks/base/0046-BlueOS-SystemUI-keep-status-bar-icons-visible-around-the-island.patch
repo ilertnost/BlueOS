@@ -1,0 +1,101 @@
+From 7f9c6c4e1b52b90d83334a581bcb28a0098ed840 Mon Sep 17 00:00:00 2001
+From: ilertnost <ilamoiseev757@gmail.com>
+Date: Sun, 20 Dec 2026 17:26:17 +0300
+Subject: [PATCH] BlueOS: Keep status bar icons visible around the dynamic
+ island and hide the island when its app is in front
+
+Change-Id: I67fe9107e91651bf9953c205da8831d8b64c77a9
+---
+ .../systemui/blueos/media/BlueOSMediaGlass.kt | 45 ++++++++++++++++++-
+ .../statusbar/phone/PhoneStatusBarView.java   |  5 ++-
+ 2 files changed, 48 insertions(+), 2 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
+index 5946657a214b..c0c24f3ca5b9 100644
+--- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
++++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
+@@ -448,7 +448,9 @@ object BlueOSDynamicIsland {
+         }
+     }
+     private val taskChangeListener = Runnable {
+-        if (!started || root == null || hiding || !awake || dozing || !isDynamicStyle()) return@Runnable
++        if (!started) return@Runnable
++        mainHandler.post { if (started) syncState() }
++        if (root == null || hiding || !awake || dozing || !isDynamicStyle()) return@Runnable
+         lastBgKey = ""
+         updateAppearanceAndContent()
+         mainHandler.removeCallbacks(taskSampleBurst1)
+@@ -1407,6 +1409,39 @@ object BlueOSDynamicIsland {
+         restoreRoot = null
+     }
+ 
++    private fun islandParentPackages(underlying: List<Source>): Set<String> {
++        val pkgs = HashSet<String>()
++        if (Source.MUSIC in underlying) {
++            mediaController?.packageName?.takeIf { it.isNotEmpty() }?.let { pkgs.add(it) }
++        }
++        if (Source.TIMER in underlying || Source.STOPWATCH in underlying) {
++            clocks.values.forEach { c ->
++                if (c.userId == foregroundUser && c.source in underlying) {
++                    c.pkg.takeIf { it.isNotEmpty() }?.let { pkgs.add(it) }
++                    c.open?.creatorPackage?.takeIf { it.isNotEmpty() }?.let { pkgs.add(it) }
++                }
++            }
++        }
++        if (Source.CALL in underlying) {
++            calls.values.forEach { c ->
++                if (c.userId == foregroundUser) {
++                    c.pkg.takeIf { it.isNotEmpty() }?.let { pkgs.add(it) }
++                    c.open?.creatorPackage?.takeIf { it.isNotEmpty() }?.let { pkgs.add(it) }
++                }
++            }
++        }
++        return pkgs
++    }
++
++    private fun isParentAppInForeground(underlying: List<Source>): Boolean {
++        val parents = islandParentPackages(underlying)
++        if (parents.isEmpty()) return false
++        val top = runCatching {
++            android.app.ActivityTaskManager.getService()?.focusedRootTaskInfo?.topActivity?.packageName
++        }.getOrNull()
++        return top != null && top in parents && top != appCtx.packageName
++    }
++
+     private fun resolveActiveSources() {
+         val cr = appCtx.contentResolver
+         val islandOn = K.on(cr, K.ISLAND_ON)
+@@ -1513,6 +1548,14 @@ object BlueOSDynamicIsland {
+         lastUnderlyingNonMusicSources = nonMusic
+         lastHadExpiredTimer = hasExpiredTimer
+ 
++        if (underlying.isNotEmpty() && isParentAppInForeground(underlying)) {
++            activeSource = Source.NONE
++            _suppressedStatusBarFlow.value = SuppressedStatusBarState()
++            updateShadeHeaderShift(0)
++            syncRestoreOverlay(false)
++            return
++        }
++
+         if (manualHidden || (autoHideLand && landscapeAutoHidden)) {
+             _suppressedStatusBarFlow.value = SuppressedStatusBarState()
+         } else {
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
+index be80fa723a86..60ea982e0752 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBarView.java
+@@ -416,7 +416,10 @@ public class PhoneStatusBarView extends FrameLayout {
+         bounds.right = bounds.right - mCutoutSideNudge;
+         int baseHalf = (bounds.width() + 1) / 2;
+         int effLeft = Math.max(baseHalf, islandLeft);
+-        int effRight = Math.max(baseHalf, islandRight);
++        // Keep the end side at the physical cutout width. The island's right wing only
++        // overlays the empty gap before the right-aligned system icons; reserving the
++        // whole wing here squeezes those icons off (including the SIM indicators).
++        int effRight = baseHalf;
+         lp.width = effLeft + effRight;
+         lp.height = bounds.height();
+         mCutoutSpace.setLayoutParams(lp);
+-- 
+2.56.1
+
