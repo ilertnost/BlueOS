@@ -1,222 +1,188 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ilertnost <ilamoiseev757@gmail.com>
-Date: Wed, 23 Dec 2026 02:05:00 +0300
+Date: Wed, 23 Dec 2026 18:31:08 +0300
 Subject: [PATCH] BlueOS: SystemUI: refine dynamic island media controls and
  motion
 
-Theme-tinted glass surface with the cover accent kept in the theme tone;
-play/pause morph 56x38 <-> 46x38 with shifting neighbours on spatial
-springs; 36 dp like/dislike with effects-spring colours; tap/drag seek
-with an 11 dp thumb; one-way title/artist marquee with a 5 s rest.
+Rebuilt against the shipped BlueOS 1.1 dada 20261220 build: the lost
+change was recovered from the decompiled SystemUI of that OTA and
+re-checked against blueos_island_* behaviour.
 
-Change-Id: I382fbb0ad92f698de7cd82635c2a2b09281fd654
+WARNING: this is a reconstruction from the decompiled 20261220 build,
+not the original lost commit; it has not been runtime-tested on device.
+
+Change-Id: Ie1dfc12e0a938f8a5d10cb33c7d41328f9c4af06
 ---
- .../systemui/blueos/media/BlueOSMediaGlass.kt      | 614 ++++++++++++++++++---
- 1 file changed, 535 insertions(+), 79 deletions(-)
+ .../systemui/blueos/media/BlueOSMediaGlass.kt | 448 +++++++++++++++---
+ 1 file changed, 376 insertions(+), 72 deletions(-)
 
 diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
-index 7827f5d5e4a7..9afa92693a05 100644
+index 7827f5d5e4a7..5243225fba45 100644
 --- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
 +++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
-@@ -276,6 +276,10 @@ object BlueOSDynamicIsland {
+@@ -276,6 +276,7 @@ object BlueOSDynamicIsland {
      private var expTotalText: TextView? = null
      private var expProgressTrack: View? = null
      private var expProgressFill: View? = null
 +    private var expProgressThumb: View? = null
-+    private var expSeekDragging = false
-+    private var expSeekPreviewMs = 0L
-+    private var expSeekThumbScale: SpringValue? = null
      private var expPrevBtn: IslandPillButton? = null
      private var expPlayBtn: IslandPillButton? = null
      private var expNextBtn: IslandPillButton? = null
-@@ -516,6 +520,75 @@ object BlueOSDynamicIsland {
+@@ -370,6 +371,7 @@ object BlueOSDynamicIsland {
+     private var mediaDislikeAction: String? = null
+     private var mediaLikeSelected = false
+     private var mediaDislikeSelected = false
++    private var mediaScrubbing = false
+ 
+     private var foregroundUser = 0
+     private data class ClockActivity(
+@@ -480,6 +482,7 @@ object BlueOSDynamicIsland {
+     private var lastBlurKey = ""
+     private var lastCompactKey = ""
+     private var lastExpKey = ""
++    private var lastExpMusicPlaying: Boolean? = null
+     private var lastTimerDisplay = ""
+     private var lastCompactWide = false
+     private var displayedTheme: IslandTheme? = null
+@@ -516,6 +519,22 @@ object BlueOSDynamicIsland {
          }
      }
  
-+    /**
-+     * M3E-style spring (mass = 1). Spatial springs drive shape / scale, effects springs drive colour.
-+     */
-+    private class SpringValue(
-+        start: Float,
-+        private val stiffness: Float,
-+        private val dampingRatio: Float,
-+        private val onUpdate: (Float) -> Unit,
-+        private val onEnd: (() -> Unit)? = null,
-+    ) {
-+        var value: Float = start
-+            private set
-+        var target: Float = start
-+            private set
-+        private var velocity = 0f
-+        private var lastFrameNs = 0L
-+        private var running = false
-+        private val choreographer = android.view.Choreographer.getInstance()
-+        private val frame = android.view.Choreographer.FrameCallback { frameTimeNanos ->
-+            if (!running) return@FrameCallback
-+            if (lastFrameNs == 0L) lastFrameNs = frameTimeNanos
-+            val dt = ((frameTimeNanos - lastFrameNs) / 1_000_000_000f).coerceIn(0f, 0.032f)
-+            lastFrameNs = frameTimeNanos
-+            val c = 2f * dampingRatio * kotlin.math.sqrt(stiffness)
-+            val steps = if (dt <= 0.004f) 1 else (dt / 0.004f).toInt() + 1
-+            val h = dt / steps
-+            for (i in 0 until steps) {
-+                val accel = -stiffness * (value - target) - c * velocity
-+                velocity += accel * h
-+                value += velocity * h
-+            }
-+            if (abs(value - target) < 0.0005f && abs(velocity) < 0.001f) {
-+                value = target
-+                velocity = 0f
-+                running = false
-+                onUpdate(value)
-+                onEnd?.invoke()
-+            } else {
-+                onUpdate(value)
-+                choreographer.postFrameCallback(frame)
-+            }
-+        }
-+
-+        fun animateTo(newTarget: Float, impulse: Float = 0f) {
-+            if (newTarget == target && impulse == 0f && !running) return
-+            target = newTarget
-+            if (impulse != 0f) velocity += impulse
-+            if (!running) {
-+                running = true
-+                lastFrameNs = 0L
-+                choreographer.postFrameCallback(frame)
-+            }
-+        }
-+
-+        fun snap(v: Float) {
-+            running = false
-+            choreographer.removeFrameCallback(frame)
-+            value = v
-+            target = v
-+            velocity = 0f
-+            onUpdate(v)
-+        }
-+
-+        fun cancel() {
-+            running = false
-+            choreographer.removeFrameCallback(frame)
++    private class M3SpringInterpolator(
++        private val damping: Double,
++        private val stiffness: Double,
++        private val durationSec: Double,
++    ) : android.animation.TimeInterpolator {
++        override fun getInterpolation(f: Float): Float {
++            if (f <= 0f) return 0f
++            if (f >= 1f) return 1f
++            val s = kotlin.math.sqrt(stiffness)
++            val sd = kotlin.math.sqrt(1.0 - damping * damping) * s
++            val t = f.toDouble() * durationSec
++            val e = exp(-damping * s * t)
++            return (1.0 - (sin(t * sd) * ((damping * s) / sd) + cos(t * sd)) * e).toFloat()
 +        }
 +    }
 +
      private data class IslandTheme(
          val spec: BlueOSSurfaceMaterial.Spec,
          val pillBg: Int,
-@@ -1792,6 +1865,19 @@ object BlueOSDynamicIsland {
-         return pal
-     }
+@@ -1007,6 +1026,7 @@ object BlueOSDynamicIsland {
+         mediaDislikeAction = null
+         mediaLikeSelected = false
+         mediaDislikeSelected = false
++        mediaScrubbing = false
+         lastInlineArtGen = 0L
+         lastArtUri = null
+         mediaArtBitmap = null
+@@ -1798,30 +1818,32 @@ object BlueOSDynamicIsland {
+         val rawStyle = K.int(cr, K.ISLAND_STYLE) // 0=follow widgets, 1=OLED black, 2=custom, 3=dynamic screen
+         val style = if (homeWidget) 0 else rawStyle
+         val dark = BlueOSColorRoles.isDark()
++        val lightExpanded = expanded && !dark
+         val baseAccent = BlueOSColorRoles.homeAccent(appCtx, dark).color
+         val artPal = if (isMusicArtColorActive()) getOrExtractArtPalette() else null
+         val dyn = if (artPal == null && style == 3) dynamicPalette else null
  
-+    private fun themedAccent(accent: Int, light: Boolean): Int {
-+        val hsv = FloatArray(3)
-+        Color.colorToHSV(accent, hsv)
-+        if (light) {
-+            hsv[1] = hsv[1].coerceIn(0.55f, 0.88f)
-+            hsv[2] = (hsv[2] * 0.60f).coerceIn(0.40f, 0.56f)
-+        } else {
-+            hsv[1] = hsv[1].coerceIn(0.50f, 0.86f)
-+            hsv[2] = hsv[2].coerceIn(0.80f, 0.95f)
-+        }
-+        return Color.HSVToColor(hsv)
-+    }
-+
-     private fun resolveTheme(): IslandTheme {
-         val cr = appCtx.contentResolver
-         val homeWidget = useHomeWidgetStyle()
-@@ -1821,10 +1907,7 @@ object BlueOSDynamicIsland {
+-        val baseSpec = when (style) {
+-            1 -> BlueOSSurfaceMaterial.Spec(
++        val baseSpec = when {
++            lightExpanded -> BlueOSSurfaceMaterial.resolve(appCtx, materialOverride = 1)
++            style == 1 -> BlueOSSurfaceMaterial.Spec(
+                 material = 2,
+                 fillColor = Color.BLACK,
+                 strokeColor = BlueOSSurfaceMaterial.withAlpha(Color.WHITE, 0.16f),
+                 strokeWidthPx = dpf(1f),
+                 blurRadiusPx = 0f,
+             )
+-            2 -> BlueOSSurfaceMaterial.resolve(
++            style == 2 -> BlueOSSurfaceMaterial.resolve(
+                 appCtx,
+                 materialOverride = K.int(cr, K.ISLAND_MATERIAL),
+                 transparencyOverride = K.int(cr, K.ISLAND_TRANSPARENCY),
+                 blurOverride = K.int(cr, K.ISLAND_BLUR),
+             )
+-            3 -> dyn?.toSpec(material = 1) ?: BlueOSSurfaceMaterial.resolve(appCtx, materialOverride = 1)
+-            else -> BlueOSSurfaceMaterial.resolve(appCtx)
++            style == 3 -> dyn?.toSpec(material = 1) ?: BlueOSSurfaceMaterial.resolve(appCtx, materialOverride = 1)
++            else -> BlueOSSurfaceMaterial.resolve(appCtx, materialOverride = 1)
          }
  
          var fill = baseSpec.fillColor
 -        if (artPal != null) {
--            val baseAlpha = (Color.alpha(fill) / 255f).coerceIn(0.76f, 0.96f)
--            fill = BlueOSSurfaceMaterial.withAlpha(artPal.bgColor, baseAlpha)
--        } else if (style == 2) {
-+        if (style == 2) {
-             val fillAlpha = Color.alpha(fill) / 255f
-             when (K.int(cr, K.ISLAND_BG_COLOR)) {
-                 1 -> fill = BlueOSSurfaceMaterial.withAlpha(Color.BLACK, fillAlpha)
-@@ -1841,26 +1924,16 @@ object BlueOSDynamicIsland {
++        if (artPal != null && !lightExpanded) {
+             val baseAlpha = (Color.alpha(fill) / 255f).coerceIn(0.76f, 0.96f)
+             fill = BlueOSSurfaceMaterial.withAlpha(artPal.bgColor, baseAlpha)
+         } else if (style == 2) {
+@@ -1841,22 +1863,21 @@ object BlueOSDynamicIsland {
  
          val blurPx = if (style == 1 || baseSpec.material == 2) 0f else baseSpec.blurRadiusPx.coerceAtMost(dpf(18f))
  
 -        val isLight = if (artPal != null) {
 -            false
 -        } else if (dyn != null) {
-+        val isLight = if (dyn != null) {
-             dyn.isLight
-         } else {
-             style != 1 && Color.luminance(fill) > 0.52f && Color.alpha(fill) > 120
+-            dyn.isLight
+-        } else {
+-            style != 1 && Color.luminance(fill) > 0.52f && Color.alpha(fill) > 120
++        val isLight = when {
++            lightExpanded -> true
++            artPal != null -> false
++            dyn != null -> dyn.isLight
++            else -> style != 1 && Color.luminance(fill) > 0.52f && Color.alpha(fill) > 120
          }
 -        val fg = if (artPal != null) {
 -            Color.WHITE
 -        } else {
 -            dyn?.onSurface ?: if (isLight) 0xFF101318.toInt() else Color.WHITE
--        }
++        val fg = when {
++            lightExpanded -> 0xFF101318.toInt()
++            artPal != null -> Color.WHITE
++            else -> dyn?.onSurface ?: if (isLight) 0xFF101318.toInt() else Color.WHITE
+         }
 -        val fg2 = if (artPal != null) {
 -            BlueOSSurfaceMaterial.withAlpha(Color.WHITE, 0.72f)
 -        } else {
 -            dyn?.onSurfaceMuted ?: BlueOSSurfaceMaterial.withAlpha(fg, 0.68f)
--        }
-+        val fg = dyn?.onSurface ?: if (isLight) 0xFF101318.toInt() else Color.WHITE
-+        val fg2 = dyn?.onSurfaceMuted ?: BlueOSSurfaceMaterial.withAlpha(fg, 0.68f)
++        val fg2 = when {
++            lightExpanded -> BlueOSSurfaceMaterial.withAlpha(fg, 0.68f)
++            artPal != null -> BlueOSSurfaceMaterial.withAlpha(Color.WHITE, 0.72f)
++            else -> dyn?.onSurfaceMuted ?: BlueOSSurfaceMaterial.withAlpha(fg, 0.68f)
+         }
  
          val accent = if (artPal != null) {
--            artPal.accentColor
-+            themedAccent(artPal.accentColor, isLight)
-         } else {
-             when (K.int(cr, K.ISLAND_ACCENT_ROLE)) {
-                 1 -> appCtx.getColor(if (dark) android.R.color.system_secondary_dark else android.R.color.system_secondary_light)
-@@ -1879,9 +1952,7 @@ object BlueOSDynamicIsland {
+@@ -1876,11 +1897,12 @@ object BlueOSDynamicIsland {
+         }
+ 
+         val borderMode = K.int(cr, K.ISLAND_BORDER)
++        val useArtAccent = artPal != null && !lightExpanded
          val (strokeColor, strokeW) = when (borderMode) {
-             1 -> BlueOSSurfaceMaterial.withAlpha(if (artPal != null) artPal.accentColor else fg, 0.30f) to dpf(1f)
+-            1 -> BlueOSSurfaceMaterial.withAlpha(if (artPal != null) artPal.accentColor else fg, 0.30f) to dpf(1f)
++            1 -> BlueOSSurfaceMaterial.withAlpha(if (useArtAccent) artPal!!.accentColor else fg, 0.30f) to dpf(1f)
              2 -> 0 to 0f
 -            else -> if (artPal != null) {
 -                BlueOSSurfaceMaterial.withAlpha(artPal.accentColor, 0.32f) to dpf(1f)
--            } else if (style == 1) {
-+            else -> if (style == 1) {
++            else -> if (useArtAccent) {
++                BlueOSSurfaceMaterial.withAlpha(artPal!!.accentColor, 0.32f) to dpf(1f)
+             } else if (style == 1) {
                  BlueOSSurfaceMaterial.withAlpha(Color.WHITE, 0.16f) to dpf(1f)
              } else {
-                 baseSpec.strokeColor to baseSpec.strokeWidthPx
-@@ -2543,24 +2614,10 @@ object BlueOSDynamicIsland {
- 
-         val textCol = LinearLayout(appCtx).apply {
-             orientation = LinearLayout.VERTICAL
--            setPadding(dp(12f), 0, dp(8f), 0)
-+            setPadding(dp(8f), 0, dp(6f), 0)
-         }
--        val titleTv = TextView(appCtx).apply {
--            textSize = 16f
--            typeface = blueosTypeface(Typeface.BOLD)
--            isSingleLine = true
--            ellipsize = TextUtils.TruncateAt.MARQUEE
--            marqueeRepeatLimit = 2
--            isHorizontalFadingEdgeEnabled = true
--            isSelected = true
--        }
--        val artistTv = TextView(appCtx).apply {
--            textSize = 12.5f
--            isSingleLine = true
--            ellipsize = TextUtils.TruncateAt.MARQUEE
--            marqueeRepeatLimit = 2
--            isHorizontalFadingEdgeEnabled = true
--            isSelected = true
-+        val titleTv = IslandMarqueeTextView(appCtx, 16f, bold = true)
-+        val artistTv = IslandMarqueeTextView(appCtx, 12.5f, bold = false).apply {
-             setPadding(0, dp(2f), 0, 0)
-         }
-         textCol.addView(titleTv)
-@@ -2588,7 +2645,7 @@ object BlueOSDynamicIsland {
+@@ -2587,11 +2609,11 @@ object BlueOSDynamicIsland {
+                 mediaController?.transportControls?.skipToNext()
              }
          }
-         btnsRow.addView(prevB, LinearLayout.LayoutParams(dp(40f), dp(40f)))
+-        btnsRow.addView(prevB, LinearLayout.LayoutParams(dp(40f), dp(40f)))
 -        btnsRow.addView(playB, LinearLayout.LayoutParams(dp(44f), dp(44f)).apply {
+-            setMargins(dp(2f), 0, dp(2f), 0)
++        btnsRow.addView(prevB, LinearLayout.LayoutParams(dp(36f), dp(36f)))
 +        btnsRow.addView(playB, LinearLayout.LayoutParams(dp(56f), dp(38f)).apply {
-             setMargins(dp(2f), 0, dp(2f), 0)
++            setMargins(dp(3f), 0, dp(3f), 0)
          })
-         btnsRow.addView(nextB, LinearLayout.LayoutParams(dp(40f), dp(40f)))
-@@ -2599,7 +2656,7 @@ object BlueOSDynamicIsland {
+-        btnsRow.addView(nextB, LinearLayout.LayoutParams(dp(40f), dp(40f)))
++        btnsRow.addView(nextB, LinearLayout.LayoutParams(dp(36f), dp(36f)))
+         topRow.addView(btnsRow, LinearLayout.LayoutParams(
+             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+         ))
+@@ -2599,37 +2621,86 @@ object BlueOSDynamicIsland {
              LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
          ))
  
@@ -225,13 +191,17 @@ index 7827f5d5e4a7..9afa92693a05 100644
          val progRow = LinearLayout(appCtx).apply {
              orientation = LinearLayout.HORIZONTAL
              gravity = Gravity.CENTER_VERTICAL
-@@ -2609,27 +2666,76 @@ object BlueOSDynamicIsland {
+-            setPadding(0, dp(8f), 0, dp(2f))
++            setPadding(0, dp(3f), 0, 0)
+         }
+         val elapsedTv = TextView(appCtx).apply {
              textSize = 11f
              fontFeatureSettings = "tnum"
          }
 -        val trackFrame = FrameLayout(appCtx)
 +        val trackFrame = FrameLayout(appCtx).apply {
-+            clipChildren = false
++            isClickable = true
++            contentDescription = "Перемотка"
 +        }
          val trackBg = View(appCtx)
          val trackFill = View(appCtx).apply {
@@ -250,61 +220,60 @@ index 7827f5d5e4a7..9afa92693a05 100644
          trackFrame.addView(trackFill, FrameLayout.LayoutParams(
              FrameLayout.LayoutParams.MATCH_PARENT, dp(4f), Gravity.CENTER_VERTICAL
          ))
-+        trackFrame.addView(trackThumb, FrameLayout.LayoutParams(dp(11f), dp(11f), Gravity.CENTER_VERTICAL or Gravity.START).apply {
-+            leftMargin = -dp(5.5f)
-+        })
++        trackFrame.addView(trackThumb, FrameLayout.LayoutParams(
++            dp(11f), dp(11f), Gravity.CENTER_VERTICAL or Gravity.START
++        ))
          val totalTv = TextView(appCtx).apply {
              textSize = 11f
              fontFeatureSettings = "tnum"
          }
          progRow.addView(elapsedTv)
 -        progRow.addView(trackFrame, LinearLayout.LayoutParams(0, dp(12f), 1f).apply {
-+        progRow.addView(trackFrame, LinearLayout.LayoutParams(0, dp(18f), 1f).apply {
++        progRow.addView(trackFrame, LinearLayout.LayoutParams(0, dp(26f), 1f).apply {
              setMargins(dp(8f), 0, dp(8f), 0)
          })
          progRow.addView(totalTv)
 +        trackFrame.setOnTouchListener { v, ev ->
-+            if (!expanded) return@setOnTouchListener false
-+            val span = v.width.coerceAtLeast(1)
-+            fun preview(x: Float) {
-+                val frac = (x / span).coerceIn(0f, 1f)
-+                expSeekPreviewMs = (frac * mediaDurationMs).toLong()
-+                expElapsedText?.text = formatTime(expSeekPreviewMs)
-+                expProgressFill?.scaleX = frac
-+                expProgressThumb?.translationX = frac * span
-+            }
++            if (mediaDurationMs <= 0L || mediaController == null) return@setOnTouchListener false
 +            when (ev.actionMasked) {
 +                MotionEvent.ACTION_DOWN -> {
-+                    expSeekDragging = true
-+                    expSeekPreviewMs = currentMediaPosition()
-+                    expSeekThumbScale?.animateTo(1.5f)
-+                    preview(ev.x)
 +                    v.parent?.requestDisallowInterceptTouchEvent(true)
++                    mediaScrubbing = true
++                    updateMusicProgressUi(scrubPositionFor(ev.x, v.width))
++                    expProgressThumb?.animate()?.scaleX(1.35f)?.scaleY(1.35f)?.setDuration(100L)?.start()
++                    v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
 +                    true
 +                }
 +                MotionEvent.ACTION_MOVE -> {
-+                    if (expSeekDragging) preview(ev.x)
-+                    expSeekDragging
++                    if (mediaScrubbing) updateMusicProgressUi(scrubPositionFor(ev.x, v.width))
++                    true
 +                }
-+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-+                    if (expSeekDragging) {
-+                        expSeekDragging = false
-+                        expSeekThumbScale?.animateTo(1f)
-+                        mediaController?.transportControls?.seekTo(expSeekPreviewMs)
-+                        mediaPositionMs = expSeekPreviewMs
++                MotionEvent.ACTION_UP -> {
++                    if (mediaScrubbing) {
++                        val pos = scrubPositionFor(ev.x, v.width)
++                        mediaScrubbing = false
++                        mediaPositionMs = pos
 +                        mediaPosUpdateTime = SystemClock.elapsedRealtime()
-+                        lastExpKey = ""
-+                        updateAppearanceAndContent()
++                        updateMusicProgressUi(pos)
++                        expProgressThumb?.animate()?.scaleX(1f)?.scaleY(1f)?.setDuration(240L)
++                            ?.setInterpolator(OvershootInterpolator(0.55f))?.start()
++                        mediaController?.transportControls?.seekTo(pos)
 +                    }
 +                    true
 +                }
-+                else -> false
++                MotionEvent.ACTION_CANCEL -> {
++                    mediaScrubbing = false
++                    expProgressThumb?.animate()?.scaleX(1f)?.scaleY(1f)?.setDuration(180L)?.start()
++                    updateDynamicTicks()
++                    true
++                }
++                else -> true
 +            }
 +        }
          mBox.addView(progRow, LinearLayout.LayoutParams(
              LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
          ))
-@@ -2660,8 +2766,8 @@ object BlueOSDynamicIsland {
+@@ -2660,8 +2731,8 @@ object BlueOSDynamicIsland {
                  mediaController?.transportControls?.sendCustomAction(action, null)
              }
          }
@@ -315,28 +284,23 @@ index 7827f5d5e4a7..9afa92693a05 100644
              setMargins(dp(10f), 0, 0, 0)
          })
          val mSwitchChip = TextView(appCtx).apply {
-@@ -2676,7 +2782,7 @@ object BlueOSDynamicIsland {
-         ).apply { setMargins(dp(10f), 0, 0, 0) })
-         mBox.addView(actionsRow, LinearLayout.LayoutParams(
-             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
--        ).apply { topMargin = dp(2f) })
-+        ).apply { topMargin = dp(8f) })
- 
-         val mCloseBtn = ImageView(appCtx).apply {
-             contentDescription = "Скрыть остров"
-@@ -2897,6 +3003,11 @@ object BlueOSDynamicIsland {
+@@ -2897,6 +2968,7 @@ object BlueOSDynamicIsland {
          expTotalText = totalTv
          expProgressTrack = trackBg
          expProgressFill = trackFill
 +        expProgressThumb = trackThumb
-+        expSeekThumbScale = SpringValue(1f, 520f, 0.7f, { s ->
-+            trackThumb.scaleX = s
-+            trackThumb.scaleY = s
-+        }).also { it.snap(1f) }
          expPrevBtn = prevB
          expPlayBtn = playB
          expNextBtn = nextB
-@@ -3843,6 +3954,7 @@ object BlueOSDynamicIsland {
+@@ -3405,6 +3477,7 @@ object BlueOSDynamicIsland {
+         cancelAbsorbAnim(resetTransforms = true)
+         cancelMorph()
+         expanded = expand
++        if (!expand) mediaScrubbing = false
+         mainHandler.removeCallbacks(ticker)
+         if (needsTicker()) mainHandler.post(ticker)
+         mainHandler.removeCallbacks(landscapeAutoHide)
+@@ -3843,6 +3916,7 @@ object BlueOSDynamicIsland {
                  expTotalText?.setTextColor(t.fg2)
                  (expProgressTrack?.background as? GradientDrawable)?.setColor(BlueOSSurfaceMaterial.withAlpha(t.fg, 0.18f))
                  (expProgressFill?.background as? GradientDrawable)?.setColor(t.accent)
@@ -344,64 +308,58 @@ index 7827f5d5e4a7..9afa92693a05 100644
                  expPrevBtn?.recolor(t.fg, BlueOSSurfaceMaterial.withAlpha(t.fg, 0.06f))
                  expNextBtn?.recolor(t.fg, BlueOSSurfaceMaterial.withAlpha(t.fg, 0.06f))
                  expPlayBtn?.recolor(t.onAccent, t.accent)
-@@ -4269,35 +4381,40 @@ object BlueOSDynamicIsland {
+@@ -4269,6 +4343,10 @@ object BlueOSDynamicIsland {
                          cornerRadius = dpf(2f)
                          setColor(theme.accent)
                      }
-+                    (expProgressThumb?.background as? GradientDrawable)?.setColor(theme.accent)
++                    expProgressThumb?.background = GradientDrawable().apply {
++                        shape = GradientDrawable.OVAL
++                        setColor(theme.accent)
++                    }
                      val hasLike = mediaLikeAction != null
                      val hasDislike = mediaDislikeAction != null
                      expActionsRow?.visibility = if (hasLike || hasDislike) View.VISIBLE else View.GONE
-                     val actionBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.12f)
-+                    val dislikeLabel = islandActionLabel("dislike")
-+                    val likeLabel = islandActionLabel("like")
-+                    val dislikeFg = if (mediaDislikeSelected) theme.onAccent else theme.fg
-+                    val dislikeBg = if (mediaDislikeSelected) theme.accent else actionBg
-+                    val likeFg = if (mediaLikeSelected) theme.onAccent else theme.fg
-+                    val likeBg = if (mediaLikeSelected) theme.accent else actionBg
-                     expDislikeBtn?.apply {
-                         visibility = if (hasDislike) View.VISIBLE else View.GONE
--                        if (hasDislike) bindIconAndText(
--                            Glyph.THUMB_DOWN, islandActionLabel("dislike"),
--                            if (mediaDislikeSelected) theme.onAccent else theme.fg,
--                            if (mediaDislikeSelected) theme.accent else actionBg,
+@@ -4279,7 +4357,8 @@ object BlueOSDynamicIsland {
+                             Glyph.THUMB_DOWN, islandActionLabel("dislike"),
+                             if (mediaDislikeSelected) theme.onAccent else theme.fg,
+                             if (mediaDislikeSelected) theme.accent else actionBg,
 -                            iconDp = 15f, padHDp = 12f, desc = islandActionLabel("dislike"), weight = 1f
--                        )
-+                        if (hasDislike) {
-+                            if (isBound) recolorAnimated(dislikeFg, dislikeBg) else bindIconAndText(
-+                                Glyph.THUMB_DOWN, dislikeLabel, dislikeFg, dislikeBg,
-+                                iconDp = 15f, padHDp = 12f, desc = dislikeLabel, weight = 1f
-+                            )
-+                        }
++                            iconDp = 14f, padHDp = 10f, desc = islandActionLabel("dislike"), weight = 1f,
++                            animateColors = true
+                         )
                      }
                      expLikeBtn?.apply {
-                         visibility = if (hasLike) View.VISIBLE else View.GONE
--                        if (hasLike) bindIconAndText(
--                            Glyph.THUMB_UP, islandActionLabel("like"),
--                            if (mediaLikeSelected) theme.onAccent else theme.fg,
--                            if (mediaLikeSelected) theme.accent else actionBg,
+@@ -4288,18 +4367,20 @@ object BlueOSDynamicIsland {
+                             Glyph.THUMB_UP, islandActionLabel("like"),
+                             if (mediaLikeSelected) theme.onAccent else theme.fg,
+                             if (mediaLikeSelected) theme.accent else actionBg,
 -                            iconDp = 15f, padHDp = 12f, desc = islandActionLabel("like"), weight = 1f
--                        )
-+                        if (hasLike) {
-+                            if (isBound) recolorAnimated(likeFg, likeBg) else bindIconAndText(
-+                                Glyph.THUMB_UP, likeLabel, likeFg, likeBg,
-+                                iconDp = 15f, padHDp = 12f, desc = likeLabel, weight = 1f
-+                            )
-+                        }
++                            iconDp = 14f, padHDp = 10f, desc = islandActionLabel("like"), weight = 1f,
++                            animateColors = true
+                         )
                      }
-                     val transportBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.06f)
-                     expPrevBtn?.bindIconOnly(Glyph.PREV, theme.fg, transportBg, widthDp = 40f, iconDp = 20f, desc = "Предыдущий трек")
-                     expNextBtn?.bindIconOnly(Glyph.NEXT, theme.fg, transportBg, widthDp = 40f, iconDp = 20f, desc = "Следующий трек")
+-                    val transportBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.06f)
+-                    expPrevBtn?.bindIconOnly(Glyph.PREV, theme.fg, transportBg, widthDp = 40f, iconDp = 20f, desc = "Предыдущий трек")
+-                    expNextBtn?.bindIconOnly(Glyph.NEXT, theme.fg, transportBg, widthDp = 40f, iconDp = 20f, desc = "Следующий трек")
 -                    expPlayBtn?.bindIconOnly(
 -                        if (mediaPlaying) Glyph.PAUSE else Glyph.PLAY,
 -                        theme.onAccent, theme.accent,
 -                        widthDp = 44f, iconDp = 21f,
-+                    expPlayBtn?.bindPlayMorph(
+-                        desc = if (mediaPlaying) "Пауза" else "Продолжить"
++                    val transportBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.1f)
++                    expPrevBtn?.bindIconOnly(Glyph.PREV, theme.fg, transportBg, widthDp = 36f, iconDp = 18f, desc = "Предыдущий трек")
++                    expNextBtn?.bindIconOnly(Glyph.NEXT, theme.fg, transportBg, widthDp = 36f, iconDp = 18f, desc = "Следующий трек")
++                    val playingChanged = lastExpMusicPlaying != null && lastExpMusicPlaying != mediaPlaying
++                    expPlayBtn?.bindPlayPause(
 +                        mediaPlaying, theme.onAccent, theme.accent,
-                         desc = if (mediaPlaying) "Пауза" else "Продолжить"
++                        if (mediaPlaying) "Пауза" else "Продолжить", playingChanged
                      )
++                    if (playingChanged) expPlayBtn?.playBounce()
++                    lastExpMusicPlaying = mediaPlaying
                      bindSwitchChip(expMusicSwitchChip, theme)
-@@ -4563,18 +4680,25 @@ object BlueOSDynamicIsland {
+                     expMusicCloseBtn?.apply {
+                         visibility = if (showCloseButton()) View.VISIBLE else View.GONE
+@@ -4563,18 +4644,37 @@ object BlueOSDynamicIsland {
          }
      }
  
@@ -411,453 +369,376 @@ index 7827f5d5e4a7..9afa92693a05 100644
 +        mediaPositionMs
 +    }).coerceIn(0L, max(mediaDurationMs, 1L))
 +
++    private fun scrubPositionFor(x: Float, width: Int): Long {
++        if (width <= 0 || mediaDurationMs <= 0L) return 0L
++        val f = (x / width).coerceIn(0f, 1f)
++        return (f * mediaDurationMs).toLong().coerceIn(0L, mediaDurationMs)
++    }
++
++    private fun updateMusicProgressUi(ms: Long) {
++        val pos = ms.coerceIn(0L, max(mediaDurationMs, 1L))
++        expElapsedText?.text = formatTime(pos)
++        val frac = if (mediaDurationMs > 0L) (pos.toFloat() / mediaDurationMs).coerceIn(0f, 1f) else 0f
++        expProgressFill?.scaleX = frac
++        expProgressThumb?.let { th ->
++            val parentView = th.parent as? View
++            val width = parentView?.width ?: 0
++            val thumbW = if (th.width > 0) th.width else dp(11f)
++            val span = (width - thumbW).coerceAtLeast(0)
++            th.translationX = span * frac
++        }
++    }
++
      private fun updateDynamicTicks() {
          when (activeSource) {
              Source.MUSIC -> {
-                 if (!expanded) return
+-                if (!expanded) return
 -                val pos = if (mediaPlaying) {
 -                    mediaPositionMs + ((SystemClock.elapsedRealtime() - mediaPosUpdateTime) * mediaSpeed).toLong()
 -                } else {
 -                    mediaPositionMs
 -                }.coerceIn(0L, max(mediaDurationMs, 1L))
-+                if (expSeekDragging) return
-+                val pos = currentMediaPosition()
-                 expElapsedText?.text = formatTime(pos)
-                 val frac = if (mediaDurationMs > 0L) (pos.toFloat() / mediaDurationMs).coerceIn(0f, 1f) else 0f
-                 expProgressFill?.scaleX = frac
-+                expProgressThumb?.let { th ->
-+                    val span = expProgressTrack?.width ?: 0
-+                    if (span > 0) th.translationX = frac * span
-+                }
+-                expElapsedText?.text = formatTime(pos)
+-                val frac = if (mediaDurationMs > 0L) (pos.toFloat() / mediaDurationMs).coerceIn(0f, 1f) else 0f
+-                expProgressFill?.scaleX = frac
++                if (!expanded || mediaScrubbing) return
++                updateMusicProgressUi(currentMediaPosition())
              }
              Source.TIMER, Source.STOPWATCH -> {
                  val clock = clockActivity() ?: return
-@@ -5231,6 +5355,156 @@ object BlueOSDynamicIsland {
+@@ -5475,7 +5575,7 @@ object BlueOSDynamicIsland {
+     // Vector Glyphs
+     // -------------------------------------------------------------------------
  
-     }
- 
-+    /**
-+     * Expanded-island title / artist, as in the prototype: text that fits is a plain single line; text that is
-+     * wider scrolls in one direction (two copies separated by a gap), makes one pass, rests for 5 s and repeats,
-+     * fading out at the right edge instead of jumping back.
-+     */
-+    private class IslandMarqueeTextView(
-+        context: Context,
-+        textSizeSp: Float,
-+        bold: Boolean,
-+    ) : TextView(context) {
-+        private val dm = context.resources.displayMetrics
-+        private val density = dm.density
-+        private val drawPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
-+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, textSizeSp, dm)
-+            typeface = blueosTypeface(if (bold) Typeface.BOLD else Typeface.NORMAL)
-+        }
-+        private val gapPx = 28f * density
-+        private val speedPxPerSec = 30f * density
-+        private val fadePx = 14f * density
-+
-+        private var marqueeText: String = ""
-+        private var textW: Float = 0f
-+        private var scrolling = false
-+        private var phaseStartMs: Long = 0L
-+        private var offsetPx: Float = 0f
-+        private var framePosted = false
-+        private var cachedShaderW = -1f
-+        private var cachedShaderColor = 0
-+
-+        init {
-+            textSize = textSizeSp
-+            typeface = blueosTypeface(if (bold) Typeface.BOLD else Typeface.NORMAL)
-+            isSingleLine = true
-+            ellipsize = null
-+            isHorizontalFadingEdgeEnabled = false
-+        }
-+
-+        private val frameCallback = object : android.view.Choreographer.FrameCallback {
-+            override fun doFrame(frameTimeNanos: Long) {
-+                framePosted = false
-+                if (!scrolling || !isAttachedToWindow || visibility != View.VISIBLE || !isShown) return
-+                invalidate()
-+                scheduleFrame()
-+            }
-+        }
-+
-+        private fun scheduleFrame() {
-+            if (framePosted || !scrolling || !isAttachedToWindow || visibility != View.VISIBLE || !isShown) return
-+            framePosted = true
-+            android.view.Choreographer.getInstance().postFrameCallback(frameCallback)
-+        }
-+
-+        private fun unscheduleFrame() {
-+            if (!framePosted) return
-+            framePosted = false
-+            android.view.Choreographer.getInstance().removeFrameCallback(frameCallback)
-+        }
-+
-+        private fun syncText() {
-+            val s = text?.toString().orEmpty()
-+            if (s != marqueeText) {
-+                marqueeText = s
-+                textW = if (s.isEmpty()) 0f else drawPaint.measureText(s)
-+                phaseStartMs = 0L
-+                offsetPx = 0f
-+            }
-+        }
-+
-+        override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-+            super.onSizeChanged(w, h, oldw, oldh)
-+            invalidate()
-+        }
-+
-+        override fun onVisibilityAggregated(isVisible: Boolean) {
-+            super.onVisibilityAggregated(isVisible)
-+            if (isVisible) {
-+                phaseStartMs = 0L
-+                offsetPx = 0f
-+                invalidate()
-+            } else {
-+                unscheduleFrame()
-+            }
-+        }
-+
-+        override fun onWindowVisibilityChanged(visibility: Int) {
-+            super.onWindowVisibilityChanged(visibility)
-+            if (visibility == View.VISIBLE) invalidate() else unscheduleFrame()
-+        }
-+
-+        override fun onDetachedFromWindow() {
-+            unscheduleFrame()
-+            super.onDetachedFromWindow()
-+        }
-+
-+        override fun onDraw(canvas: Canvas) {
-+            syncText()
-+            val w = width.toFloat()
-+            val h = height.toFloat()
-+            if (w <= 0f || h <= 0f || marqueeText.isEmpty()) return
-+            val avail = w - paddingLeft - paddingRight
-+            val shouldScroll = avail > 0f && textW > avail
-+            if (shouldScroll != scrolling) {
-+                scrolling = shouldScroll
-+                phaseStartMs = 0L
-+                offsetPx = 0f
-+            }
-+            val color = currentTextColor
-+            val fm = drawPaint.fontMetrics
-+            val contentTop = paddingTop.toFloat()
-+            val contentBottom = h - paddingBottom
-+            val baseline = (contentTop + contentBottom) * 0.5f - (fm.ascent + fm.descent) * 0.5f
-+            if (!scrolling) {
-+                drawPaint.shader = null
-+                drawPaint.color = color
-+                canvas.drawText(marqueeText, paddingLeft.toFloat(), baseline, drawPaint)
-+                return
-+            }
-+            val cycle = textW + gapPx
-+            val travelMs = (cycle / speedPxPerSec) * 1000f
-+            val passHoldMs = 5000f
-+            val now = SystemClock.uptimeMillis()
-+            if (phaseStartMs == 0L) phaseStartMs = now
-+            val elapsed = (now - phaseStartMs).coerceAtLeast(0L)
-+            val u = elapsed - 1300L
-+            offsetPx = if (u <= 0L) {
-+                0f
-+            } else {
-+                val m = u.toFloat() % (travelMs + passHoldMs)
-+                if (m < travelMs) (m / 1000f) * speedPxPerSec else cycle
-+            }
-+            val fadeFrac = (fadePx / w).coerceIn(0f, 0.5f)
-+            if (cachedShaderW != w || cachedShaderColor != color) {
-+                cachedShaderW = w
-+                cachedShaderColor = color
-+                drawPaint.shader = LinearGradient(
-+                    0f, 0f, w, 0f,
-+                    intArrayOf(color, color, color and 0x00FFFFFF),
-+                    floatArrayOf(0f, 1f - fadeFrac, 1f),
-+                    Shader.TileMode.CLAMP,
-+                )
-+            }
-+            drawPaint.color = color or 0xFF000000.toInt()
-+            val x0 = paddingLeft.toFloat() - offsetPx
-+            canvas.drawText(marqueeText, x0, baseline, drawPaint)
-+            val x1 = x0 + cycle
-+            if (x1 < w) canvas.drawText(marqueeText, x1, baseline, drawPaint)
-+            if (!framePosted && isAttachedToWindow && visibility == View.VISIBLE && isShown) scheduleFrame()
-+        }
-+    }
-+
-     /**
-      * Seamless continuous horizontal marquee for compact Dynamic Island.
-      * Draws two copies separated by a clean gap with smooth edge-fade shader — never snaps back,
-@@ -5683,6 +5957,87 @@ object BlueOSDynamicIsland {
-         override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-     }
- 
-+    /**
-+     * Play <-> Pause morph: two quads per state, interpolated vertex-by-vertex (progress 1 = pause bars).
-+     */
-+    private class PlayPauseMorphDrawable(private var color: Int, private var progress: Float) : Drawable() {
-+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-+            style = Paint.Style.FILL_AND_STROKE
-+            strokeJoin = Paint.Join.ROUND
-+            strokeCap = Paint.Cap.ROUND
-+        }
-+        private val path = Path()
-+
-+        fun setColor(c: Int) {
-+            if (color != c) {
-+                color = c
-+                invalidateSelf()
-+            }
-+        }
-+
-+        fun setProgress(p: Float) {
-+            if (progress != p) {
-+                progress = p
-+                invalidateSelf()
-+            }
-+        }
-+
-+        private fun lerpF(a: Float, b: Float, t: Float) = a + (b - a) * t
-+
-+        override fun draw(canvas: Canvas) {
-+            val b = bounds
-+            val w = b.width().toFloat()
-+            val h = b.height().toFloat()
-+            if (w <= 0f || h <= 0f) return
-+            val cx = b.centerX().toFloat()
-+            val cy = b.centerY().toFloat()
-+            val r = min(w, h) * 0.42f
-+            paint.color = color
-+            paint.strokeWidth = (min(w, h) * 0.07f).coerceIn(1.2f, 2.4f)
-+            val m = progress.coerceIn(0f, 1f)
-+            val bw = r * 0.28f
-+            val bh = r * 1.1f
-+            val y0 = cy - bh / 2f
-+            val y1 = cy + bh / 2f
-+            val leftX = cx - r * 0.35f
-+            val topY = cy - r * 0.60f
-+            val botY = cy + r * 0.60f
-+            val cutX = cx + r * 0.10f
-+            val cutTop = cy - r * 0.3158f
-+            val cutBot = cy + r * 0.3158f
-+            val apexX = cx + r * 0.60f
-+            val ta = floatArrayOf(leftX, topY, cutX, cutTop, cutX, cutBot, leftX, botY)
-+            val pa = floatArrayOf(cx - bw * 1.4f, y0, cx - bw * 0.4f, y0, cx - bw * 0.4f, y1, cx - bw * 1.4f, y1)
-+            val tb = floatArrayOf(cutX, cutTop, apexX, cy, apexX, cy, cutX, cutBot)
-+            val pb = floatArrayOf(cx + bw * 0.4f, y0, cx + bw * 1.4f, y0, cx + bw * 1.4f, y1, cx + bw * 0.4f, y1)
-+            drawQuad(canvas, ta, pa, m)
-+            drawQuad(canvas, tb, pb, m)
-+        }
-+
-+        private fun drawQuad(canvas: Canvas, a: FloatArray, b: FloatArray, t: Float) {
-+            path.reset()
-+            path.moveTo(lerpF(a[0], b[0], t), lerpF(a[1], b[1], t))
-+            path.lineTo(lerpF(a[2], b[2], t), lerpF(a[3], b[3], t))
-+            path.lineTo(lerpF(a[4], b[4], t), lerpF(a[5], b[5], t))
-+            path.lineTo(lerpF(a[6], b[6], t), lerpF(a[7], b[7], t))
-+            path.close()
-+            canvas.drawPath(path, paint)
-+        }
-+
-+        override fun setAlpha(alpha: Int) {
-+            paint.alpha = alpha
-+            invalidateSelf()
-+        }
-+
-+        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {
-+            paint.colorFilter = colorFilter
-+            invalidateSelf()
-+        }
-+
-+        @Deprecated("Deprecated in Java")
-+        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-+    }
-+
-     private class IslandPillButton(context: Context) : LinearLayout(context) {
-         private val iconView = ImageView(context).apply {
-             scaleType = ImageView.ScaleType.CENTER_INSIDE
-@@ -5697,6 +6052,17 @@ object BlueOSDynamicIsland {
+-    private class IslandGlyphDrawable(private val glyph: Glyph, private val color: Int) : Drawable() {
++    private class IslandGlyphDrawable(val glyph: Glyph, private val color: Int) : Drawable() {
+         private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+             this.color = this@IslandGlyphDrawable.color
+             style = Paint.Style.FILL
+@@ -5697,6 +5797,10 @@ object BlueOSDynamicIsland {
              visibility = View.GONE
          }
          private var pressAnimator: ValueAnimator? = null
-+        private var pressSpring: SpringValue? = null
-+        private var widthSpring: SpringValue? = null
-+        private var radiusSpring: SpringValue? = null
-+        private var morphSpring: SpringValue? = null
-+        private var colorSpring: SpringValue? = null
-+        private var playDrawable: PlayPauseMorphDrawable? = null
-+        private var colFg = 0
-+        private var colBg = 0
-+        private var lastPlayState: Boolean? = null
-+        var isBound = false
-+            private set
++        private var colorAnimator: ValueAnimator? = null
++        private var playAnimator: ValueAnimator? = null
++        private var currentFgColor = 0
++        private var currentBgColor = 0
  
          init {
              orientation = HORIZONTAL
-@@ -5704,6 +6070,10 @@ object BlueOSDynamicIsland {
-             isClickable = true
-             addView(iconView, LayoutParams(dp(20f), dp(20f)))
-             addView(labelView, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
-+            pressSpring = SpringValue(1f, 600f, 0.5f, { v ->
-+                scaleX = v
-+                scaleY = v
-+            }).also { it.snap(1f) }
-         }
- 
-         override fun onTouchEvent(event: MotionEvent): Boolean {
-@@ -5720,24 +6090,18 @@ object BlueOSDynamicIsland {
+@@ -5720,6 +5824,10 @@ object BlueOSDynamicIsland {
          override fun onDetachedFromWindow() {
              pressAnimator?.cancel()
              pressAnimator = null
-+            pressSpring?.cancel()
-+            widthSpring?.cancel()
-+            radiusSpring?.cancel()
-+            morphSpring?.cancel()
-+            colorSpring?.cancel()
++            colorAnimator?.cancel()
++            colorAnimator = null
++            playAnimator?.cancel()
++            playAnimator = null
              scaleX = 1f
              scaleY = 1f
              super.onDetachedFromWindow()
-         }
+@@ -5727,23 +5835,23 @@ object BlueOSDynamicIsland {
  
          private fun animatePress(down: Boolean) {
--            pressAnimator?.cancel()
+             pressAnimator?.cancel()
 -            val target = if (down) 0.90f else 1f
 -            val animator = ValueAnimator.ofFloat(scaleX, target)
 -            animator.duration = if (down) 85L else 280L
 -            animator.interpolator = if (down) DecelerateInterpolator(1.6f) else OvershootInterpolator(0.45f)
 -            animator.addUpdateListener {
--                val v = it.animatedValue as Float
--                scaleX = v
--                scaleY = v
--            }
++            val anim = ValueAnimator.ofFloat(scaleX, if (down) 0.88f else 1f)
++            anim.duration = if (down) 90L else 360L
++            anim.interpolator = if (down) DecelerateInterpolator(1.8f)
++            else M3SpringInterpolator(0.73, 380.0, 0.42)
++            anim.addUpdateListener {
+                 val v = it.animatedValue as Float
+                 scaleX = v
+                 scaleY = v
+             }
 -            pressAnimator = animator
 -            animator.start()
-+            pressSpring?.animateTo(if (down) 0.90f else 1f)
++            pressAnimator = anim
++            anim.start()
          }
  
-         private fun applyRipple(fgColor: Int) {
-@@ -5771,6 +6135,9 @@ object BlueOSDynamicIsland {
-                 cornerRadius = dpf(22f)
-                 setColor(bgColor)
+-        private fun applyRipple(fgColor: Int) {
++        private fun applyRipple(cornerDp: Float, fgColor: Int) {
+             val mask = GradientDrawable().apply {
+                 setShape(GradientDrawable.RECTANGLE)
+-                cornerRadius = dpf(22f)
++                cornerRadius = dpf(cornerDp)
+                 setColor(Color.WHITE)
              }
-+            colFg = fgColor
-+            colBg = bgColor
-+            isBound = true
-             applyRipple(fgColor)
-             requestLayout()
-         }
-@@ -5808,6 +6175,9 @@ object BlueOSDynamicIsland {
-                 cornerRadius = dpf(22f)
-                 setColor(bgColor)
-             }
-+            colFg = fgColor
-+            colBg = bgColor
-+            isBound = true
-             applyRipple(fgColor)
-             requestLayout()
-         }
-@@ -5834,16 +6204,102 @@ object BlueOSDynamicIsland {
-                 cornerRadius = dpf(22f)
-                 setColor(bgColor)
-             }
-+            colFg = fgColor
-+            colBg = bgColor
-+            isBound = true
-             applyRipple(fgColor)
-             requestLayout()
+             foreground = RippleDrawable(
+@@ -5753,6 +5861,15 @@ object BlueOSDynamicIsland {
+             )
          }
  
-         fun recolor(fgColor: Int, bgColor: Int) {
--            (iconView.drawable as? IslandGlyphDrawable)?.setColor(fgColor)
-+            when (val d = iconView.drawable) {
-+                is IslandGlyphDrawable -> d.setColor(fgColor)
-+                is PlayPauseMorphDrawable -> d.setColor(fgColor)
++        private fun blendColor(from: Int, to: Int, f: Float): Int {
++            fun ch(shift: Int): Int {
++                val a = (from ushr shift) and 0xFF
++                val b = (to ushr shift) and 0xFF
++                return ((b - a) * f + a).roundToInt().coerceIn(0, 255)
 +            }
-             labelView.setTextColor(fgColor)
-             (background as? GradientDrawable)?.setColor(bgColor)
-+            colFg = fgColor
-+            colBg = bgColor
-             applyRipple(fgColor)
-         }
-+
-+        fun recolorAnimated(fgColor: Int, bgColor: Int) {
-+            if (colFg == fgColor && colBg == bgColor) return
-+            val fromFg = if (colFg == 0) fgColor else colFg
-+            val fromBg = if (colBg == 0) bgColor else colBg
-+            colorSpring?.cancel()
-+            colorSpring = SpringValue(0f, 900f, 1f, { t ->
-+                val p = t.coerceIn(0f, 1f)
-+                val fg = BlueOSSurfaceMaterial.mix(fromFg, fgColor, p)
-+                val bg = BlueOSSurfaceMaterial.mix(fromBg, bgColor, p)
-+                when (val d = iconView.drawable) {
-+                    is IslandGlyphDrawable -> d.setColor(fg)
-+                    is PlayPauseMorphDrawable -> d.setColor(fg)
-+                }
-+                labelView.setTextColor(fg)
-+                (background as? GradientDrawable)?.setColor(bg)
-+                colFg = fg
-+                colBg = bg
-+            }, {
-+                applyRipple(fgColor)
-+            })
-+            colorSpring?.snap(0f)
-+            colorSpring?.animateTo(1f)
++            return Color.argb(ch(24), ch(16), ch(8), ch(0))
 +        }
 +
-+        fun bindPlayMorph(playing: Boolean, fgColor: Int, bgColor: Int, desc: CharSequence?) {
+         fun bindIconOnly(glyph: Glyph, fgColor: Int, bgColor: Int, widthDp: Float, iconDp: Float = 20f, desc: CharSequence?) {
+             contentDescription = desc
+             iconView.visibility = View.VISIBLE
+@@ -5771,7 +5888,9 @@ object BlueOSDynamicIsland {
+                 cornerRadius = dpf(22f)
+                 setColor(bgColor)
+             }
+-            applyRipple(fgColor)
++            applyRipple(22f, fgColor)
++            currentFgColor = fgColor
++            currentBgColor = bgColor
+             requestLayout()
+         }
+ 
+@@ -5784,6 +5903,7 @@ object BlueOSDynamicIsland {
+             padHDp: Float = 18f,
+             desc: CharSequence? = text,
+             weight: Float? = null,
++            animateColors: Boolean = false,
+         ) {
+             contentDescription = desc
+             iconView.visibility = View.VISIBLE
+@@ -5794,9 +5914,22 @@ object BlueOSDynamicIsland {
+                 height = iSz
+                 marginEnd = dp(7f)
+             }
+-            iconView.setImageDrawable(IslandGlyphDrawable(glyph, fgColor))
++            val oldFg = currentFgColor
++            val oldBg = currentBgColor
++            val animate = animateColors && oldFg != 0 && !(oldFg == fgColor && oldBg == bgColor)
++            val bgDrawable = (background as? GradientDrawable) ?: GradientDrawable().also { background = it }
++            bgDrawable.cornerRadius = dpf(22f)
++            var glyphDrawable = iconView.drawable as? IslandGlyphDrawable
++            if (glyphDrawable == null || glyphDrawable.glyph != glyph) {
++                glyphDrawable = IslandGlyphDrawable(glyph, fgColor)
++                iconView.setImageDrawable(glyphDrawable)
++            }
++            if (!animate) {
++                bgDrawable.setColor(bgColor)
++                glyphDrawable.setColor(fgColor)
++            }
+             labelView.text = text
+-            labelView.setTextColor(fgColor)
++            if (!animate) labelView.setTextColor(fgColor)
+             labelView.maxWidth = dp(96f)
+             setPadding(dp(padHDp), 0, dp(padHDp), 0)
+             minimumWidth = dp(88f)
+@@ -5804,11 +5937,28 @@ object BlueOSDynamicIsland {
+                 width = if (weight != null) 0 else LinearLayout.LayoutParams.WRAP_CONTENT
+                 this.weight = weight ?: 0f
+             }
+-            background = GradientDrawable().apply {
+-                cornerRadius = dpf(22f)
+-                setColor(bgColor)
++            currentFgColor = fgColor
++            currentBgColor = bgColor
++            applyRipple(22f, fgColor)
++            if (animate) {
++                colorAnimator?.cancel()
++                val anim = ValueAnimator.ofFloat(0f, 1f)
++                anim.duration = 280L
++                anim.interpolator = M3SpringInterpolator(1.0, 1600.0, 0.24)
++                val gd = glyphDrawable
++                anim.addUpdateListener { va ->
++                    val f = va.animatedValue as Float
++                    bgDrawable.setColor(blendColor(oldBg, bgColor, f))
++                    val fg = blendColor(oldFg, fgColor, f)
++                    gd.setColor(fg)
++                    labelView.setTextColor(fg)
++                }
++                colorAnimator = anim
++                anim.start()
++            } else {
++                colorAnimator?.cancel()
++                colorAnimator = null
+             }
+-            applyRipple(fgColor)
+             requestLayout()
+         }
+ 
+@@ -5834,18 +5984,172 @@ object BlueOSDynamicIsland {
+                 cornerRadius = dpf(22f)
+                 setColor(bgColor)
+             }
+-            applyRipple(fgColor)
++            applyRipple(22f, fgColor)
++            currentFgColor = fgColor
++            currentBgColor = bgColor
+             requestLayout()
+         }
+ 
++        fun bindPlayPause(playing: Boolean, fgColor: Int, bgColor: Int, desc: CharSequence?, animate: Boolean) {
 +            contentDescription = desc
 +            iconView.visibility = View.VISIBLE
 +            labelView.visibility = View.GONE
-+            val iSz = dp(21f)
++            val iSz = dp(20f)
 +            (iconView.layoutParams as LayoutParams).apply {
 +                width = iSz
 +                height = iSz
 +                marginEnd = 0
 +            }
-+            val d = playDrawable ?: PlayPauseMorphDrawable(fgColor, if (playing) 1f else 0f).also { playDrawable = it }
-+            d.setColor(fgColor)
-+            iconView.setImageDrawable(d)
++            var pp = iconView.drawable as? IslandPlayPauseDrawable
++            if (pp == null) {
++                pp = IslandPlayPauseDrawable()
++                pp.play = IslandGlyphDrawable(Glyph.PLAY, fgColor)
++                pp.pause = IslandGlyphDrawable(Glyph.PAUSE, fgColor)
++                pp.color = fgColor
++                iconView.setImageDrawable(pp)
++            }
++            if (pp.color != fgColor) {
++                pp.color = fgColor
++                pp.play?.setColor(fgColor)
++                pp.pause?.setColor(fgColor)
++                pp.invalidateSelf()
++            }
++            val bgDrawable = (background as? GradientDrawable) ?: GradientDrawable().also { background = it }
++            bgDrawable.setColor(bgColor)
 +            setPadding(0, 0, 0, 0)
-+            val bg = (background as? GradientDrawable) ?: GradientDrawable().also { background = it }
-+            bg.setColor(bgColor)
-+            if (widthSpring == null) bg.cornerRadius = dpf(if (playing) 19f else 13f)
-+            colFg = fgColor
-+            colBg = bgColor
-+            isBound = true
-+            applyRipple(fgColor)
-+            if (widthSpring == null) {
-+                val startW = dpf(if (playing) 56f else 46f)
-+                widthSpring = SpringValue(startW, 420f, 0.72f, { w ->
-+                    val lp = layoutParams as? LinearLayout.LayoutParams
-+                    if (lp != null && lp.width != w.roundToInt()) {
-+                        lp.width = w.roundToInt()
++            val targetMorph = if (playing) 1f else 0f
++            val targetWidth = dp(if (playing) 46f else 56f)
++            val targetCornerDp = if (playing) 15f else 19f
++            val targetCorner = dpf(targetCornerDp)
++            applyRipple(targetCornerDp, fgColor)
++            currentFgColor = fgColor
++            currentBgColor = bgColor
++            val lp = layoutParams as? LinearLayout.LayoutParams
++            val startWidth = if (lp != null && lp.width > 0) lp.width else targetWidth
++            val startCorner = bgDrawable.cornerRadius
++            playAnimator?.cancel()
++            if (animate) {
++                val startMorph = pp.progress
++                if (startMorph != targetMorph || startWidth != targetWidth) {
++                    val anim = ValueAnimator.ofFloat(0f, 1f)
++                    anim.duration = 340L
++                    anim.interpolator = M3SpringInterpolator(0.6, 800.0, 0.3)
++                    val drawable = pp
++                    anim.addUpdateListener { va ->
++                        val f = va.animatedValue as Float
++                        val m = (startMorph + (targetMorph - startMorph) * f).coerceIn(0f, 1f)
++                        if (drawable.progress != m) {
++                            drawable.progress = m
++                            drawable.invalidateSelf()
++                        }
++                        if (lp != null) {
++                            val w = (startWidth + (targetWidth - startWidth) * f).toInt()
++                            lp.width = max(w, dp(36f))
++                        }
++                        bgDrawable.cornerRadius = startCorner + (targetCorner - startCorner) * f
 +                        requestLayout()
 +                    }
-+                }).also { it.snap(startW) }
-+                radiusSpring = SpringValue(if (playing) 19f else 13f, 420f, 0.72f, { rad ->
-+                    (background as? GradientDrawable)?.cornerRadius = dpf(rad)
-+                }).also { it.snap(if (playing) 19f else 13f) }
-+                morphSpring = SpringValue(if (playing) 1f else 0f, 520f, 0.78f, { p ->
-+                    playDrawable?.setProgress(p)
-+                }).also { it.snap(if (playing) 1f else 0f) }
++                    playAnimator = anim
++                    anim.start()
++                    return
++                }
 +            }
-+            val targetW = dpf(if (playing) 56f else 46f)
-+            val targetR = if (playing) 19f else 13f
-+            val targetM = if (playing) 1f else 0f
-+            if (lastPlayState == null) {
-+                lastPlayState = playing
-+                widthSpring?.snap(targetW)
-+                radiusSpring?.snap(targetR)
-+                morphSpring?.snap(targetM)
-+            } else if (lastPlayState != playing) {
-+                lastPlayState = playing
-+                widthSpring?.animateTo(targetW)
-+                radiusSpring?.animateTo(targetR)
-+                morphSpring?.animateTo(targetM)
-+                pressSpring?.animateTo(1f, 6.5f)
++            val m = targetMorph.coerceIn(0f, 1f)
++            if (pp.progress != m) {
++                pp.progress = m
++                pp.invalidateSelf()
 +            }
++            lp?.width = targetWidth
++            bgDrawable.cornerRadius = targetCorner
++            requestLayout()
 +        }
++
++        fun playBounce() {
++            pressAnimator?.cancel()
++            val anim = ValueAnimator.ofFloat(0.82f, 1.0f)
++            anim.duration = 320L
++            anim.interpolator = M3SpringInterpolator(0.68, 380.0, 0.42)
++            anim.addUpdateListener {
++                val v = it.animatedValue as Float
++                scaleX = v
++                scaleY = v
++            }
++            pressAnimator = anim
++            anim.start()
++        }
++
+         fun recolor(fgColor: Int, bgColor: Int) {
+-            (iconView.drawable as? IslandGlyphDrawable)?.setColor(fgColor)
++            colorAnimator?.cancel()
++            colorAnimator = null
++            when (val d = iconView.drawable) {
++                is IslandGlyphDrawable -> d.setColor(fgColor)
++                is IslandPlayPauseDrawable -> {
++                    if (d.color != fgColor) {
++                        d.color = fgColor
++                        d.play?.setColor(fgColor)
++                        d.pause?.setColor(fgColor)
++                        d.invalidateSelf()
++                    }
++                }
++            }
+             labelView.setTextColor(fgColor)
+             (background as? GradientDrawable)?.setColor(bgColor)
+-            applyRipple(fgColor)
++            applyRipple(22f, fgColor)
++            currentFgColor = fgColor
++            currentBgColor = bgColor
+         }
      }
  
++    private class IslandPlayPauseDrawable : Drawable() {
++        var color: Int = 0
++        var pause: IslandGlyphDrawable? = null
++        var play: IslandGlyphDrawable? = null
++        var progress: Float = 0f
++
++        override fun draw(canvas: Canvas) {
++            val b = bounds
++            if (b.isEmpty) return
++            val cx = b.exactCenterX()
++            val cy = b.exactCenterY()
++            val f = progress
++            if (f < 0.999f) {
++                val save = canvas.save()
++                val sc = 1f - 0.24f * f
++                canvas.scale(sc, sc, cx, cy)
++                canvas.rotate(-40f * f, cx, cy)
++                play?.let { g ->
++                    g.setAlpha(((1f - f).coerceIn(0f, 1f) * 255f).roundToInt())
++                    g.setBounds(b)
++                    g.draw(canvas)
++                }
++                canvas.restoreToCount(save)
++            }
++            if (f > 0.001f) {
++                val save = canvas.save()
++                val sc = 0.74f + 0.26f * f
++                canvas.scale(sc, sc, cx, cy)
++                canvas.rotate((1f - f) * 40f, cx, cy)
++                pause?.let { g ->
++                    g.setAlpha((f.coerceIn(0f, 1f) * 255f).roundToInt())
++                    g.setBounds(b)
++                    g.draw(canvas)
++                }
++                canvas.restoreToCount(save)
++            }
++        }
++
++        override fun setAlpha(alpha: Int) {
++            play?.setAlpha(alpha)
++            pause?.setAlpha(alpha)
++            invalidateSelf()
++        }
++
++        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
++
++        @Deprecated("Deprecated in Java")
++        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
++    }
++
      private class CompactPreviewView(
+         ctx: Context,
+         private val isLockScreen: Boolean,
+-- 
+2.43.0
+
