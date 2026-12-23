@@ -1,0 +1,334 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ilertnost <ilamoiseev757@gmail.com>
+Date: Thu, 24 Dec 2026 01:10:20 +0300
+Subject: [PATCH] BlueOS: SystemUI: make dynamic island like/dislike work
+ across players
+
+- detect rating capability from PlaybackState.customActions (broader
+  multilingual keywords, thumbs/hearts/favourites; no more positional
+  guessing of the first two custom actions) and from MediaSession
+  ratingType (thumb up/down, heart)
+- send standard TransportControls.setRating() when the player has no
+  explicit custom action; custom actions still win
+- read liked state from MediaMetadata.METADATA_KEY_USER_RATING, action
+  names and Media3 filled-icon extras; reset when the track changes
+- hide like/dislike buttons when the player has neither rating support
+  nor like/dislike custom actions
+
+WARNING: reconstructed from the decompiled 20261220 build plus the
+missing cross-player support; not runtime-tested on device yet.
+
+Change-Id: I586a61d9ec2e15f7c0e80fbdd52f2a99648890b7
+---
+ .../systemui/blueos/media/BlueOSMediaGlass.kt | 221 ++++++++++++++----
+ 1 file changed, 174 insertions(+), 47 deletions(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
+index 5243225fba45..49d3d8fb540b 100644
+--- a/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
++++ b/packages/SystemUI/src/com/android/systemui/blueos/media/BlueOSMediaGlass.kt
+@@ -38,6 +38,7 @@ import android.graphics.drawable.Drawable
+ import android.graphics.drawable.GradientDrawable
+ import android.graphics.drawable.RippleDrawable
+ import android.media.MediaMetadata
++import android.media.Rating
+ import android.media.session.MediaController
+ import android.media.session.MediaSessionManager
+ import android.media.session.PlaybackState
+@@ -371,6 +372,7 @@ object BlueOSDynamicIsland {
+     private var mediaDislikeAction: String? = null
+     private var mediaLikeSelected = false
+     private var mediaDislikeSelected = false
++    private var mediaRatingType = Rating.RATING_NONE
+     private var mediaScrubbing = false
+ 
+     private var foregroundUser = 0
+@@ -1008,6 +1010,10 @@ object BlueOSDynamicIsland {
+         }
+ 
+         mediaSessionIntent = try { active.sessionActivity } catch (_: Throwable) { null }
++        if (changed) {
++            mediaLikeSelected = false
++            mediaDislikeSelected = false
++        }
+         extractPlaybackState(active.playbackState)
+         if (changed || forceMetadata || mediaTitle.isBlank()) {
+             extractMetadata(active.metadata)
+@@ -1026,6 +1032,7 @@ object BlueOSDynamicIsland {
+         mediaDislikeAction = null
+         mediaLikeSelected = false
+         mediaDislikeSelected = false
++        mediaRatingType = Rating.RATING_NONE
+         mediaScrubbing = false
+         lastInlineArtGen = 0L
+         lastArtUri = null
+@@ -1041,40 +1048,139 @@ object BlueOSDynamicIsland {
+         mediaPositionMs = state?.position ?: 0L
+         mediaPosUpdateTime = state?.lastPositionUpdateTime ?: SystemClock.elapsedRealtime()
+         mediaSpeed = (state?.playbackSpeed ?: 1f).let { if (it <= 0f) 1f else it }
+-        val actions = state?.customActions.orEmpty()
+-            .mapNotNull { ca ->
+-                val action = ca.action?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+-                action to (ca.name?.toString().orEmpty())
+-            }
+-        if (actions.size >= 2) {
+-            val likeEntry = actions.firstOrNull { (a, n) ->
+-                val s = "$a $n".lowercase()
+-                !s.contains("dislike") && !s.contains("не нрав") &&
+-                    (s.contains("like") || s.contains("thumb_up") ||
+-                        s.contains("thumb up") || s.contains("нрав") || s.contains("лайк"))
+-            }
+-            val dislikeEntry = actions.firstOrNull { (a, n) ->
+-                val s = "$a $n".lowercase()
+-                s.contains("dislike") || s.contains("thumb_down") ||
+-                    s.contains("thumb down") || s.contains("не нрав") || s.contains("дизлайк")
+-            }
+-            mediaLikeAction = likeEntry?.first ?: actions.getOrNull(1)?.first
+-            mediaDislikeAction = dislikeEntry?.first ?: actions.getOrNull(0)?.first
+-            mediaLikeSelected = likeEntry?.second?.let(::customActionSelected) ?: false
+-            mediaDislikeSelected = dislikeEntry?.second?.let(::customActionSelected) ?: false
+-        } else {
+-            mediaLikeAction = null
+-            mediaDislikeAction = null
+-            mediaLikeSelected = false
+-            mediaDislikeSelected = false
++        mediaRatingType = try {
++            mediaController?.ratingType ?: Rating.RATING_NONE
++        } catch (_: Throwable) {
++            Rating.RATING_NONE
++        }
++        val customActions = state?.customActions.orEmpty().filter { !it.action.isNullOrBlank() }
++        val likeAction = customActions.firstOrNull { isLikeCustomAction(it) }
++        val dislikeAction = customActions.firstOrNull { it !== likeAction && isDislikeCustomAction(it) }
++        mediaLikeAction = likeAction?.action
++        mediaDislikeAction = dislikeAction?.action
++        val likeKnown = likeAction?.let { likeActionSelected(it) }
++        val dislikeKnown = dislikeAction?.let { actionNameSelected(it.name?.toString().orEmpty()) }
++        if (likeKnown != null) {
++            mediaLikeSelected = likeKnown
++            if (likeKnown) mediaDislikeSelected = false
++        }
++        if (dislikeKnown != null) {
++            mediaDislikeSelected = dislikeKnown
++            if (dislikeKnown) mediaLikeSelected = false
++        }
++        if (mediaLikeSelected && mediaDislikeSelected) mediaDislikeSelected = false
++    }
++
++    private fun isDislikeCustomAction(a: PlaybackState.CustomAction): Boolean {
++        val text = (a.action.orEmpty() + " " + a.name?.toString().orEmpty()).lowercase()
++        return DISLIKE_ACTION_WORDS.any { text.contains(it) }
++    }
++
++    private fun isLikeCustomAction(a: PlaybackState.CustomAction): Boolean {
++        val action = a.action.orEmpty().lowercase()
++        val name = a.name?.toString().orEmpty().lowercase()
++        val text = "$action $name"
++        if (DISLIKE_ACTION_WORDS.any { text.contains(it) }) return false
++        if (NOT_LIKE_ACTION_WORDS.any { action.contains(it) || name.contains(it) }) return false
++        val pkg = mediaController?.packageName.orEmpty()
++        if (pkg == "com.spotify.music" && action == "add_to") return true
++        return LIKE_ACTION_WORDS.any { text.contains(it) }
++    }
++
++    private fun likeActionSelected(a: PlaybackState.CustomAction): Boolean? {
++        actionNameSelected(a.name?.toString().orEmpty())?.let { return it }
++        val action = a.action.orEmpty().lowercase()
++        if (action.contains("unlike") || action.contains("unheart") ||
++            action.contains("unfavorite") || action.contains("unfavourite") ||
++            action.contains("remove")) return true
++        val icon = try {
++            a.extras?.getInt(MEDIA3_ICON_EXTRA)
++        } catch (_: Throwable) {
++            null
+         }
++        if (icon != null && icon in MEDIA3_FILLED_LIKE_ICONS) return true
++        return null
+     }
+ 
+-    private fun customActionSelected(name: String): Boolean {
++    private fun actionNameSelected(name: String): Boolean? {
+         val s = name.lowercase()
+         if (s.contains("не выбран") || s.contains("не выбрано") ||
+             s.contains("not selected") || s.contains("unselected")) return false
+-        return s.contains("выбран") || s.contains("выбрано") || s.contains("selected")
++        if (s.contains("выбран") || s.contains("выбрано") || s.contains("selected")) return true
++        if (s.contains("unlike") || s.contains("unheart") || s.contains("unfavorite") ||
++            s.contains("unfavourite") || s.contains("remove from") || s.contains("remove like") ||
++            s.contains("undo like") || s.contains("убрать") || s.contains("удалить из")) return true
++        return null
++    }
++
++    private fun supportsMediaLike(): Boolean =
++        mediaLikeAction != null ||
++            mediaRatingType == Rating.RATING_THUMB_UP_DOWN ||
++            mediaRatingType == Rating.RATING_HEART
++
++    private fun supportsMediaDislike(): Boolean =
++        mediaDislikeAction != null ||
++            mediaRatingType == Rating.RATING_THUMB_UP_DOWN
++
++    private val DISLIKE_ACTION_WORDS = listOf(
++        "dislike", "дизлайк", "не нрав", "не понрав",
++        "thumb_down", "thumbs_down", "thumb down", "thumbs down", "thumbsdown",
++    )
++
++    private val LIKE_ACTION_WORDS = listOf(
++        "like", "нрав", "лайк",
++        "thumb_up", "thumbs_up", "thumb up", "thumbs up", "thumbsup",
++        "heart", "сердеч", "favorit", "favourit", "favorite", "favourite",
++        "love", "люблю", "add to library", "add to collection", "add_to_library",
++        "save to library", "收藏",
++    )
++
++    private val NOT_LIKE_ACTION_WORDS = listOf("playlist", "queue", "плейлист", "очередь")
++
++    private val MEDIA3_ICON_EXTRA = "androidx.media3.session.EXTRAS_KEY_COMMAND_BUTTON_ICON_COMPAT"
++    private val MEDIA3_FILLED_LIKE_ICONS = setOf(0xfe87d, 0xfe8dc, 0xfe838)
++
++    private fun toggleMediaLike() {
++        val controller = mediaController ?: return
++        mediaLikeSelected = !mediaLikeSelected
++        if (mediaLikeSelected) mediaDislikeSelected = false
++        lastExpKey = ""
++        updateAppearanceAndContent()
++        val action = mediaLikeAction
++        if (action != null) {
++            try { controller.transportControls.sendCustomAction(action, null) } catch (_: Throwable) {}
++            return
++        }
++        val rating: Rating? = when (mediaRatingType) {
++            Rating.RATING_THUMB_UP_DOWN ->
++                if (mediaLikeSelected) Rating.newThumbRating(true)
++                else Rating.newUnratedRating(Rating.RATING_THUMB_UP_DOWN)
++            Rating.RATING_HEART ->
++                if (mediaLikeSelected) Rating.newHeartRating(true)
++                else Rating.newUnratedRating(Rating.RATING_HEART)
++            else -> null
++        }
++        if (rating != null) {
++            try { controller.transportControls.setRating(rating) } catch (_: Throwable) {}
++        }
++    }
++
++    private fun toggleMediaDislike() {
++        val controller = mediaController ?: return
++        mediaDislikeSelected = !mediaDislikeSelected
++        if (mediaDislikeSelected) mediaLikeSelected = false
++        lastExpKey = ""
++        updateAppearanceAndContent()
++        val action = mediaDislikeAction
++        if (action != null) {
++            try { controller.transportControls.sendCustomAction(action, null) } catch (_: Throwable) {}
++            return
++        }
++        if (mediaRatingType == Rating.RATING_THUMB_UP_DOWN) {
++            val rating = if (mediaDislikeSelected) Rating.newThumbRating(false)
++                else Rating.newUnratedRating(Rating.RATING_THUMB_UP_DOWN)
++            try { controller.transportControls.setRating(rating) } catch (_: Throwable) {}
++        }
+     }
+ 
+     private fun extractMetadata(meta: MediaMetadata?) {
+@@ -1086,9 +1192,11 @@ object BlueOSDynamicIsland {
+             ?: meta.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)
+             ?: ""
+         val newDur = meta.getLong(MediaMetadata.METADATA_KEY_DURATION).coerceAtLeast(0L)
++        val trackChanged = newTitle != mediaTitle || newArtist != mediaArtist
+         mediaTitle = newTitle
+         mediaArtist = newArtist
+         mediaDurationMs = newDur
++        applyUserRating(meta, trackChanged)
+ 
+         val inlineBmp = meta.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+             ?: meta.getBitmap(MediaMetadata.METADATA_KEY_ART)
+@@ -1131,6 +1239,39 @@ object BlueOSDynamicIsland {
+         }
+     }
+ 
++    private fun applyUserRating(meta: MediaMetadata, trackChanged: Boolean) {
++        val rating: Rating? = try {
++            meta.getRating(MediaMetadata.METADATA_KEY_USER_RATING)
++        } catch (_: Throwable) {
++            null
++        }
++        if (rating == null) {
++            if (trackChanged) {
++                mediaLikeSelected = false
++                mediaDislikeSelected = false
++            }
++            return
++        }
++        if (!rating.isRated) {
++            mediaLikeSelected = false
++            mediaDislikeSelected = false
++            return
++        }
++        val liked = try {
++            rating.hasHeart() || rating.isThumbUp ||
++                (rating.ratingStyle == Rating.RATING_PERCENTAGE && rating.percentRating >= 50f)
++        } catch (_: Throwable) {
++            false
++        }
++        val disliked = !liked && try {
++            rating.ratingStyle == Rating.RATING_THUMB_UP_DOWN && !rating.isThumbUp
++        } catch (_: Throwable) {
++            false
++        }
++        mediaLikeSelected = liked
++        mediaDislikeSelected = disliked
++    }
++
+     private fun scaleArtBitmap(src: Bitmap): Bitmap {
+         val target = dp(64f).coerceIn(64, 192)
+         return if (src.width > target * 2 || src.height > target * 2) {
+@@ -2712,24 +2853,10 @@ object BlueOSDynamicIsland {
+             visibility = View.GONE
+         }
+         val dislikeB = IslandPillButton(appCtx).apply {
+-            setOnClickListener {
+-                val action = mediaDislikeAction ?: return@setOnClickListener
+-                mediaDislikeSelected = !mediaDislikeSelected
+-                if (mediaDislikeSelected) mediaLikeSelected = false
+-                lastExpKey = ""
+-                updateAppearanceAndContent()
+-                mediaController?.transportControls?.sendCustomAction(action, null)
+-            }
++            setOnClickListener { toggleMediaDislike() }
+         }
+         val likeB = IslandPillButton(appCtx).apply {
+-            setOnClickListener {
+-                val action = mediaLikeAction ?: return@setOnClickListener
+-                mediaLikeSelected = !mediaLikeSelected
+-                if (mediaLikeSelected) mediaDislikeSelected = false
+-                lastExpKey = ""
+-                updateAppearanceAndContent()
+-                mediaController?.transportControls?.sendCustomAction(action, null)
+-            }
++            setOnClickListener { toggleMediaLike() }
+         }
+         actionsRow.addView(dislikeB, LinearLayout.LayoutParams(0, dp(36f), 1f))
+         actionsRow.addView(likeB, LinearLayout.LayoutParams(0, dp(36f), 1f).apply {
+@@ -4295,7 +4422,7 @@ object BlueOSDynamicIsland {
+         if (expanded) {
+             val expCallSig = callActivity()?.let { "${it.key}:${it.callerName}:${it.subtitle}:${it.incoming}:${it.baseElapsed != null}:${it.avatar != null}:${it.actions.joinToString(",") { a -> a.label }}" }.orEmpty()
+             val expClockSig = clockActivity()?.let { "${it.source}:${it.title}:${it.expired}:${it.frozenMs != null}:${it.actions.joinToString(",") { a -> a.title }}" }.orEmpty()
+-            val expKey = "${nextSource()}|$activeSource|$style|$mediaPlaying|$mediaArtVersion|$mediaTitle|$mediaArtist|$mediaDurationMs|$mediaLikeAction|$mediaDislikeAction|$mediaLikeSelected|$mediaDislikeSelected|$recording|${isRecordCountdown()}|$expCallSig|$expClockSig|${activeSources.size}|${theme.fg}|${theme.accent}|${theme.artBorder}|${theme.isLight}"
++            val expKey = "${nextSource()}|$activeSource|$style|$mediaPlaying|$mediaArtVersion|$mediaTitle|$mediaArtist|$mediaDurationMs|$mediaLikeAction|$mediaDislikeAction|$mediaLikeSelected|$mediaDislikeSelected|$mediaRatingType|$recording|${isRecordCountdown()}|$expCallSig|$expClockSig|${activeSources.size}|${theme.fg}|${theme.accent}|${theme.artBorder}|${theme.isLight}"
+             if (expKey != lastExpKey) {
+                 lastExpKey = expKey
+                 if (activeSource == Source.MUSIC) {
+@@ -4347,8 +4474,8 @@ object BlueOSDynamicIsland {
+                         shape = GradientDrawable.OVAL
+                         setColor(theme.accent)
+                     }
+-                    val hasLike = mediaLikeAction != null
+-                    val hasDislike = mediaDislikeAction != null
++                    val hasLike = supportsMediaLike()
++                    val hasDislike = supportsMediaDislike()
+                     expActionsRow?.visibility = if (hasLike || hasDislike) View.VISIBLE else View.GONE
+                     val actionBg = BlueOSSurfaceMaterial.withAlpha(theme.fg, 0.12f)
+                     expDislikeBtn?.apply {
+-- 
+2.43.0
+
